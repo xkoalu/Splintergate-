@@ -20,19 +20,19 @@
    COLOUR fast schwarz #04060d, Cyan #4fd6ff, die Rangfarben, Violett und Gold nur für S
    TYPE Rajdhani 700 für Titel und Namen, 600 für Knöpfe, 400 kursiv für den Spielleiter
    LAYOUT oben Titel und Spielleiter-Zeile, Mitte der Tisch, unten die Knöpfe; am Laptop 760 px breit zentriert */
-@font-face{font-family:"Rajdhani";font-weight:400;src:url(fonts/rajdhani-400.woff2) format("woff2")}
-@font-face{font-family:"Rajdhani";font-weight:600;src:url(fonts/rajdhani-600.woff2) format("woff2")}
-@font-face{font-family:"Rajdhani";font-weight:700;src:url(fonts/rajdhani-700.woff2) format("woff2")}
+@font-face{font-family:"Rajdhani";font-weight:400;src:url(rajdhani-400.woff2) format("woff2")}
+@font-face{font-family:"Rajdhani";font-weight:600;src:url(rajdhani-600.woff2) format("woff2")}
+@font-face{font-family:"Rajdhani";font-weight:700;src:url(rajdhani-700.woff2) format("woff2")}
 :root{color-scheme:dark;--bg:#04060d;--ink:#e9eef7;--mute:#8a95a8;--cy:#4fd6ff}
 *{box-sizing:border-box;min-width:0;margin:0;padding:0}
 html,body{height:100%}
 body{background:#120c08;color:var(--ink);font:16px/1.4 "Rajdhani",system-ui,sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
-.wood{position:fixed;inset:0;z-index:0;background:linear-gradient(rgba(6,4,2,.22),rgba(6,4,2,.5)),url(tisch/holz.jpg) center/cover #120c08}
+.wood{position:fixed;inset:0;z-index:0;background:linear-gradient(rgba(6,4,2,.22),rgba(6,4,2,.5)),url(holz.jpg) center/cover #120c08}
 .app{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;max-width:760px;margin:0 auto;padding:max(14px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
 header h1{font-size:30px;font-weight:700;line-height:1.05;text-shadow:0 1px 4px rgba(0,0,0,.85)}
 header p{color:#c3cad6;font-size:15px;margin-top:3px;text-shadow:0 1px 3px rgba(0,0,0,.9)}
 .gm{min-height:44px;margin-top:8px;font-style:italic;color:#d3d9e3;text-shadow:0 1px 3px rgba(0,0,0,.9);font-size:17px;line-height:1.3;transition:opacity .25s}
-.stage{position:relative;flex:1;margin-top:4px;border-radius:16px;overflow:hidden;background:radial-gradient(120% 90% at 12% 0%,rgba(255,180,110,.12),transparent 60%),linear-gradient(rgba(4,8,18,.4),rgba(4,8,18,.4)),url(tisch/filz.jpg) center/cover #0b1322;box-shadow:0 3px 0 rgba(0,0,0,.55),0 12px 26px rgba(0,0,0,.55),inset 0 0 0 1px rgba(0,0,0,.6),inset 0 0 38px rgba(0,0,0,.75)}
+.stage{position:relative;flex:1;margin-top:4px;border-radius:16px;overflow:hidden;background:radial-gradient(120% 90% at 12% 0%,rgba(255,180,110,.12),transparent 60%),linear-gradient(rgba(4,8,18,.4),rgba(4,8,18,.4)),url(filz.jpg) center/cover #0b1322;box-shadow:0 3px 0 rgba(0,0,0,.55),0 12px 26px rgba(0,0,0,.55),inset 0 0 0 1px rgba(0,0,0,.6),inset 0 0 38px rgba(0,0,0,.75)}
 .stage::before{content:"";position:absolute;inset:7px;border:1.5px dashed rgba(201,164,106,.42);border-radius:11px;pointer-events:none}
 .bc{position:absolute;width:30px;height:30px;z-index:3;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23f1d88c'/%3E%3Cstop offset='.5' stop-color='%23b8893a'/%3E%3Cstop offset='1' stop-color='%236e4e1c'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M2.5 28V12Q2.5 2.5 12 2.5H28' fill='none' stroke='url(%23g)' stroke-width='4' stroke-linecap='round'/%3E%3Ccircle cx='9' cy='9' r='1.7' fill='%23f1d88c'/%3E%3C/svg%3E")}
 .bc.tl{left:0;top:0}.bc.tr{right:0;top:0;transform:scaleX(-1)}.bc.bl{left:0;bottom:0;transform:scaleY(-1)}.bc.br{right:0;bottom:0;transform:scale(-1,-1)}
@@ -507,7 +507,7 @@ body.duel-on #gm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
           </div>
           <div class="tapnote" id="tapnote">Dreimal tippen</div>
         </div>
-        <div class="gate" id="gate"><div class="gglow"></div><div class="gin"><img class="vx v1" src="tor/wirbel.jpg" alt=""><img class="vx v2" src="tor/wirbel.jpg" alt=""><div class="gdark"></div></div><svg class="grim" id="grim" viewBox="0 0 200 290" preserveAspectRatio="none" aria-hidden="true"></svg></div>
+        <div class="gate" id="gate"><div class="gglow"></div><div class="gin"><img class="vx v1" src="wirbel.jpg" alt=""><img class="vx v2" src="wirbel.jpg" alt=""><div class="gdark"></div></div><svg class="grim" id="grim" viewBox="0 0 200 290" preserveAspectRatio="none" aria-hidden="true"></svg></div>
         <div id="table"></div>
         <div id="fxs"></div>
         <div id="dim"></div>
@@ -576,9 +576,11 @@ body.duel-on #gm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 <script>
 {
 'use strict';
-const APP_VERSION = '0.7.0';
+const APP_VERSION = '0.7.1';
 const PREVIEW = true; // Vorabversion: Test-Code im Menü, fällt mit 1.0.0 weg
 const NEWS = [
+  {v: '0.7.1', d: '2. Dezember 2026', t: 'Testversion', items: [
+    'Erste Testversion auf GitHub. Bilder und Schriften liegen jetzt direkt neben der App, ohne Unterordner.']},
   {v: '0.7.0', d: '2. Dezember 2026', t: 'Vorabversion', items: [
     'Überschuss gegen Schattenfragmente: Karten über dem Deck-Limit tauschst du im Album unter „Tauschen“ gegen Fragmente für deine Schatten in GYM.LOG.',
     'Kurs: 12 E, 8 D, 5 C, 3 B oder 2 A für 1 ◆, eine S-Karte bringt 2 ◆.',
@@ -961,7 +963,7 @@ function glowOf(c) { return c.glow || GLOW[c.rk]; }
 function frontShw(c) {
   const {col, lt} = c, u = uid(), g = 'g' + u, r = rgb(col);
   return `<div class="card" style="box-shadow:0 0 0 1px rgba(${r},.35),0 0 26px rgba(${r},.28),0 14px 34px rgba(0,0,0,.65)">
-    <div class="win" style="top:8px;height:264px;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 16%);mask-image:linear-gradient(180deg,transparent 0,#000 16%)"><img src="karten/${c.id}.jpg" alt="" style="object-position:50% ${c.py}%"></div>
+    <div class="win" style="top:8px;height:264px;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 16%);mask-image:linear-gradient(180deg,transparent 0,#000 16%)"><img src="${c.id}.jpg" alt="" style="object-position:50% ${c.py}%"></div>
     <svg class="frame" viewBox="0 0 300 420"><defs>${glow(g, 2.2)}</defs><g filter="url(#${g})"><path d="${notch(6,6,288,408,12)}" fill="none" stroke="${col}" stroke-width="1.2"/><path d="M16,62 V272 H284 V62" fill="none" stroke="${col}" stroke-width="1.1"/><path d="M16,62 h10 M284,62 h-10" stroke="${lt}" stroke-width="1.4"/></g><line x1="16" y1="310" x2="284" y2="310" stroke="${col}" stroke-opacity=".5"/></svg>${badge(c.rk, col, lt, u)}
     <div class="namebar" style="top:279px;background:linear-gradient(90deg,rgba(${r},.30),rgba(10,14,24,0))"><span class="n" style="color:${lt}">${c.name}</span></div>
     <div class="flavor" style="top:318px">${c.text}</div><div class="foot"><span>${c.foot[0]}</span><span style="color:${col}">${c.foot[1]}</span></div>${fxLayers(col, lt)}</div>`;
@@ -990,8 +992,8 @@ function front(c) {
     }
     L.push(`<line x1="16" y1="${nb+31}" x2="284" y2="${nb+31}" stroke="${col}" stroke-opacity=".55"/>`);
     const art = c.rk === 'B'
-      ? `<div class="win" style="top:8px;height:${top+hgt-8}px;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 18%);mask-image:linear-gradient(180deg,transparent 0,#000 18%)"><img src="karten/${c.id}.jpg" alt="" style="object-position:50% 22%"></div>`
-      : `<div class="win" style="top:${top}px;height:${hgt}px"><img src="karten/${c.id}.jpg" alt="" style="object-position:50% 38%"></div>`;
+      ? `<div class="win" style="top:8px;height:${top+hgt-8}px;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 18%);mask-image:linear-gradient(180deg,transparent 0,#000 18%)"><img src="${c.id}.jpg" alt="" style="object-position:50% 22%"></div>`
+      : `<div class="win" style="top:${top}px;height:${hgt}px"><img src="${c.id}.jpg" alt="" style="object-position:50% 38%"></div>`;
     return `<div class="card" style="box-shadow:${sh}">${art}<svg class="frame" viewBox="0 0 300 420"><defs>${glow(g, 2.1)}</defs>${L.join('')}</svg>${badge(c.rk, col, lt, u)}
       <div class="namebar" style="top:${nb}px;background:linear-gradient(90deg,rgba(${r},.30),rgba(10,14,24,0))"><span class="n">${c.name}</span></div>
       <div class="flavor" style="top:${fl}px">${c.text}</div><div class="foot"><span>${c.fam}</span><span>${c.set || 'I'} · ${pad(c.nr)}/16</span></div>${fxLayers(col, lt)}</div>`;
@@ -1003,7 +1005,7 @@ function front(c) {
   const sp = gold ? SPARKS.map(([x, y, rr, cc], i) => { const k = (full && c.spark) || cc; return `<div class="spark" style="left:${x}px;top:${y}px;width:${rr*2}px;height:${rr*2}px;background:${k};box-shadow:0 0 7px 2px ${k};animation-delay:${-i*.4}s"></div>`; }).join('') : '';
   const [bc, bl] = gold ? [GOLD, '#fff1c2'] : [col, lt];
   return `<div class="card" style="box-shadow:0 0 0 1px rgba(${r},.42),0 0 32px rgba(${r},.27),0 14px 34px rgba(0,0,0,.65)">
-    <div class="full"><img src="karten/${c.id}.jpg" alt="" style="object-position:50% 0%"></div>${sp}<div class="topfade"></div>
+    <div class="full"><img src="${c.id}.jpg" alt="" style="object-position:50% 0%"></div>${sp}<div class="topfade"></div>
     <svg class="frame" viewBox="0 0 300 420"><defs>${glow(g, 2.5)}<linearGradient id="${gl}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff1c2"/><stop offset=".5" stop-color="${GOLD}"/><stop offset="1" stop-color="#8f6a22"/></linearGradient></defs>${parts.join('')}</svg>${badge(c.rk, bc, bl, u)}
     <div class="glass" style="--c:${col}"><div class="n">${c.name}</div><div class="t">${sub}</div><div class="f">${c.text}</div><div class="foot"><span>${ft[0]}</span><span>${ft[1]}</span></div></div>${fxLayers(col, lt)}</div>`;
 }
@@ -1056,7 +1058,7 @@ async function renderFront(c, S, holo) {
   await fontsReady;
   const full = c.kind === 'full', shw = c.kind === 'shw';
   const [col, lt] = full || shw ? [c.col, c.lt] : RANK[c.rk], r = rgb(col), gold = full ? c.gold : c.rk === 'S';
-  const [img, frame] = await Promise.all([loadImg(`karten/${c.id}.jpg`), svgImg(svgFrom(front(c), true))]);
+  const [img, frame] = await Promise.all([loadImg(`${c.id}.jpg`), svgImg(svgFrom(front(c), true))]);
   const cv = document.createElement('canvas'); cv.width = Math.round(300 * S); cv.height = Math.round(420 * S);
   const x = cv.getContext('2d'); x.scale(S, S); rr(x, 0, 0, 300, 420, 14); x.clip();
   const bg = x.createRadialGradient(150, 0, 0, 150, 0, 330); bg.addColorStop(0, '#131b2d'); bg.addColorStop(.58, '#080b14'); bg.addColorStop(1, '#04060b');
@@ -1902,7 +1904,7 @@ function finishCode(s) {
 let albumTab = 'set';
 const hexSvg = (col, letter) => `<svg viewBox="0 0 22 25" aria-hidden="true"><path d="M11 1l10 5.8v11.4L11 24 1 18.2V6.8z" fill="none" stroke="${col}" stroke-opacity=".7"/><text x="11" y="16.5" text-anchor="middle" fill="${col}" font-family="Rajdhani" font-weight="700" font-size="12">${letter}</text></svg>`;
 function thumb(o) {
-  return `<button class="th${o.cls ? ' ' + o.cls : ''}" data-k="${o.k}" style="--rc:${o.col}" aria-label="${esc(o.name)}"><img src="karten/${o.img}.jpg" alt="" loading="lazy" style="object-position:50% ${o.py == null ? 30 : o.py}%">${o.badge || ''}${o.n > 1 ? `<span class="ct">×${o.n}</span>` : ''}${o.isNew ? '<span class="nw">NEU</span>' : ''}<span class="nm">${esc(o.name)}</span></button>`;
+  return `<button class="th${o.cls ? ' ' + o.cls : ''}" data-k="${o.k}" style="--rc:${o.col}" aria-label="${esc(o.name)}"><img src="${o.img}.jpg" alt="" loading="lazy" style="object-position:50% ${o.py == null ? 30 : o.py}%">${o.badge || ''}${o.n > 1 ? `<span class="ct">×${o.n}</span>` : ''}${o.isNew ? '<span class="nw">NEU</span>' : ''}<span class="nm">${esc(o.name)}</span></button>`;
 }
 function renderAlbum() {
   document.querySelectorAll('.seg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.tab === albumTab));
@@ -1962,7 +1964,7 @@ function openAlbumCard(k) {
 function deedFront(d, st) {
   const [ln, col] = LIGA[st.g] || LIGA[0], r = rgb(col), u = uid(), g = 'g' + u, lt = mixW(col, .5);
   return `<div class="card" style="--c:${col};box-shadow:0 0 0 1px rgba(${r},.4),0 0 24px rgba(${r},.2),0 14px 34px rgba(0,0,0,.65)">
-    <div class="win" style="top:40px;height:226px"><img src="karten/${d.id}.jpg" alt="" style="object-position:50% 18%"></div>
+    <div class="win" style="top:40px;height:226px"><img src="${d.id}.jpg" alt="" style="object-position:50% 18%"></div>
     <svg class="frame" viewBox="0 0 300 420"><defs>${glow(g, 1.8)}</defs><path d="${notch(6, 6, 288, 408, 12)}" fill="none" stroke="${col}" stroke-width="1.1" filter="url(#${g})"/><rect x="16" y="40" width="268" height="226" fill="none" stroke="${col}" stroke-opacity=".9"/><path d="${notch(16, 274, 268, 74, 7)}" fill="none" stroke="${col}" stroke-opacity=".75"/></svg>
     <div class="pill" style="--c:${col}">${ln}-Liga</div>
     <div class="hud" style="--c:${col}"><div class="h">Bestwert · ${d.name}</div><div class="v">${esc(st.x)}<small>${esc(st.u)}</small></div><div class="d">${fmtDate(st.t)}</div></div>
@@ -2235,7 +2237,7 @@ function miniHTML(c, cls, style, val, r) {
   const at = (c.u ? ` data-u="${c.u}"` : '') + (r !== undefined ? ` data-r="${r}"` : '');
   if (c.kind === 'rune') return `<div class="mc rune ${cls || ''}"${at} style="--rc:#5b6b85;${style || ''}">${RUNE(c.st)}<span class="ms">${c.st}</span></div>`;
   const col = c.kind === 'schatten' ? c.col : RANK[c.rang][0], py = c.kind === 'schatten' ? c.py : 30;
-  return `<div class="mc ${c.joker ? 'jk ' : ''}${cls || ''}"${at} style="--rc:${col};${style || ''}"><img src="karten/${c.img}.jpg" alt="" style="object-position:50% ${py}%"><span class="ms">${c.joker ? (val || '≤' + c.cap) : c.st}</span>${famIcon(c.fam)}${c.skill ? '<span class="mk" title="Eigene Fähigkeit">✦</span>' : ''}</div>`;
+  return `<div class="mc ${c.joker ? 'jk ' : ''}${cls || ''}"${at} style="--rc:${col};${style || ''}"><img src="${c.img}.jpg" alt="" style="object-position:50% ${py}%"><span class="ms">${c.joker ? (val || '≤' + c.cap) : c.st}</span>${famIcon(c.fam)}${c.skill ? '<span class="mk" title="Eigene Fähigkeit">✦</span>' : ''}</div>`;
 }
 function renderDeck() {
   const d = normDeck(), a = avail(), cnt = {}, ck = DE.checkDeck(d.cards);
@@ -2285,7 +2287,7 @@ function duelMenu(keep) {
     const st = S.duel.stats[o.id] || {w: 0, l: 0, d: 0}, on = duelPick.includes(o.id), bt = beaten(o.id);
     const lvTxt = LVL[effLvl(o, duelLvl)] + (bt ? '' : ' · Stufe frei nach dem ersten Sieg');
     const sub = multi ? lvTxt : `${lvTxt}${bt || st.l ? ` · ${plural(st.w, 'Sieg', 'Siege')}, ${plural(st.l, 'Niederlage', 'Niederlagen')}` : ''}`;
-    return `<button class="opp${multi ? ' pickable' : ''}${bt ? '' : ' fresh'}" data-a="${multi ? 'pick' : 'duel'}" data-id="${o.id}"${multi ? ` aria-pressed="${on}"` : ''}><span class="por" style="--rc:${RANK[o.rk][0]}"><img src="karten/${o.img}.jpg" alt=""></span><span><b>${o.name}${bt ? '' : ' <i class="nw">neu</i>'}</b><small>${sub}</small></span></button>`;
+    return `<button class="opp${multi ? ' pickable' : ''}${bt ? '' : ' fresh'}" data-a="${multi ? 'pick' : 'duel'}" data-id="${o.id}"${multi ? ` aria-pressed="${on}"` : ''}><span class="por" style="--rc:${RANK[o.rk][0]}"><img src="${o.img}.jpg" alt=""></span><span><b>${o.name}${bt ? '' : ' <i class="nw">neu</i>'}</b><small>${sub}</small></span></button>`;
   };
   const fs = ffaStats(duelMode), places = fs.map((x, i) => `${x}× Platz ${i + 1}`).join(', ');
   const html = `<h3>Duell</h3>
@@ -2536,7 +2538,7 @@ function renderPiles() {
 function rowsHTML() {
   const sc = G.p.map(DE.score), lead = Math.max(...sc.slice(1));
   return G.p.map((P, i) => { if (!i) return ''; const o = G.opps[i - 1];
-    return `<button class="orow${i === G.foc ? ' foc' : ''}${i === G.cur ? ' turn' : ''}" data-pi="${i}"><span class="por" style="--rc:${RANK[o.rk][0]}"><img src="karten/${o.img}.jpg" alt=""></span><span class="who"><b>${esc(P.name)}</b><small>${LVL[opLvl(i)]}${i === G.cur ? ' · am Zug' : ''}</small></span><span class="pile xs rd"></span><span class="oback rh"></span><b class="pts${sc[i] === lead && sc[i] > 0 ? ' lead' : ''}">${sc[i]}</b></button>`; }).join('');
+    return `<button class="orow${i === G.foc ? ' foc' : ''}${i === G.cur ? ' turn' : ''}" data-pi="${i}"><span class="por" style="--rc:${RANK[o.rk][0]}"><img src="${o.img}.jpg" alt=""></span><span class="who"><b>${esc(P.name)}</b><small>${LVL[opLvl(i)]}${i === G.cur ? ' · am Zug' : ''}</small></span><span class="pile xs rd"></span><span class="oback rh"></span><b class="pts${sc[i] === lead && sc[i] > 0 ? ' lead' : ''}">${sc[i]}</b></button>`; }).join('');
 }
 function renderDuel() {
   if (!G) return;
@@ -2544,7 +2546,7 @@ function renderDuel() {
   $('oHead').hidden = G.multi; $('oRows').hidden = !G.multi; $('dStage').classList.toggle('multi', G.multi);
   if (G.multi) $('oRows').innerHTML = rowsHTML();
   else {
-    $('oPor').style.setProperty('--rc', RANK[G.o.rk][0]); $('oPor').innerHTML = `<img src="karten/${G.o.img}.jpg" alt="">`;
+    $('oPor').style.setProperty('--rc', RANK[G.o.rk][0]); $('oPor').innerHTML = `<img src="${G.o.img}.jpg" alt="">`;
     $('oName').textContent = G.o.name;
     $('oInfo').textContent = `${LVL[G.lvl]}${G.tut ? ' · Lernduell' : ''}`;
     $('oPts').textContent = DE.score(G.p[1]);
