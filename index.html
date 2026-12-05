@@ -274,6 +274,67 @@ button.back{min-height:40px;padding:0 12px;font-size:16px;background:rgba(7,10,1
 .fr-row span i{font-style:normal}
 #pan button.fr-ok{text-align:center}
 #pan .fr-row button:disabled{opacity:.45}
+/* Startbildschirm */
+.splash{position:fixed;inset:0;z-index:200;background:#04060D;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .38s}
+.splash[hidden],.toast[hidden],.pfline[hidden]{display:none}
+.splash.out{opacity:0}
+.splash svg{width:min(46vw,220px);height:auto;overflow:visible}
+.splash path{fill:none;stroke-linejoin:round;stroke-linecap:round}
+.splash .h1{stroke:#1f6176;stroke-width:8;stroke-dasharray:1;stroke-dashoffset:1}
+.splash .h2{stroke:#9fe9ff;stroke-width:11;stroke-dasharray:1;stroke-dashoffset:1}
+.splash .ar{stroke:#9fe9ff;stroke-width:11;opacity:0}
+.splash .cr path{stroke:#9fe9ff;stroke-width:11}
+.splash .cr .in{stroke-width:8}
+.splash .cr{opacity:0;transform-box:fill-box;transform-origin:center}
+.splash b{font:700 26px/1 "Rajdhani",system-ui,sans-serif;letter-spacing:.5em;padding-left:.5em;color:#e9eef7;opacity:0}
+.splash.go .h1{animation:spDraw .7s .05s cubic-bezier(.5,0,.3,1) forwards}
+.splash.go .h2{animation:spDraw .75s .15s cubic-bezier(.5,0,.3,1) forwards}
+.splash.go .ar{animation:spFade .35s .7s ease-out forwards}
+.splash.go .cr{animation:spCrystal .6s .55s cubic-bezier(.2,.8,.2,1) forwards}
+.splash.go b{animation:spText .5s .85s ease-out forwards}
+@keyframes spDraw{to{stroke-dashoffset:0}}
+@keyframes spFade{to{opacity:1}}
+@keyframes spCrystal{0%{opacity:0;transform:scale(.6)}55%{opacity:1;transform:scale(1.08);filter:drop-shadow(0 0 22px #4fd6ff) brightness(1.5)}100%{opacity:1;transform:scale(1);filter:drop-shadow(0 0 8px rgba(79,214,255,.55))}}
+@keyframes spText{from{opacity:0;letter-spacing:.9em}to{opacity:1;letter-spacing:.5em}}
+.splash.rm *{animation:none!important}
+.splash.rm .h1,.splash.rm .h2{stroke-dashoffset:0}
+.splash.rm .ar,.splash.rm .cr,.splash.rm b{opacity:1}
+/* Banner für Errungenschaften und Level */
+.toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 10px);z-index:150;width:min(92vw,420px);display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:14px;background:rgba(7,11,20,.95);border:1px solid rgba(159,233,255,.45);box-shadow:0 10px 30px rgba(0,0,0,.6),0 0 24px rgba(79,214,255,.18);transform:translate(-50%,-140%);transition:transform .32s cubic-bezier(.2,.8,.2,1),opacity .26s}
+.toast.in{transform:translate(-50%,0)}
+.toast.out{transform:translate(-50%,-140%);opacity:0}
+.toast i svg{width:38px;height:42px;display:block}
+.toast div{display:flex;flex-direction:column;gap:2px;min-width:0}
+.toast small{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.toast b{font-size:20px;line-height:1.1}
+.toast span{font-size:15px;color:#9fe9ff}
+.toast.big{border-color:rgba(232,196,106,.6);box-shadow:0 10px 30px rgba(0,0,0,.6),0 0 26px rgba(232,196,106,.22)}
+.toast.big span{color:#e8c46a}
+/* Profilzeile und Profil */
+.pfline{display:flex;flex-direction:column;align-items:flex-start;gap:5px;width:100%;min-height:0;margin-top:2px;padding:4px 0 0;background:none;border:0;border-radius:0;font:500 16px/1.1 "Rajdhani",system-ui,sans-serif;color:var(--mute);text-align:left;text-shadow:0 1px 3px rgba(0,0,0,.9)}
+.pfline b{color:var(--ink);font-weight:700}
+.pfline i,.pf-head .xpbar{display:block;width:min(220px,60%);height:3px;border-radius:2px;background:rgba(79,214,255,.15);overflow:hidden}
+.pfline i em,.pf-head .xpbar em{display:block;height:100%;background:var(--cy)}
+.pf-head{display:flex;align-items:center;gap:14px;margin:4px 0 10px}
+.pf-head>svg{width:64px;height:70px;flex:none}
+.pf-head div{display:flex;flex-direction:column;gap:4px;flex:1;min-width:0}
+.pf-head b{font-size:24px;line-height:1}
+.pf-head span{color:#9fe9ff;font-size:17px}
+.pf-head .xpbar{width:100%;height:5px}
+.pf-head small{color:var(--mute);font-size:14px}
+.pf-stats{color:var(--mute);font-size:15px}
+.achs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0 12px}
+.ach{display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:10px;border-radius:12px;border:1px solid #1a2233;background:rgba(7,11,20,.6);opacity:.8}
+.ach.got{opacity:1;border-color:rgba(159,233,255,.35)}
+.ach.got.big{border-color:rgba(232,196,106,.5)}
+.ach svg{width:30px;height:33px}
+.ach b{font-size:16px;line-height:1.1}
+.ach small{font-size:13.5px;line-height:1.25;color:var(--mute)}
+.pf-in{width:100%;min-height:48px;margin-bottom:6px;padding:0 14px;border-radius:10px;border:1px solid rgba(79,214,255,.35);background:rgba(3,6,12,.85);color:var(--ink);font:600 18px/1 "Rajdhani",system-ui,sans-serif;-webkit-user-select:text;user-select:text}
+.pf-form{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+#pan .pf-form button{text-align:center}
+#pan .pf-form button.on{background:rgba(79,214,255,.16);border-color:var(--cy);color:var(--cy)}
+#pan button[data-a="pfSave"]{text-align:center}
 
 /* ---------- Deckbau ---------- */
 .dsum{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}
@@ -463,12 +524,15 @@ body.duel-on #gm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 </style>
 </head>
 <body>
+<div class="splash" id="splash" hidden aria-hidden="true"><svg viewBox="0 0 512 512"><path class="h1" pathLength="1" d="M256 70L422.3 166V358L256 454L89.7 358V166Z"/><path class="h2" pathLength="1" d="M256 92L403.2 177V347L256 432L108.8 347V177Z"/><path class="ar" d="M222 150L256 130L290 150M222 178L256 158L290 178"/><g class="cr"><path d="M256 200L300 258L288 358L256 412L224 354L212 260Z"/><path class="in" d="M256 200L263 302L256 412M212 260L263 302L300 258"/></g></svg><b>SPLINTERGATE</b></div>
+<div class="toast" id="toast" hidden role="status" aria-live="polite"></div>
 <div class="wood"></div>
 <div class="app">
   <header class="top">
     <h1>Splintergate</h1>
     <button class="ib" id="menuBtn" aria-label="Menü"><svg viewBox="0 0 24 24" fill="none" stroke="#e9eef7" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </header>
+  <button class="pfline" id="pfBtn" hidden></button>
   <div class="gm" id="gm" aria-live="polite"></div>
   <main class="view" id="v-home">
     <div class="stage home" id="homeFelt">
@@ -576,9 +640,14 @@ body.duel-on #gm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 <script>
 {
 'use strict';
-const APP_VERSION = '0.7.1';
+const APP_VERSION = '0.8.0';
 const PREVIEW = true; // Vorabversion: Test-Code im Menü, fällt mit 1.0.0 weg
 const NEWS = [
+  {v: '0.8.0', d: '5. Dezember 2026', t: 'Testversion', items: [
+    'Kurzer Startbildschirm beim Öffnen. Antippen überspringt ihn.',
+    'Profil mit Name und Titelform. Splintergate fragt beim nächsten Start danach, ändern kannst du es im Profil.',
+    'Eigenes Level: Erfahrung gibt es fürs Öffnen von Splittern, neue Karten, Schatten und Heldentaten, Duelle und Errungenschaften. Alle paar Level wartet ein neuer Titel.',
+    'Errungenschaften im Profil, einige davon geheim. Was dein Spielstand schon erfüllt, wird nachgetragen.']},
   {v: '0.7.1', d: '2. Dezember 2026', t: 'Testversion', items: [
     'Erste Testversion auf GitHub. Bilder und Schriften liegen jetzt direkt neben der App, ohne Unterordner.']},
   {v: '0.7.0', d: '2. Dezember 2026', t: 'Vorabversion', items: [
@@ -1533,7 +1602,8 @@ function def() {
     code: {base: null, max: {w: 0, l: 0, h: 0}, herr: {}, count: 0, lastAt: 0},
     packs: {unopened: 0, opened: 0, sinceA: 0, sinceS: 0},
     cards: {}, variants: {}, shadows: {}, deeds: {}, log: [],
-    deck: {cards: [], banner: null}, duel: {tutorial: false, stats: {}}, frag: {total: 0}};
+    deck: {cards: [], banner: null}, duel: {tutorial: false, stats: {}}, frag: {total: 0},
+    prof: {v: 0, name: '', form: 'm', xp: 0, lv: 1, ach: {}, f: {}, n: {trade: 0}, streak: 0, best: 0}};
 }
 function migrate(s) {
   const d = def();
@@ -1541,7 +1611,7 @@ function migrate(s) {
   for (const k in d) if (s[k] === undefined) s[k] = d[k];
   /* Ältere Stände: S-Zähler aus den bisher geöffneten Splittern ableiten */
   if (s.packs && s.packs.sinceS === undefined) s.packs.sinceS = Object.keys(s.cards || {}).some(id => CARD[id] && CARD[id].rk === 'S' && s.cards[id].n > 0) ? 0 : (s.packs.opened || 0);
-  for (const k of ['code', 'packs', 'deck', 'duel']) for (const j in d[k]) if (s[k][j] === undefined) s[k][j] = d[k][j];
+  for (const k of ['code', 'packs', 'deck', 'duel', 'prof']) for (const j in d[k]) if (s[k][j] === undefined) s[k][j] = d[k][j];
   if (!s.code.max || typeof s.code.max !== 'object') s.code.max = {w: 0, l: 0, h: 0};
   s.schema = 1; return s;
 }
@@ -1577,9 +1647,11 @@ function makePack() {
     S.cards[c.id] = {n: prev + 1, at: cur ? cur.at : Date.now(), seen: prev ? cur.seen : false};
     let v = null;
     if ((r === 'A' || r === 'S') && Math.random() < .10) v = 'holo'; else if (Math.random() < .05) v = 'shiny';
-    if (v) { const k = c.id + '|' + v, o = S.variants[k]; S.variants[k] = {n: (o ? o.n : 0) + 1, at: o ? o.at : Date.now(), seen: false}; }
+    if (v) { const k = c.id + '|' + v, o = S.variants[k]; S.variants[k] = {n: (o ? o.n : 0) + 1, at: o ? o.at : Date.now(), seen: false}; if (!o) gainXP(XPV.variant); }
+    if (!prev) gainXP(XPV.card);
     out.push({c, isNew: !prev, n: prev + 1, v});
   }
+  gainXP(XPV.pack);
   out.sort((a, b) => ORD.indexOf(a.c.rk) - ORD.indexOf(b.c.rk));
   P.unopened = Math.max(0, P.unopened - 1);
   logAdd('pack', {cards: out.map(o => o.c.id + (o.v ? '|' + o.v : ''))});
@@ -1622,7 +1694,7 @@ function applyCode(st) {
   for (const g in sh) {
     if (!SBY[g]) continue;
     const r = int(sh[g], 1, 7), cur = S.shadows[g];
-    if (!cur || r > cur.rank) { res.shadows.push({gid: g, rank: r, prev: cur ? cur.rank : 0}); S.shadows[g] = {rank: r, at: cur ? cur.at : Date.now(), seen: false}; }
+    if (!cur || r > cur.rank) { gainXP(cur ? XPV.shadowUp : XPV.shadow); res.shadows.push({gid: g, rank: r, prev: cur ? cur.rank : 0}); S.shadows[g] = {rank: r, at: cur ? cur.at : Date.now(), seen: false}; }
   }
   const b = st.b && typeof st.b === 'object' ? st.b : {};
   for (const g in b) {
@@ -1632,7 +1704,7 @@ function applyCode(st) {
     const up = !cur || n.g > cur.g, better = up || (n.t && n.t >= (cur.t || '') && (n.x !== cur.x || n.u !== cur.u));
     if (!better) continue;
     S.deeds[g] = {g: cur ? Math.max(cur.g, n.g) : n.g, x: n.x, u: n.u, t: n.t, at: up ? Date.now() : cur.at || Date.now(), seen: up ? false : cur.seen};
-    if (up) res.deeds.push({kind: 'deed', g, prevG: cur ? cur.g : -1});
+    if (up) { gainXP(cur ? XPV.deedUp : XPV.deed); res.deeds.push({kind: 'deed', g, prevG: cur ? cur.g : -1}); }
   }
   S.packs.unopened += res.starter + res.packs;
   C.count++; C.lastAt = Date.now();
@@ -1654,6 +1726,7 @@ function show(v) {
   if (v === 'table') layout();
   if (v === 'deck') renderDeck();
   if (v === 'duel') renderDuel();
+  if (v === 'home' || v === 'album' || v === 'deck' || v === 'code') profTick(); else renderProfLine();
 }
 function stackSVG() {
   const F = ['url(#hs1)', 'url(#hs2)', '#145a7a', '#0e3a52', '#1f86a8', '#5fdcff'];
@@ -1988,7 +2061,7 @@ function doTrade(id) {
     const src = byRank(c.rk).filter(x => S.cards[x.id] && S.cards[x.id].n > 1).sort((a, b) => S.cards[b.id].n - S.cards[a.id].n)[0];
     S.cards[src.id].n--;
   }
-  S.cards[id] = {n: 1, at: Date.now(), seen: false};
+  S.cards[id] = {n: 1, at: Date.now(), seen: false}; S.prof.n.trade = (S.prof.n.trade || 0) + 1; gainXP(XPV.card);
   logAdd('trade', {r: c.rk, got: id}); save();
   closeSheet(); renderAlbum(); setGM(`Getauscht: drei doppelte gegen ${c.name}.`);
 }
@@ -2064,9 +2137,11 @@ function redeem() {
 
 /* ---------- Blatt von unten: Menü, Neuigkeiten, Wahrscheinlichkeiten, Backup ---------- */
 function sheet(html, close) { $('pan').innerHTML = html + `<button class="close-s">${close || 'Schließen'}</button>`; $('sheet').classList.add('show'); $('pan').scrollTop = 0; }
-function closeSheet() { $('sheet').classList.remove('show'); }
+let sheetNext = null;
+function closeSheet() { $('sheet').classList.remove('show'); if (sheetNext) { const f = sheetNext; sheetNext = null; setTimeout(f, 280); } }
 function openMenu() {
   sheet(`<h3>Menü</h3>
+    <button data-a="profile">Profil</button>
     <button data-a="news">Neuigkeiten</button>
     <button data-a="odds">Wahrscheinlichkeiten</button>
     <button data-a="rules">Spielregeln</button>
@@ -2128,6 +2203,8 @@ function testCode() {
   setGM('Test-Code eingesetzt. Tippe auf Einlösen.');
 }
 const ACT = {
+  profile: openProfile, pfEdit: () => profSetup(false), pfSave: profSave,
+  pfForm: b => { pfForm = b.dataset.f; for (const x of $('pan').querySelectorAll('[data-a="pfForm"]')) x.classList.toggle('on', x === b); },
   news: showNews, odds: showOdds, exp: exportBackup,
   imp: () => { closeSheet(); $('fileIn').value = ''; $('fileIn').click(); },
   impOk: () => { if (!pendingImport) return; S = migrate(pendingImport); pendingImport = null; save(); closeSheet(); show('home'); setGM('Backup geladen.'); },
@@ -2153,6 +2230,145 @@ function openDetail(s) {
   const v = s.el.classList.contains('v-holo') ? 'v-holo' : s.el.classList.contains('v-shiny') ? 'v-shiny' : '';
   const cap = s.gname ? `${s.c.name} · ${s.gname}` : `Rang ${s.c.rk} · ${s.c.name}${v === 'v-holo' ? ' · Holo' : v === 'v-shiny' ? ' · schillernd' : ''}`;
   openDetailCard(front(s.c), glowOf(s.c), v, cap);
+}
+
+/* ---------- Profil: Name, Level, Errungenschaften, Startbildschirm ---------- */
+const TITLES = [[1, 'Neuling', 'Neuling'], [5, 'Splittersammler', 'Splittersammlerin'], [10, 'Kartenkundiger', 'Kartenkundige'], [15, 'Torgänger', 'Torgängerin'], [20, 'Torhüter', 'Torhüterin'], [30, 'Großmeister', 'Großmeisterin'], [50, 'Legende', 'Legende']];
+const XPV = {pack: 5, card: 10, variant: 20, shadow: 25, shadowUp: 15, deed: 15, deedUp: 10, lose: 3, draw: 5, win: {leicht: 10, mittel: 15, schwer: 25, gnadenlos: 50}, ach: 50, achBig: 100};
+const lvlCost = n => 100 + 20 * (n - 1);
+function lvlOf(xp) { let n = 1, need = lvlCost(1); while (xp >= need) { xp -= need; n++; need = lvlCost(n); } return {n, cur: xp, need}; }
+const titleAt = n => { let t = TITLES[0]; for (const x of TITLES) if (n >= x[0]) t = x; return S.prof.form === 'w' ? t[2] : t[1]; };
+const pName = () => S.prof.name || 'Profil';
+
+/* Errungenschaften: p liefert [Stand, Ziel]; geheime zeigen weder Namen noch Bedingung */
+const winsAll = () => Object.values(S.duel.stats).reduce((a, x) => a + x.w, 0) + Object.values(S.duel.ffa || {}).reduce((a, f) => a + (f[0] || 0), 0);
+const setOwned = L => L.filter(c => owned(c.id)).length;
+const ACH = [
+  {id: 'riss', n: 'Erster Riss', d: 'Öffne deinen ersten Splitter.', p: () => [S.packs.opened, 1]},
+  {id: 'haufen', n: 'Splitterhaufen', d: 'Öffne 25 Splitter.', p: () => [S.packs.opened, 25]},
+  {id: 'berg', n: 'Splitterberg', d: 'Öffne 100 Splitter.', big: 1, p: () => [S.packs.opened, 100]},
+  {id: 'set1', n: 'Das erste Tor', d: 'Vervollständige Set 1.', big: 1, p: () => [setOwned(SET1), SET1.length]},
+  {id: 'set2', n: 'Frost, Glut und Gift', d: 'Vervollständige Set 2.', big: 1, p: () => [setOwned(SET2), SET2.length]},
+  {id: 'gold', n: 'Goldener Moment', d: 'Ziehe deine erste S-Karte.', p: () => [byRank('S').some(c => owned(c.id)) ? 1 : 0, 1]},
+  {id: 'shiny', n: 'Schillernd', d: 'Ziehe deine erste schillernde Karte.', p: () => [Object.keys(S.variants).some(k => k.endsWith('|shiny')) ? 1 : 0, 1]},
+  {id: 'holo', n: 'Regenbogen', d: 'Ziehe deine erste Holo-Karte.', p: () => [Object.keys(S.variants).some(k => k.endsWith('|holo')) ? 1 : 0, 1]},
+  {id: 'reihe', n: 'Volle Reihe', d: 'Erwecke alle 9 Schatten in GYM.LOG.', big: 1, p: () => [Object.keys(S.shadows).length, 9]},
+  {id: 'heldenbuch', n: 'Heldenbuch', d: 'Sammle alle 6 Heldentaten.', p: () => [Object.keys(S.deeds).length, 6]},
+  {id: 'meister', n: 'Meisterhand', d: 'Bring eine Heldentat in die Meister-Liga.', big: 1, p: () => [Object.values(S.deeds).some(d => d.g >= 6) ? 1 : 0, 1]},
+  {id: 'tausch', n: 'Tauschhandel', d: 'Tausche drei doppelte gegen eine fehlende Karte.', p: () => [S.prof.n.trade || 0, 1]},
+  {id: 'schmied', n: 'Fragmentschmied', d: 'Tausche Karten gegen Schattenfragmente.', p: () => [S.frag.total > 0 ? 1 : 0, 1]},
+  {id: 'gelernt', n: 'Gelernt ist gelernt', d: 'Schließe das Lernduell ab.', p: () => [S.duel.tutorial ? 1 : 0, 1]},
+  {id: 'sieg', n: 'Erster Sieg', d: 'Gewinne ein Duell.', p: () => [winsAll(), 1]},
+  {id: 'torbrecher', n: 'Torbrecher', d: 'Besiege Portarius am Tor.', p: () => [beaten('portarius') ? 1 : 0, 1]},
+  {id: 'neun', n: 'Neun von neun', d: 'Besiege alle Gegner.', big: 1, p: () => [OPP.filter(o => beaten(o.id)).length, OPP.length]},
+  {id: 'gnade', n: 'Ohne Gnade', d: 'Gewinne auf Gnadenlos.', big: 1, p: () => [S.prof.f.gn ? 1 : 0, 1]},
+  {id: 'allein', n: 'Allein gegen alle', d: 'Werde Erster in einem Spiel zu viert.', p: () => [S.duel.ffa && S.duel.ffa[4] && S.duel.ffa[4][0] ? 1 : 0, 1]},
+  {id: 'haar', n: 'Um Haaresbreite', d: 'Gewinne mit genau einem Punkt Vorsprung.', secret: 1, p: () => [S.prof.f.one ? 1 : 0, 1]},
+  {id: 'serie', n: 'Unaufhaltsam', d: 'Gewinne fünf Duelle in Folge.', secret: 1, p: () => [Math.min(S.prof.best || 0, 5), 5]}];
+
+let toastQ = [], toastOn = false;
+function gainXP(n) { if (n > 0) S.prof.xp += n; }
+/* An ruhigen Stellen prüfen, damit nichts während eines Aufdeckens verraten wird */
+function profTick(quiet) {
+  if (!(S.prof.v >= 1) && !quiet) return [];
+  const got = [];
+  for (const a of ACH) if (!S.prof.ach[a.id]) { const [c, m] = a.p(); if (c >= m) { S.prof.ach[a.id] = Date.now(); gainXP(a.big ? XPV.achBig : XPV.ach); got.push(a); } }
+  const L = lvlOf(S.prof.xp).n, up = L > S.prof.lv, tOld = titleAt(S.prof.lv);
+  if (got.length || up) save();
+  if (quiet) { S.prof.lv = L; save(); renderProfLine(); return got; }
+  for (const a of got) toast('Errungenschaft', a.n, `+${a.big ? XPV.achBig : XPV.ach} EP`, a.big ? 'big' : '');
+  if (up) { const t = titleAt(L); toast('Level aufgestiegen', `Level ${L}`, t !== tOld ? `Neuer Titel: ${t}` : titleAt(L), 'lv'); S.prof.lv = L; save(); }
+  renderProfLine();
+  return got;
+}
+function toast(k, n, s, cls) { toastQ.push({k, n, s, cls}); if (!toastOn) nextToast(); }
+function nextToast() {
+  const t = toastQ.shift(), el = $('toast'); if (!t) { toastOn = false; el.hidden = true; return; }
+  toastOn = true;
+  el.className = 'toast ' + (t.cls || '');
+  el.innerHTML = `<i>${hexBadge(t.cls === 'lv' ? '#4fd6ff' : t.cls === 'big' ? '#e8c46a' : '#9fe9ff', t.cls === 'lv' ? '▲' : '✦')}</i><div><small>${esc(t.k)}</small><b>${esc(t.n)}</b><span>${esc(t.s)}</span></div>`;
+  el.hidden = false; el.classList.remove('out'); void el.offsetWidth; el.classList.add('in');
+  clearTimeout(nextToast.t); nextToast.t = setTimeout(hideToast, 2800);
+}
+function hideToast() { const el = $('toast'); el.classList.add('out'); clearTimeout(nextToast.t); nextToast.t = setTimeout(nextToast, 260); }
+const hexBadge = (col, sym) => `<svg viewBox="0 0 40 44" aria-hidden="true"><path d="M20 2l17 10v20L20 42 3 32V12z" fill="rgba(4,6,13,.85)" stroke="${col}" stroke-width="2.4" stroke-linejoin="round"/><text x="20" y="27.5" text-anchor="middle" font-size="16" font-weight="700" fill="${col}">${sym}</text></svg>`;
+
+/* Erfahrung aus Duellen, dazu Serien und die geheimen Bedingungen */
+function profDuel(r) {
+  const P = S.prof;
+  if (r.win) { gainXP(XPV.win[r.lvl] || XPV.win.mittel); P.streak = (P.streak || 0) + 1; P.best = Math.max(P.best || 0, P.streak); if (r.margin === 1) P.f.one = 1; if (r.gn) P.f.gn = 1; }
+  else { gainXP(r.draw ? XPV.draw : XPV.lose); P.streak = 0; }
+}
+
+/* Zeile auf der Startseite */
+function renderProfLine() {
+  const b = $('pfBtn'); if (!b) return;
+  b.hidden = view !== 'home';
+  const L = lvlOf(S.prof.xp);
+  b.innerHTML = `<span><b>${esc(pName())}</b> · ${esc(titleAt(L.n))} · Lv ${L.n}</span><i><em style="width:${Math.round(L.cur / L.need * 100)}%"></em></i>`;
+  b.setAttribute('aria-label', `Profil: ${pName()}, ${titleAt(L.n)}, Level ${L.n}`);
+}
+function openProfile() {
+  const L = lvlOf(S.prof.xp), got = ACH.filter(a => S.prof.ach[a.id]).length;
+  const tile = a => {
+    const has = S.prof.ach[a.id], [c, m] = a.p(), hide = a.secret && !has;
+    const col = has ? (a.big ? '#e8c46a' : '#9fe9ff') : '#3a4658';
+    const sub = hide ? 'Geheim' : has ? `${a.d} · ${new Date(has).toLocaleDateString('de-DE', {day: 'numeric', month: 'short', year: 'numeric'})}` : m > 1 ? `${a.d} · ${Math.min(c, m)} von ${m}` : a.d;
+    return `<div class="ach${has ? ' got' : ''}${a.big ? ' big' : ''}">${hexBadge(col, hide ? '?' : has ? '✦' : '·')}<b>${hide ? '???' : esc(a.n)}</b><small>${esc(sub)}</small></div>`;
+  };
+  sheet(`<h3>Profil</h3>
+    <div class="pf-head">${hexBadge('#4fd6ff', L.n)}<div><b>${esc(S.prof.name || 'Ohne Namen')}</b><span>${esc(titleAt(L.n))}</span><i class="xpbar"><em style="width:${Math.round(L.cur / L.need * 100)}%"></em></i><small>${L.cur} von ${L.need} EP bis Level ${L.n + 1}</small></div></div>
+    <p class="pf-stats">${S.packs.opened} Splitter geöffnet · ${ownCount()} von ${ALL.length} Karten · ${winsAll()} ${winsAll() === 1 ? 'Sieg' : 'Siege'}</p>
+    <h4>Errungenschaften · ${got} von ${ACH.length}</h4>
+    <div class="achs">${ACH.map(tile).join('')}</div>
+    <button data-a="pfEdit">Name und Titelform ändern</button>`);
+}
+let pfForm = 'm';
+function profSetup(first) {
+  pfForm = S.prof.form || 'm';
+  sheet(`<h3>${first ? 'Willkommen am Tor' : 'Profil bearbeiten'}</h3>
+    <p>${first ? 'Wie soll der Spielleiter dich nennen?' : 'Dein Name in Splintergate.'}</p>
+    <input id="pfName" class="pf-in" maxlength="16" autocomplete="off" autocapitalize="words" spellcheck="false" value="${esc(S.prof.name)}" placeholder="Name" aria-label="Name">
+    <p>Titel in der Form</p>
+    <div class="pf-form"><button data-a="pfForm" data-f="m"${pfForm === 'm' ? ' class="on"' : ''}>männlich</button><button data-a="pfForm" data-f="w"${pfForm === 'w' ? ' class="on"' : ''}>weiblich</button></div>
+    <button class="main" data-a="pfSave">${first ? 'Los geht’s' : 'Speichern'}</button>`, first ? 'Später' : 'Zurück');
+  if (!first) $('pan').querySelector('.close-s').dataset.a = 'profile';
+}
+function profSave() {
+  const v = ($('pfName').value || '').replace(/\s+/g, ' ').trim().slice(0, 16);
+  if (!v) { $('pfName').focus(); return; }
+  const first = !S.prof.name;
+  S.prof.name = v; S.prof.form = pfForm; save(); renderProfLine();
+  if (first) { closeSheet(); setGM(`Willkommen am Tisch, ${v}.`); } else openProfile();
+}
+
+/* Einmal beim ersten Start dieser Version: Erfahrung aus dem bisherigen Spielstand nachtragen */
+function profRetro() {
+  if (S.prof.v >= 1) return null;
+  let xp = S.packs.opened * XPV.pack + ownCount() * XPV.card + Object.keys(S.variants).length * XPV.variant;
+  for (const g in S.shadows) xp += XPV.shadow + (S.shadows[g].rank - 1) * XPV.shadowUp;
+  for (const g in S.deeds) xp += XPV.deed + S.deeds[g].g * XPV.deedUp;
+  for (const st of Object.values(S.duel.stats)) xp += st.w * XPV.win.mittel + st.l * XPV.lose + st.d * XPV.draw;
+  for (const f of Object.values(S.duel.ffa || {})) f.forEach((k, i) => { xp += k * (i ? XPV.lose : XPV.win.mittel); });
+  S.prof.n.trade = S.log.filter(x => x.kind === 'trade').length;
+  for (const e of S.log) if (e.kind === 'duel' && (e.res === 'w' || e.place === 1)) {
+    if (e.lvl === 'gnadenlos') S.prof.f.gn = 1;
+    if (e.res === 'w' && e.a - e.b === 1) S.prof.f.one = 1;
+    if (e.place === 1 && e.pts && e.pts.length > 1 && e.pts[0][1] - e.pts[1][1] === 1) S.prof.f.one = 1;
+  }
+  S.prof.xp = xp; S.prof.v = 1;
+  const got = profTick(true);
+  return got.length || xp ? () => toast('Nachgetragen', `Level ${S.prof.lv}`, got.length ? `${got.length} ${got.length === 1 ? 'Errungenschaft' : 'Errungenschaften'} aus deinem Spielstand` : 'Erfahrung aus deinem Spielstand', 'lv') : null;
+}
+
+/* Startbildschirm: kurz, antippen überspringt */
+function splash(done) {
+  const el = $('splash'), rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let gone = false;
+  const end = () => { if (gone) return; gone = true; el.classList.add('out'); setTimeout(() => { el.hidden = true; done(); }, rm ? 150 : 380); };
+  el.hidden = false; el.classList.toggle('rm', rm); el.classList.add('go');
+  el.addEventListener('click', end, {once: true});
+  setTimeout(end, rm ? 500 : 1650);
 }
 
 /* ---------- Gegner ---------- */
@@ -2728,6 +2944,8 @@ function endDuel() {
     if (place === 1 && G.op.slice(1).every(x => x.lvl === 'schwer' || x.lvl === 'gnadenlos')) S.duel.hardWin = true;
     G.unlockMsg = !gnBefore && hardWon() ? 'Neue Stufe freigeschaltet: Gnadenlos.' : '';
     S.duel.ffa = S.duel.ffa || {}; const fs = S.duel.ffa[n] || (S.duel.ffa[n] = Array(n).fill(0)); fs[me]++;
+    const top = ['gnadenlos', 'schwer', 'mittel', 'leicht'].find(l => G.op.slice(1).some(x => x.lvl === l));
+    profDuel({win: place === 1, lvl: top, margin: place === 1 ? ord[0].a - ord[1].a : 0, gn: place === 1 && G.op.slice(1).every(x => x.lvl === 'gnadenlos')});
     logAdd('duel', {mode: n, opps: G.opps.map(o => o.id), lvl: G.lvlSel || null, place, pts: ord.map(x => [x.i, x.a])}); save();
     G.result = {multi: true, place, ord};
     renderDuel(); hideMsg();
@@ -2744,6 +2962,7 @@ function endDuel() {
   if (res === 'w' && !G.tut && (G.lvl === 'schwer' || G.lvl === 'gnadenlos')) S.duel.hardWin = true;
   G.firstTut = G.tut && !S.duel.tutorial; if (G.tut) S.duel.tutorial = true;
   G.unlockMsg = [openOpps().length > before ? `Neu freigeschaltet: ${openOpps()[before].name}.` : '', !gnBefore && hardWon() ? 'Neue Stufe freigeschaltet: Gnadenlos.' : ''].filter(Boolean).join(' ');
+  profDuel({win: res === 'w', draw: res === 'd', lvl: G.lvl, margin: a - b, gn: res === 'w' && G.lvl === 'gnadenlos'});
   logAdd('duel', {opp: G.o.id, lvl: G.lvl, a, b, res}); save();
   G.result = {a, b, res, tie};
   renderDuel(); hideMsg();
@@ -2754,6 +2973,7 @@ function endDuel() {
   E.hidden = false;
 }
 function showResult() {
+  setTimeout(profTick, 450);
   const R = G.result, btns = `<button class="main" data-a="again">Nochmal</button><button data-a="duelMenu">${G.multi ? 'Andere Gegner' : 'Anderer Gegner'}</button><button data-a="toDeck">Deck ändern</button><button data-a="home">Zum Tisch</button>`;
   if (R.multi) {
     const n = NP();
@@ -2767,7 +2987,7 @@ function giveUp() {
   if (!G || G.over) return;
   if (G.multi) { const n = NP(); S.duel.ffa = S.duel.ffa || {}; const fs = S.duel.ffa[n] || (S.duel.ffa[n] = Array(n).fill(0)); fs[n - 1]++; }
   else { const st = S.duel.stats[G.o.id] || (S.duel.stats[G.o.id] = {w: 0, l: 0, d: 0}); st.l++; }
-  save();
+  S.prof.streak = 0; save();
   G.over = true; G.cur = -1; closeSheet(); closeCoach(); hideMsg(); show('home'); setGM(G.multi ? 'Spiel aufgegeben.' : 'Duell aufgegeben.');
 }
 
@@ -2868,10 +3088,21 @@ $('fileIn').addEventListener('change', e => { const f = e.target.files && e.targ
 addEventListener('keydown', e => { if (e.key === 'Escape') { closeSheet(); closeCoach(); } });
 new ResizeObserver(() => { if (view === 'table') layout(); }).observe(stage);
 new ResizeObserver(() => { if (view === 'duel') renderDuel(); }).observe($('dStage'));
+const retroMsg = profRetro();
 show('home');
-if (S.seenVersion !== APP_VERSION) { S.seenVersion = APP_VERSION; save(); showNews(); }
+$('pfBtn').addEventListener('click', openProfile);
+$('toast').addEventListener('click', hideToast);
+$('pan').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'pfName') { e.preventDefault(); profSave(); } });
+const TEST = /[?&]test\b/.test(location.search);
+function afterStart() {
+  if (retroMsg) retroMsg();
+  const news = S.seenVersion !== APP_VERSION; if (news) { S.seenVersion = APP_VERSION; save(); }
+  if (!S.prof.name && (!TEST || /[?&]name\b/.test(location.search))) { sheetNext = news ? showNews : null; profSetup(true); }
+  else if (news) showNews();
+}
+if (TEST && !/[?&]splash\b/.test(location.search)) afterStart(); else splash(afterStart);
 if ('serviceWorker' in navigator && location.protocol === 'https:' && location.hostname.endsWith('github.io')) { try { navigator.serviceWorker.register('./sw.js').catch(() => {}); } catch (e) {} }
-if (/[?&]test\b/.test(location.search)) window.__sg = {closeCoach, coachOpen, DE, OPP, autoDeck, normDeck, startDuel, avail, save, setSP(v) { SP = v; }, get G() { return G; }, makePack, applyCode, decodeCode, encodeCode, dupCount, doTrade, canTrade, owned, doFrag, fragUnits, fragSurplus, fragCode, get S() { return S; }, reset() { S = def(); save(); }};
+if (TEST) window.__sg = {profTick, openProfile, lvlOf, ACH, closeCoach, coachOpen, DE, OPP, autoDeck, normDeck, startDuel, avail, save, setSP(v) { SP = v; }, get G() { return G; }, makePack, applyCode, decodeCode, encodeCode, dupCount, doTrade, canTrade, owned, doFrag, fragUnits, fragSurplus, fragCode, get S() { return S; }, reset() { S = def(); save(); }};
 
 }
 </script>
