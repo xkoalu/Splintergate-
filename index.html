@@ -521,30 +521,94 @@ body.duel-on #gm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #pan p.hint{font-size:14px;color:#9aa5b8;margin:6px 0 10px}
 .dend small.unl,#pan p.unl{color:#ffd27a!important;font-weight:600}
 
+/* ---------- 0.9.0: Leiste oben, Reiter unten, Lager ---------- */
+.top{display:flex;align-items:center;gap:10px;min-height:48px}
+.pfline{flex:1;flex-direction:row;align-items:center;gap:10px;width:auto;min-height:46px;margin:0;padding:0}
+.pfline>svg{width:34px;height:37px;flex:none}
+.pfline span{display:flex;flex-direction:column;gap:4px;min-width:0;flex:1}
+.pfline b{font-size:19px;line-height:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pfline small{font-size:14px;line-height:1;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pfline i{width:min(150px,80%)}
+.codeb{display:flex;align-items:center;gap:6px;flex:none;min-height:42px;padding:0 13px 0 10px;background:rgba(7,10,18,.78);font-size:17px}
+.codeb svg{width:22px;height:22px}
+.dleave,.dmore{display:none}
+body.duel-on .pfline,body.duel-on .codeb{display:none}
+body.duel-on .dleave{display:block}
+body.duel-on .dmore{display:grid;margin-left:auto}
+.tabs{position:relative;z-index:5;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin:8px calc(-1 * max(16px,env(safe-area-inset-right))) calc(-1 * max(12px,env(safe-area-inset-bottom))) calc(-1 * max(16px,env(safe-area-inset-left)));padding:5px max(8px,env(safe-area-inset-right)) max(6px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));background:rgba(5,8,15,.84);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid rgba(79,214,255,.18)}
+.tabs button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:52px;padding:2px 0 0;background:none;border:0;border-radius:0;color:#7d889c;font-size:13.5px;font-weight:600;letter-spacing:.02em}
+.tabs button:active{transform:none}
+.tabs svg{width:25px;height:25px}
+.tabs button[aria-current="page"]{color:var(--cy)}
+.tabs button[aria-current="page"]::before{content:"";position:absolute;top:-5px;left:30%;right:30%;height:2px;border-radius:2px;background:var(--cy)}
+.tabs .tb{position:absolute;top:1px;left:calc(50% + 7px);min-width:19px;height:19px;padding:0 5px;border-radius:10px;background:var(--cy);color:#03131c;font:700 13px/19px "Rajdhani",system-ui,sans-serif;font-style:normal;text-align:center}
+.tabs .tb.dot{min-width:0;width:10px;height:10px;padding:0;top:4px;left:calc(50% + 11px);background:#ffd27a}
+.tabs .tb[hidden]{display:none}
+body.notabs .tabs{display:none}
+/* Lager */
+.camp{position:fixed;top:0;bottom:0;left:0;right:0;max-width:760px;margin:0 auto;z-index:0;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;background:#05070c;scrollbar-width:none}
+.camp::-webkit-scrollbar{display:none}
+.camp[hidden]{display:none}
+.scene{position:relative;overflow:hidden;background:#0a0d14 url(lager-hg.jpg) center/100% 100% no-repeat}
+.lagerv{pointer-events:none}
+body.lager-on{background:#05070c}
+body.lager-on .wood{display:none}
+body.lager-on .app{pointer-events:none}
+body.lager-on .top,body.lager-on .tabs{pointer-events:auto}
+body.lager-on .gm{position:relative;z-index:2;margin:0 calc(-1 * max(16px,env(safe-area-inset-right))) 0 calc(-1 * max(16px,env(safe-area-inset-left)));padding:2px max(16px,env(safe-area-inset-right)) 16px max(16px,env(safe-area-inset-left));background:linear-gradient(rgba(5,7,12,.88),rgba(5,7,12,.62) 62%,rgba(5,7,12,0))}
+.bld{position:absolute;padding:0;min-height:0;background:none;border:0;border-radius:0;cursor:pointer;-webkit-touch-callout:none}
+.bld:active{transform:none}
+.bld:active img{filter:brightness(1.22)}
+.bld:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
+.bld img{position:relative;display:block;width:100%;height:100%;pointer-events:none;-webkit-user-drag:none}
+.bld .shd{position:absolute;left:2%;right:-4%;bottom:-2%;height:14%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.5),rgba(0,0,0,0));pointer-events:none}
+.bld .lbl{position:absolute;left:50%;bottom:0;z-index:3;transform:translate(-50%,30%);white-space:nowrap;padding:2px 8px 1px;border-radius:7px;background:rgba(5,8,15,.8);border:1px solid rgba(79,214,255,.32);font-size:13px;font-weight:700;line-height:1.25;letter-spacing:.04em;color:#e3ebf5;pointer-events:none}
+.bld .glow{position:absolute;left:24%;top:-6%;width:52%;height:84%;border-radius:50%;background:radial-gradient(closest-side,rgba(150,236,255,.42),rgba(79,214,255,.14) 55%,rgba(79,214,255,0));mix-blend-mode:screen;pointer-events:none;animation:breathe 3.6s ease-in-out infinite}
+.bld .cntb{position:absolute;right:12%;top:10%;z-index:3;width:34px;height:39px;display:grid;place-items:center;font-weight:700;font-size:19px;color:#03131c;background:var(--cy);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);animation:cntp 2.4s ease-in-out infinite}
+.bld .cntb[hidden]{display:none}
+@keyframes cntp{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+#pan .bst{font-size:14px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--cy);margin:0 0 4px}
+#pan .soonp{font-size:15px;color:var(--mute);margin-top:2px}
+#pan button + .soonp{margin-top:6px}
+/* Chronik (Platzhalter) */
+.soon{align-items:center;justify-content:center;text-align:center;gap:10px}
+.soon>:not(.bc){position:relative;z-index:2}
+.soon svg{width:64px;height:64px;opacity:.85}
+.soon b{font-size:22px}
+.soon p{color:#c3cad6;max-width:300px;font-size:16px;line-height:1.35}
+/* Duell-Reiter */
+#v-deck .big{margin:2px 0 10px}
+.vhead.dh{margin:0 0 6px}
+.vhead.dh h2{font-size:18px}
+/* Profil-Reiter */
+.profp{padding:14px 12px 10px}
+.pscroll{flex:1;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch;position:relative;z-index:2;padding:2px 6px 8px}
+.pscroll .plist{display:flex;flex-direction:column;gap:8px;margin:12px 0 14px}
+.pscroll .plist button{text-align:left;background:rgba(7,10,18,.84)}
+.pscroll h4{font-size:16px;font-weight:700;color:var(--cy);margin-top:4px}
+.pscroll .ver{font-size:14px;color:var(--mute);text-align:center;margin:6px 0 2px}
 </style>
 </head>
 <body>
 <div class="splash" id="splash" hidden aria-hidden="true"><svg viewBox="0 0 512 512"><path class="h1" pathLength="1" d="M256 70L422.3 166V358L256 454L89.7 358V166Z"/><path class="h2" pathLength="1" d="M256 92L403.2 177V347L256 432L108.8 347V177Z"/><path class="ar" d="M222 150L256 130L290 150M222 178L256 158L290 178"/><g class="cr"><path d="M256 200L300 258L288 358L256 412L224 354L212 260Z"/><path class="in" d="M256 200L263 302L256 412M212 260L263 302L300 258"/></g></svg><b>SPLINTERGATE</b></div>
 <div class="toast" id="toast" hidden role="status" aria-live="polite"></div>
 <div class="wood"></div>
+<div class="camp" id="camp" hidden><div class="scene" id="scene"></div></div>
 <div class="app">
-  <header class="top">
-    <h1>Splintergate</h1>
-    <button class="ib" id="menuBtn" aria-label="Menü"><svg viewBox="0 0 24 24" fill="none" stroke="#e9eef7" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <header class="top" id="topbar">
+    <button class="pfline" id="pfBtn"></button>
+    <button class="codeb" id="codeBtn" aria-label="Code aus GYM.LOG einlösen"><svg viewBox="0 0 26 26" fill="none" stroke="#4fd6ff" stroke-width="1.8" stroke-linejoin="round"><path d="M13 2l9.5 5.5v11L13 24l-9.5-5.5v-11z"/><path d="M13 8v9M9 13.5l4 4 4-4"/></svg><span>Code</span></button>
+    <button class="back dleave" id="dLeave">‹ Lager</button>
+    <button class="ib dmore" id="dMore" aria-label="Duell-Menü"><svg viewBox="0 0 24 24" fill="#e9eef7"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button>
   </header>
-  <button class="pfline" id="pfBtn" hidden></button>
   <div class="gm" id="gm" aria-live="polite"></div>
-  <main class="view" id="v-home">
-    <div class="stage home" id="homeFelt">
-      <i class="bc tl"></i><i class="bc tr"></i><i class="bc bl"></i><i class="bc br"></i>
-      <div class="stackwrap" id="stackWrap"><div id="stackSvg"></div><div class="cnt" id="cnt">0</div></div>
-    </div>
-    <button class="main big" id="openBtn">Splitter öffnen</button>
-    <div class="tiles">
-      <button class="tile" id="tDuel"><svg viewBox="0 0 26 26" fill="none" stroke="#4fd6ff" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="6" width="10" height="14" rx="1.5" transform="rotate(-10 8 13)"/><rect x="13" y="6" width="10" height="14" rx="1.5" transform="rotate(10 18 13)"/></svg><div><b>Duell</b><span id="duelSub">Gegen den Computer</span></div></button>
-      <button class="tile" id="tAlbum"><svg viewBox="0 0 26 26" fill="none" stroke="#4fd6ff" stroke-width="1.8"><rect x="3" y="3" width="8" height="9" rx="1"/><rect x="15" y="3" width="8" height="9" rx="1"/><rect x="3" y="15" width="8" height="9" rx="1"/><rect x="15" y="15" width="8" height="9" rx="1"/></svg><div><b>Album</b><span id="albumSub">Set 1 · 0 von 16</span></div></button>
-      <button class="tile" id="tDeck"><svg viewBox="0 0 26 26" fill="none" stroke="#4fd6ff" stroke-width="1.8"><rect x="6" y="5" width="13" height="17" rx="1.5"/><path d="M9 3h11a2 2 0 0 1 2 2v14"/></svg><div><b>Deck</b><span id="deckSub">20 Karten</span></div></button>
-      <button class="tile" id="tCode"><svg viewBox="0 0 26 26" fill="none" stroke="#4fd6ff" stroke-width="1.8" stroke-linejoin="round"><path d="M13 2l9.5 5.5v11L13 24l-9.5-5.5v-11z"/><path d="M13 8v9M9 13.5l4 4 4-4"/></svg><div><b>Code einlösen</b><span>Aus GYM.LOG</span></div></button>
+  <main class="view lagerv" id="v-lager"></main>
+  <main class="view" id="v-chronik" hidden>
+    <div class="vhead"><h2>Chronik</h2></div>
+    <div class="stage panel soon"><i class="bc tl"></i><i class="bc tr"></i><i class="bc bl"></i><i class="bc br"></i>
+      <svg viewBox="0 0 26 26" fill="none" stroke="#4fd6ff" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h6a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H3zM23 5h-6a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h7z"/></svg>
+      <b>Chronik des Tores</b>
+      <p>Hier beginnt bald die Geschichte des Tores, Kapitel für Kapitel, jedes mit einem eigenen Duell.</p>
     </div>
   </main>
   <main class="view" id="v-table" hidden>
@@ -583,10 +647,10 @@ body.duel-on #gm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
       </div>
       <canvas id="fx"></canvas>
     </div>
-    <div class="bar"><button id="b1">Zum Tisch</button><button id="b2">Alle aufdecken</button></div>
+    <div class="bar"><button id="b1">Zum Lager</button><button id="b2">Alle aufdecken</button></div>
   </main>
   <main class="view" id="v-album" hidden>
-    <div class="vhead"><button class="back" data-go="home">‹ Tisch</button><h2>Album</h2></div>
+    <div class="vhead"><h2>Album</h2></div>
     <div class="seg" role="tablist"><button data-tab="set">Set 1</button><button data-tab="set2">Set 2</button><button data-tab="shw">Schatten</button><button data-tab="deed">Taten</button><button data-tab="glanz">Glanz</button></div>
     <div class="stage panel"><i class="bc tl"></i><i class="bc tr"></i><i class="bc bl"></i><i class="bc br"></i>
       <div class="ptitle" id="aTitle"></div>
@@ -595,7 +659,7 @@ body.duel-on #gm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
     <button class="trade" id="tradeBtn" hidden>Tauschen: drei doppelte gegen eine fehlende</button>
   </main>
   <main class="view" id="v-code" hidden>
-    <div class="vhead"><button class="back" data-go="home">‹ Tisch</button><h2>Code einlösen</h2></div>
+    <div class="vhead"><button class="back" data-go="back">‹ Zurück</button><h2>Code einlösen</h2></div>
     <div class="stage panel code"><i class="bc tl"></i><i class="bc tr"></i><i class="bc bl"></i><i class="bc br"></i>
       <p>Kopiere in GYM.LOG deinen Code, füge ihn hier ein und löse ihn ein. Er enthält immer deinen ganzen Stand, doppelt wird nichts vergeben.</p>
       <textarea id="codeIn" placeholder="SG1." autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Code aus GYM.LOG"></textarea>
@@ -604,7 +668,8 @@ body.duel-on #gm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
     </div>
   </main>
   <main class="view" id="v-deck" hidden>
-    <div class="vhead"><button class="back" data-go="home">‹ Tisch</button><h2>Deck</h2></div>
+    <button class="main big" id="duelGo">Duell starten</button>
+    <div class="vhead dh"><h2>Dein Deck</h2></div>
     <div class="dsum" id="dSum"></div>
     <div class="bnr" id="dBanner"></div>
     <div class="stage panel"><i class="bc tl"></i><i class="bc tr"></i><i class="bc bl"></i><i class="bc br"></i>
@@ -628,6 +693,19 @@ body.duel-on #gm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
     </div>
     <div class="bar"><button id="bBan">Banner</button><button id="bAct" class="main">Zug beenden</button></div>
   </main>
+  <main class="view" id="v-prof" hidden>
+    <div class="vhead"><h2>Profil</h2></div>
+    <div class="stage panel profp"><i class="bc tl"></i><i class="bc tr"></i><i class="bc bl"></i><i class="bc br"></i>
+      <div class="pscroll" id="profBody"></div>
+    </div>
+  </main>
+  <nav class="tabs" id="tabs" aria-label="Bereiche">
+    <button data-tab="lager"><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M2.5 22h21M5 22l8-16 8 16M13 6v16M10 22l3-6 3 6M10.5 3.5l2.5 2.5 2.5-2.5"/></svg><span>Lager</span><i class="tb" id="tabBadge" hidden></i></button>
+    <button data-tab="chronik"><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 5h6a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H3zM23 5h-6a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h7z"/></svg><span>Chronik</span></button>
+    <button data-tab="deck"><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="6" width="10" height="14" rx="1.5" transform="rotate(-10 8 13)"/><rect x="13" y="6" width="10" height="14" rx="1.5" transform="rotate(10 18 13)"/></svg><span>Duell</span><i class="tb dot" id="tabDuel" hidden></i></button>
+    <button data-tab="album"><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="8" height="9" rx="1"/><rect x="15" y="3" width="8" height="9" rx="1"/><rect x="3" y="15" width="8" height="9" rx="1"/><rect x="15" y="15" width="8" height="9" rx="1"/></svg><span>Album</span></button>
+    <button data-tab="prof"><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M13 2l9.5 5.5v11L13 24l-9.5-5.5v-11z"/><circle cx="13" cy="11" r="3.2"/><path d="M7.6 19c1.3-2.4 3.1-3.4 5.4-3.4s4.1 1 5.4 3.4"/></svg><span>Profil</span></button>
+  </nav>
 </div>
 <div id="sheet" role="dialog" aria-modal="true"><div id="pan"></div></div>
 <div id="coach" role="dialog" aria-live="polite"><div class="spot"></div><div class="cbox"><p id="coachT"></p><small>Tippen zum Weiter</small></div></div>
@@ -640,9 +718,16 @@ body.duel-on #gm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 <script>
 {
 'use strict';
-const APP_VERSION = '0.8.0';
+const APP_VERSION = '0.9.0';
 const PREVIEW = true; // Vorabversion: Test-Code im Menü, fällt mit 1.0.0 weg
 const NEWS = [
+  {v: '0.9.0', d: '19. Dezember 2026', t: 'Testversion', items: [
+    'Neuer Rahmen: Oben stehen dein Profil und der Knopf für den Code aus GYM.LOG, unten fünf Reiter für Lager, Chronik, Duell, Album und Profil.',
+    'Das Lager ist die neue Startseite. Tippe auf ein Gebäude, dann öffnet sich sein Fenster. Ausbauen kannst du sie bald.',
+    'Deine Splitter liegen jetzt im Tor. Dort öffnest du sie auch.',
+    'Unter Duell liegen dein Deck und der Start ins nächste Duell.',
+    'Ein laufendes Duell bleibt erhalten, auch wenn du die App schließt. Mit dem Pfeil oben links kommst du ins Lager zurück, unter Duell geht es weiter.',
+    'Neuigkeiten, Spielregeln und Backup findest du jetzt im Profil.']},
   {v: '0.8.0', d: '5. Dezember 2026', t: 'Testversion', items: [
     'Kurzer Startbildschirm beim Öffnen. Antippen überspringt ihn.',
     'Profil mit Name und Titelform. Splintergate fragt beim nächsten Start danach, ändern kannst du es im Profil.',
@@ -1599,7 +1684,7 @@ const KEY = 'splintergate_v1_state';
 function def() {
   const t = Date.now();
   return {schema: 1, id: newId(), createdAt: t, updatedAt: t, seenVersion: null,
-    code: {base: null, max: {w: 0, l: 0, h: 0}, herr: {}, count: 0, lastAt: 0},
+    code: {base: null, max: {w: 0, l: 0, h: 0}, herr: {}, count: 0, lastAt: 0, xp: null},
     packs: {unopened: 0, opened: 0, sinceA: 0, sinceS: 0},
     cards: {}, variants: {}, shadows: {}, deeds: {}, log: [],
     deck: {cards: [], banner: null}, duel: {tutorial: false, stats: {}}, frag: {total: 0},
@@ -1690,6 +1775,7 @@ function applyCode(st) {
     res.packs = Math.max(0, W - C.max.w) + Math.max(0, Math.floor(L / 5) - Math.floor(C.max.l / 5)) + Math.max(0, H - C.max.h);
     C.max = {w: Math.max(C.max.w, W), l: Math.max(C.max.l, L), h: Math.max(C.max.h, H)};
   }
+  if (st.e !== undefined && st.e !== null && st.e !== '' && isFinite(+st.e)) { const E = int(st.e, 0, 1e9); if (!C.xp) C.xp = {base: E, max: E, at: Date.now()}; else C.xp.max = Math.max(C.xp.max, E); }
   const sh = st.s && typeof st.s === 'object' ? st.s : {};
   for (const g in sh) {
     if (!SBY[g]) continue;
@@ -1716,17 +1802,27 @@ function applyCode(st) {
 }
 
 /* ---------- Ansichten ---------- */
+const TABS = ['lager', 'chronik', 'deck', 'album', 'prof'];
+let lastTab = 'lager';
 function show(v) {
+  if (v === 'home') v = 'lager';
+  if (v === 'back') v = lastTab;
   for (const e of document.querySelectorAll('main.view')) e.hidden = e.id !== 'v-' + v;
-  view = v; document.body.classList.toggle('duel-on', v === 'duel');
+  view = v; if (TABS.includes(v)) lastTab = v;
+  const B = document.body.classList;
+  B.toggle('duel-on', v === 'duel'); B.toggle('lager-on', v === 'lager'); B.toggle('notabs', v === 'duel' || v === 'table');
+  $('camp').hidden = v !== 'lager';
+  for (const b of document.querySelectorAll('#tabs button')) { if (b.dataset.tab === v) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); }
   if (v !== 'table') { stopFx(); }
-  if (v === 'home') renderHome();
+  if (v === 'lager') renderLager();
   if (v === 'album') renderAlbum();
   if (v === 'code') $('codeRes').innerHTML = '';
   if (v === 'table') layout();
   if (v === 'deck') renderDeck();
   if (v === 'duel') renderDuel();
-  if (v === 'home' || v === 'album' || v === 'deck' || v === 'code') profTick(); else renderProfLine();
+  if (v === 'prof') renderProf();
+  renderTabs();
+  if (v !== 'table' && v !== 'duel') profTick(); else renderProfLine();
 }
 function stackSVG() {
   const F = ['url(#hs1)', 'url(#hs2)', '#145a7a', '#0e3a52', '#1f86a8', '#5fdcff'];
@@ -1735,18 +1831,7 @@ function stackSVG() {
     <ellipse cx="160" cy="150" rx="150" ry="110" fill="url(#hpool)"/><ellipse cx="160" cy="270" rx="92" ry="12" fill="#000" opacity=".5"/>
     <g class="hover">${one(36, 60, -20, .66, .85)}${one(150, 64, 17, .64, .85)}${one(92, 18, 0, .84, 1)}</g></svg>`;
 }
-function renderHome() {
-  const n = S.packs.unopened;
-  $('cnt').textContent = n; $('stackWrap').classList.toggle('empty', !n);
-  $('openBtn').disabled = !n; $('openBtn').textContent = n ? 'Splitter öffnen' : 'Kein Splitter da';
-  $('albumSub').textContent = `Set 1 und 2 · ${ownCount()} von ${ALL.length}`;
-  const dk = DE.checkDeck(normDeck().cards), wins = Object.values(S.duel.stats).reduce((a, x) => a + x.w, 0);
-  $('deckSub').textContent = dk.ok ? `${dk.macht} Macht` : S.deck.cards.length ? 'Noch nicht fertig' : 'Noch leer';
-  $('duelSub').textContent = G && !G.over ? 'Duell läuft' : !S.duel.tutorial ? 'Lernduell' : `${openOpps().length} von ${OPP.length} Gegnern frei`;
-  if (!S.code.base) setGM('Willkommen am Tisch. Löse deinen ersten Code aus GYM.LOG ein, dann liegen drei Starter-Splitter bereit.');
-  else if (n) setGM(n === 1 ? 'Ein Splitter liegt bereit.' : `${NUM[n] || n} Splitter liegen bereit.`);
-  else setGM('Alle Splitter sind offen. Das nächste Training in GYM.LOG bringt neue.');
-}
+function renderHome() { renderLager(); }
 
 /* ---------- Tisch: Splitter öffnen ---------- */
 function resetTable() {
@@ -1887,14 +1972,14 @@ function setBar(st) {
   const b1 = $('b1'), b2 = $('b2'), n = S.packs.unopened;
   const set = (b, txt, fn, main) => { b.textContent = txt; b.disabled = !fn; b.onclick = fn || null; b.classList.toggle('main', !!main); };
   if (st === 'busy') { b1.disabled = true; b2.disabled = true; return; }
-  if (st === 'shard') { set(b1, 'Zum Tisch', () => show('home')); set(b2, 'Alle aufdecken', null); }
-  if (st === 'flip') { set(b1, 'Zum Tisch', () => show('home')); set(b2, 'Alle aufdecken', revealAll); }
-  if (st === 'done') { set(b1, 'Zum Album', () => { albumTab = 'set'; show('album'); }); set(b2, n ? `Nächster Splitter (${n})` : 'Zum Tisch', n ? enterPack : () => show('home'), true); }
-  if (st === 'code') { set(b1, 'Zum Tisch', () => show('home')); set(b2, 'Aufdecken', () => slots[0] && onCard(slots[0]), true); }
+  if (st === 'shard') { set(b1, 'Zum Lager', () => show('home')); set(b2, 'Alle aufdecken', null); }
+  if (st === 'flip') { set(b1, 'Zum Lager', () => show('home')); set(b2, 'Alle aufdecken', revealAll); }
+  if (st === 'done') { set(b1, 'Zum Album', () => { albumTab = 'set'; show('album'); }); set(b2, n ? `Nächster Splitter (${n})` : 'Zum Lager', n ? enterPack : () => show('home'), true); }
+  if (st === 'code') { set(b1, 'Zum Lager', () => show('home')); set(b2, 'Aufdecken', () => slots[0] && onCard(slots[0]), true); }
   if (st === 'codeDone') {
     set(b1, 'Zum Album', () => { albumTab = slots[0] && slots[0].deed ? 'deed' : 'shw'; show('album'); });
     if (queue.length) set(b2, `${queue[0].kind === 'deed' ? 'Nächste Heldentat' : 'Nächster Schatten'} (${queue.length})`, nextShadow, true);
-    else set(b2, n ? `Splitter öffnen (${n})` : 'Zum Tisch', n ? enterPack : () => show('home'), true);
+    else set(b2, n ? `Splitter öffnen (${n})` : 'Zum Lager', n ? enterPack : () => show('home'), true);
   }
 }
 
@@ -2127,12 +2212,12 @@ function redeem() {
   if (!L.length) L.push('<li>Nichts Neues seit dem letzten Code.</li>');
   const n = S.packs.unopened;
   let btns = '';
-  if (queue.length) btns = `<div class="row2"><button data-go2="home">Zum Tisch</button><button class="main" id="goShadow">${queueLabel()}</button></div>`;
-  else if (n) btns = `<div class="row2"><button data-go2="home">Zum Tisch</button><button class="main" id="goPack">Splitter öffnen (${n})</button></div>`;
-  else btns = '<div class="row2"><button data-go2="home">Zum Tisch</button><button data-go2="album">Zum Album</button></div>';
+  if (queue.length) btns = `<div class="row2"><button data-go2="home">Zum Lager</button><button class="main" id="goShadow">${queueLabel()}</button></div>`;
+  else if (n) btns = `<div class="row2"><button data-go2="home">Zum Lager</button><button class="main" id="goPack">Splitter öffnen (${n})</button></div>`;
+  else btns = '<div class="row2"><button data-go2="home">Zum Lager</button><button data-go2="album">Zum Album</button></div>';
   out.innerHTML = `<ul>${L.join('')}</ul>${btns}`;
   $('codeIn').value = '';
-  setGM(res.starter ? 'Willkommen am Tisch. Dein erster Code ist eingelöst.' : 'Code eingelöst.');
+  setGM(res.starter ? 'Willkommen im Lager. Dein erster Code ist eingelöst.' : 'Code eingelöst.');
 }
 
 /* ---------- Blatt von unten: Menü, Neuigkeiten, Wahrscheinlichkeiten, Backup ---------- */
@@ -2189,7 +2274,7 @@ const TEST_S = [['igris', 3], ['tank', 1], ['iron', 5], ['tusk', 2], ['kaisel', 
 const TEST_B = {brust: [3, '80 kg × 6', 'Bankdrücken'], bauch: [2, '2:30 min', 'Unterarmstütz'], beine: [4, '110 kg × 5', 'Kniebeugen'], ruecken: [2, '65 kg × 10', 'Latziehen'], schultern: [5, '24 kg × 8', 'Schulterdrücken'], arme: [6, '20 kg × 8', 'Bizepscurls']};
 function testCode() {
   const m = S.code.max, first = !S.code.base;
-  const st = {v: 1, d: today(), w: first ? 12 : m.w + 2, l: first ? 21 : m.l + 5, s: {}, h: {}, b: {}};
+  const st = {v: 1, d: today(), w: first ? 12 : m.w + 2, l: first ? 21 : m.l + 5, e: S.code.xp ? S.code.xp.max + 310 : 48210, s: {}, h: {}, b: {}};
   for (const g in S.shadows) st.s[g] = S.shadows[g].rank;
   if (first) { st.s.igris = 3; st.s.tank = 1; }
   else {
@@ -2207,7 +2292,7 @@ const ACT = {
   pfForm: b => { pfForm = b.dataset.f; for (const x of $('pan').querySelectorAll('[data-a="pfForm"]')) x.classList.toggle('on', x === b); },
   news: showNews, odds: showOdds, exp: exportBackup,
   imp: () => { closeSheet(); $('fileIn').value = ''; $('fileIn').click(); },
-  impOk: () => { if (!pendingImport) return; S = migrate(pendingImport); pendingImport = null; save(); closeSheet(); show('home'); setGM('Backup geladen.'); },
+  impOk: () => { if (!pendingImport) return; if (G) G.over = true; G = null; S = migrate(pendingImport); pendingImport = null; save(); if (restoreDuel()) resumeLoop(G); closeSheet(); show('home'); setGM('Backup geladen.'); },
   test: testCode,
   trade: b => doTrade(b.dataset.id),
   tradeOpen: openTrade,
@@ -2303,26 +2388,12 @@ function profDuel(r) {
 /* Zeile auf der Startseite */
 function renderProfLine() {
   const b = $('pfBtn'); if (!b) return;
-  b.hidden = view !== 'home';
   const L = lvlOf(S.prof.xp);
-  b.innerHTML = `<span><b>${esc(pName())}</b> · ${esc(titleAt(L.n))} · Lv ${L.n}</span><i><em style="width:${Math.round(L.cur / L.need * 100)}%"></em></i>`;
+  b.innerHTML = `${hexBadge('#4fd6ff', L.n)}<span><b>${esc(pName())}</b><small>${esc(titleAt(L.n))} · Level ${L.n}</small><i><em style="width:${Math.round(L.cur / L.need * 100)}%"></em></i></span>`;
   b.setAttribute('aria-label', `Profil: ${pName()}, ${titleAt(L.n)}, Level ${L.n}`);
+  if (view === 'prof') renderProf();
 }
-function openProfile() {
-  const L = lvlOf(S.prof.xp), got = ACH.filter(a => S.prof.ach[a.id]).length;
-  const tile = a => {
-    const has = S.prof.ach[a.id], [c, m] = a.p(), hide = a.secret && !has;
-    const col = has ? (a.big ? '#e8c46a' : '#9fe9ff') : '#3a4658';
-    const sub = hide ? 'Geheim' : has ? `${a.d} · ${new Date(has).toLocaleDateString('de-DE', {day: 'numeric', month: 'short', year: 'numeric'})}` : m > 1 ? `${a.d} · ${Math.min(c, m)} von ${m}` : a.d;
-    return `<div class="ach${has ? ' got' : ''}${a.big ? ' big' : ''}">${hexBadge(col, hide ? '?' : has ? '✦' : '·')}<b>${hide ? '???' : esc(a.n)}</b><small>${esc(sub)}</small></div>`;
-  };
-  sheet(`<h3>Profil</h3>
-    <div class="pf-head">${hexBadge('#4fd6ff', L.n)}<div><b>${esc(S.prof.name || 'Ohne Namen')}</b><span>${esc(titleAt(L.n))}</span><i class="xpbar"><em style="width:${Math.round(L.cur / L.need * 100)}%"></em></i><small>${L.cur} von ${L.need} EP bis Level ${L.n + 1}</small></div></div>
-    <p class="pf-stats">${S.packs.opened} Splitter geöffnet · ${ownCount()} von ${ALL.length} Karten · ${winsAll()} ${winsAll() === 1 ? 'Sieg' : 'Siege'}</p>
-    <h4>Errungenschaften · ${got} von ${ACH.length}</h4>
-    <div class="achs">${ACH.map(tile).join('')}</div>
-    <button data-a="pfEdit">Name und Titelform ändern</button>`);
-}
+function openProfile() { closeSheet(); show('prof'); }
 let pfForm = 'm';
 function profSetup(first) {
   pfForm = S.prof.form || 'm';
@@ -2339,7 +2410,7 @@ function profSave() {
   if (!v) { $('pfName').focus(); return; }
   const first = !S.prof.name;
   S.prof.name = v; S.prof.form = pfForm; save(); renderProfLine();
-  if (first) { closeSheet(); setGM(`Willkommen am Tisch, ${v}.`); } else openProfile();
+  if (first) { closeSheet(); setGM(`Willkommen im Lager, ${v}.`); } else openProfile();
 }
 
 /* Einmal beim ersten Start dieser Version: Erfahrung aus dem bisherigen Spielstand nachtragen */
@@ -2471,7 +2542,8 @@ function renderDeck() {
   };
   const s1 = SET1.filter(c => a[c.id]).map(c => c.id), s2 = SET2.filter(c => a[c.id]).map(c => c.id), shs = SHW.map(shadowId).filter(Boolean);
   $('dList').innerHTML = (s1.length ? `<div class="dsec">Set 1</div>${s1.map(row).join('')}` : '') + (s2.length ? `<div class="dsec">Set 2</div>${s2.map(row).join('')}` : '') + (s1.length || s2.length ? '' : '<p class="empty-note">Öffne Splitter, um Karten zu sammeln.</p>') + (shs.length ? '<div class="dsec">Schatten</div>' + shs.map(row).join('') : '') + `<div class="dsec">Runen, immer verfügbar</div>${['r3', 'r2', 'r1'].map(row).join('')}`;
-  setGM(ck.ok ? 'Dein Deck ist bereit für das Duell.' : ck.errs[0] + '.');
+  $('duelGo').textContent = G && !G.over ? 'Duell fortsetzen' : !S.duel.tutorial ? 'Lernduell starten' : 'Duell starten';
+  setGM(G && !G.over ? 'Ein Duell läuft noch. Tippe oben auf Duell fortsetzen.' : ck.ok ? 'Dein Deck ist bereit für das Duell.' : ck.errs[0] + '.');
 }
 function deckClick(e) {
   const b = e.target.closest('button[data-id]'); if (!b) return;
@@ -2524,7 +2596,7 @@ const T6 = () => DE.CFG.turns;
 const NP = () => G.p.length;
 const opLvl = pi => G.op[pi].lvl;
 async function startDuel(opps, lvl, tut) {
-  closeSheet(); closeCoach();
+  closeSheet(); closeCoach(); dropRun();
   const R = DE.rng((Math.random() * 4294967295) >>> 0);
   const op = [null].concat(opps.map(o => ({o, lvl: tut ? 'leicht' : effLvl(o, lvl)})));
   const p = [DE.newPlayer(S.deck.cards, S.deck.banner, R, 'Du')].concat(op.slice(1).map(({o, lvl: l}) => DE.newPlayer(tut ? TUT : l === 'gnadenlos' && o.deckG || o.deck, tut ? null : o.banner, R, o.name)));
@@ -2565,6 +2637,7 @@ function resumeDuel() { show('duel'); renderDuel(); if (G.wake) { const w = G.wa
 async function duelLoop(g) {
   while (G === g && !G.over) {
     if (G.k >= NP() * T6()) return endDuel();
+    duelSnap('turn');
     await awake(g); if (G !== g || G.over) return;
     const pi = (G.first + G.k) % NP(), P = G.p[pi], t = Math.floor(G.k / NP());
     G.cur = pi; G.turnsLeft = T6() - 1 - t; G.lastTurn = G.turnsLeft === 0; G.busy = true; G.extraNow = false; sel = []; pending = null;
@@ -2580,7 +2653,7 @@ async function duelLoop(g) {
   }
 }
 async function humanStart(g) {
-  G.busy = false; renderDuel();
+  G.busy = false; renderDuel(); duelSnap('human');
   if (G.tut) await tutHints('turn');
 }
 function finishTurn() {
@@ -2619,7 +2692,7 @@ async function humanDo(a) {
   say(L.concat(ev));
   if (G.tut && S1) await tutHints('laid', S1);
   if (G !== g) return;
-  if (P.extra) { P.extra = false; G.extraNow = true; G.busy = false; setStatus('Noch eine Aktion'); renderDuel(); return; }
+  if (P.extra) { P.extra = false; G.extraNow = true; G.busy = false; setStatus('Noch eine Aktion'); renderDuel(); duelSnap('human'); return; }
   await endHuman();
 }
 async function endHuman() {
@@ -2627,7 +2700,7 @@ async function endHuman() {
   if (P.hand.length > DE.CFG.handMax) {
     G.discard = P.hand.length - DE.CFG.handMax; sel = []; G.busy = false;
     const w = G.discard === 1 ? 'eine Karte' : G.discard + ' Karten';
-    setStatus(`Abwerfen: ${w} wählen`); renderDuel();
+    setStatus(`Abwerfen: ${w} wählen`); renderDuel(); duelSnap('human');
     say([`Mehr als ${DE.CFG.handMax} Karten auf der Hand.`, `Wähle ${w} zum Abwerfen.`], 3200);
     if (G.tut) await tutHints('discard');
     return;
@@ -2700,7 +2773,7 @@ async function useBanner() {
   const g = G, P = G.p[0]; if (!P.banner || P.bannerUsed) return;
   G.busy = true; await withAnim(() => DE.applyBanner(G, 0)); if (G !== g) return;
   say([`Banner ${DBY[P.banner].name}`, ...flushEv().map(t => t.replace(/^Banner: /, ''))]);
-  G.busy = false; renderDuel();
+  G.busy = false; renderDuel(); duelSnap('human');
 }
 
 /* ---------- Zeichnen ---------- */
@@ -2937,6 +3010,7 @@ function placing() {
   return ord;
 }
 function endDuel() {
+  delete S.run;
   G.over = true; G.cur = -1; G.busy = true; closeCoach();
   const ord = placing();
   if (G.multi) {
@@ -2974,7 +3048,7 @@ function endDuel() {
 }
 function showResult() {
   setTimeout(profTick, 450);
-  const R = G.result, btns = `<button class="main" data-a="again">Nochmal</button><button data-a="duelMenu">${G.multi ? 'Andere Gegner' : 'Anderer Gegner'}</button><button data-a="toDeck">Deck ändern</button><button data-a="home">Zum Tisch</button>`;
+  const R = G.result, btns = `<button class="main" data-a="again">Nochmal</button><button data-a="duelMenu">${G.multi ? 'Andere Gegner' : 'Anderer Gegner'}</button><button data-a="toDeck">Deck ändern</button><button data-a="home">Zum Lager</button>`;
   if (R.multi) {
     const n = NP();
     sheet(`<h3>${R.place === 1 ? 'Sieg' : `Platz ${R.place} von ${n}`}</h3><ol class="rank sheetrank">${R.ord.map(x => `<li class="${x.i === 0 ? 'me' : ''}"><span>${esc(G.p[x.i].name)}</span><b>${x.a}</b></li>`).join('')}</ol>${G.unlockMsg ? `<p class="unl">${esc(G.unlockMsg)}</p>` : ''}${btns}`);
@@ -2987,7 +3061,7 @@ function giveUp() {
   if (!G || G.over) return;
   if (G.multi) { const n = NP(); S.duel.ffa = S.duel.ffa || {}; const fs = S.duel.ffa[n] || (S.duel.ffa[n] = Array(n).fill(0)); fs[n - 1]++; }
   else { const st = S.duel.stats[G.o.id] || (S.duel.stats[G.o.id] = {w: 0, l: 0, d: 0}); st.l++; }
-  S.prof.streak = 0; save();
+  S.prof.streak = 0; delete S.run; save();
   G.over = true; G.cur = -1; closeSheet(); closeCoach(); hideMsg(); show('home'); setGM(G.multi ? 'Spiel aufgegeben.' : 'Duell aufgegeben.');
 }
 
@@ -3034,7 +3108,12 @@ Object.assign(ACT, {
   rules: showRules,
   banOk: () => { closeSheet(); useBanner(); },
   locked: b => { const i = OPP.findIndex(o => o.id === b.dataset.id); setGM(`Besiege zuerst ${OPP[i - 1].name}.`); },
-  lvlock: () => setGM('Gnadenlos wird frei, wenn du einen Gegner auf Schwer besiegst.')
+  lvlock: () => setGM('Gnadenlos wird frei, wenn du einen Gegner auf Schwer besiegst.'),
+  gOpen: () => { closeSheet(); enterPack(); },
+  gCode: () => { closeSheet(); show('code'); },
+  bDuel: () => { closeSheet(); openDuel(); },
+  bShw: () => { closeSheet(); albumTab = 'shw'; show('album'); },
+  bDeed: () => { closeSheet(); albumTab = 'deed'; show('album'); }
 });
 
 function tiltTo(e) {
@@ -3052,16 +3131,154 @@ const closeDetail = () => det.classList.remove('show');
 $('close').addEventListener('click', closeDetail);
 det.addEventListener('click', e => { if (e.target === det) closeDetail(); });
 addEventListener('keydown', e => { if (e.key === 'Escape') closeDetail(); });
+
+/* ---------- Lager: gemalte Ansicht, Gebäude öffnen Fenster von unten ---------- */
+const BLD = [
+  ['t', 'Tor', [47.95, 8.511, 37.698, 19.763]],
+  ['h', 'Heldenhalle', [6.614, 22.005, 43.651, 17.058]],
+  ['r', 'Archiv', [69.775, 30.204, 32.407, 13.323]],
+  ['s', 'Späherposten', [10.582, 55.576, 21.164, 14.737]],
+  ['d', 'Schattenhalle', [68.386, 59.476, 29.365, 16.566]],
+  ['a', 'Arena', [42.46, 74.719, 34.656, 16.799]]
+];
+const BTXT = {
+  s: ['Das alte Stellwerk. Von oben siehst du weit über die Gleise. Bald schickst du von hier Expeditionen los.', null],
+  a: ['Ein Ring aus alten Schwellen auf der Brache. Hier trittst du zu Duellen an.', ['Zum Duell', 'bDuel']],
+  d: ['Im alten Lokschuppen wohnen deine Schatten aus GYM.LOG.', ['Schatten ansehen', 'bShw']],
+  r: ['Ein Güterwagen auf dem Abstellgleis. Bald liest du hier, woher deine Karten und Schatten kommen.', null],
+  h: ['In der großen Halle hängen deine Heldentaten aus GYM.LOG.', ['Heldentaten ansehen', 'bDeed']]
+};
+function buildScene() {
+  $('scene').innerHTML = BLD.map(([k, n, [l, t, w, h]]) => `<button class="bld b-${k}" data-b="${k}" style="left:${l}%;top:${t}%;width:${w}%;height:${h}%" aria-label="${n}"><span class="shd"></span>${k === 't' ? '<span class="glow"></span>' : ''}<img src="lg-${k}1.webp" alt="" draggable="false">${k === 't' ? '<b class="cntb" id="gateCnt" hidden></b>' : ''}<span class="lbl">${n}</span></button>`).join('');
+}
+function campLayout() {
+  const c = $('camp'); if (c.hidden) return;
+  const top = Math.round($('topbar').getBoundingClientRect().bottom), tabsH = $('tabs').offsetHeight;
+  c.style.top = top + 'px';
+  const W = c.clientWidth, avail = c.clientHeight - tabsH;
+  let w = W, h = W * 1344 / 756;
+  if (h < avail) { h = Math.min(avail, h * 1.14); w = h * 756 / 1344; }
+  const sc = $('scene'); sc.style.width = w + 'px'; sc.style.height = h + 'px'; sc.style.marginBottom = tabsH + 'px'; sc.style.marginLeft = (W - w) / 2 + 'px';
+}
+function renderLager() {
+  const n = S.packs.unopened, b = $('gateCnt');
+  if (b) { b.textContent = n; b.hidden = !n; }
+  requestAnimationFrame(campLayout);
+  if (!S.code.base) setGM('Willkommen im Lager. Löse oben unter Code deinen ersten Code aus GYM.LOG ein, dann liegen drei Starter-Splitter im Tor.');
+  else if (n) setGM(n === 1 ? 'Ein Splitter liegt im Tor bereit.' : `${NUM[n] || n} Splitter liegen im Tor bereit.`);
+  else if (G && !G.over) setGM('Ein Duell wartet auf dich. Unter Duell geht es weiter.');
+  else setGM('Alle Splitter sind offen. Das nächste Training in GYM.LOG bringt neue.');
+}
+function renderTabs() {
+  const n = S.packs.unopened, b = $('tabBadge');
+  b.textContent = n; b.hidden = !n || view === 'lager';
+  $('tabDuel').hidden = !(G && !G.over) || view === 'deck';
+}
+function openGateSheet() {
+  const n = S.packs.unopened;
+  const txt = n ? (n === 1 ? 'Ein Torsplitter liegt bereit.' : `${NUM[n] || n} Torsplitter liegen bereit.`) : S.code.base ? 'Alle Splitter sind offen. Das nächste Training in GYM.LOG bringt neue.' : 'Löse deinen ersten Code aus GYM.LOG ein, dann liegen drei Starter-Splitter im Tor.';
+  sheet(`<h3>Tor</h3><p class="bst">Stufe 1</p><p>${txt}</p>
+    ${n ? `<button class="main" data-a="gOpen">Splitter öffnen (${n})</button>` : S.code.base ? '' : '<button class="main" data-a="gCode">Code einlösen</button>'}
+    <button data-a="odds">Wahrscheinlichkeiten</button>
+    <p class="soonp">Ausbauen kannst du das Tor bald.</p>`);
+}
+function openBuilding(k) {
+  if (k === 't') return openGateSheet();
+  const n = BLD.find(x => x[0] === k)[1], [txt, btn] = BTXT[k];
+  sheet(`<h3>${n}</h3><p class="bst">Stufe 1</p><p>${txt}</p>${btn ? `<button class="main" data-a="${btn[1]}">${btn[0]}</button>` : ''}<p class="soonp">Ausbauen kannst du ${k === 'a' ? 'die Arena' : k === 'r' ? 'das Archiv' : k === 's' ? 'den Späherposten' : 'die ' + n} bald.</p>`);
+}
+
+/* ---------- Profil als eigener Reiter ---------- */
+function renderProf() {
+  const L = lvlOf(S.prof.xp), got = ACH.filter(a => S.prof.ach[a.id]).length;
+  const tile = a => {
+    const has = S.prof.ach[a.id], [c, m] = a.p(), hide = a.secret && !has;
+    const col = has ? (a.big ? '#e8c46a' : '#9fe9ff') : '#3a4658';
+    const sub = hide ? 'Geheim' : has ? `${a.d} · ${new Date(has).toLocaleDateString('de-DE', {day: 'numeric', month: 'short', year: 'numeric'})}` : m > 1 ? `${a.d} · ${Math.min(c, m)} von ${m}` : a.d;
+    return `<div class="ach${has ? ' got' : ''}${a.big ? ' big' : ''}">${hexBadge(col, hide ? '?' : has ? '✦' : '·')}<b>${hide ? '???' : esc(a.n)}</b><small>${esc(sub)}</small></div>`;
+  };
+  const st = $('profBody').scrollTop;
+  $('profBody').innerHTML = `<div class="pf-head">${hexBadge('#4fd6ff', L.n)}<div><b>${esc(S.prof.name || 'Ohne Namen')}</b><span>${esc(titleAt(L.n))}</span><i class="xpbar"><em style="width:${Math.round(L.cur / L.need * 100)}%"></em></i><small>${L.cur} von ${L.need} EP bis Level ${L.n + 1}</small></div></div>
+    <p class="pf-stats">${S.packs.opened} Splitter geöffnet · ${ownCount()} von ${ALL.length} Karten · ${winsAll()} ${winsAll() === 1 ? 'Sieg' : 'Siege'}</p>
+    <div class="plist">
+      <button data-a="pfEdit">Name und Titelform ändern</button>
+      <button data-a="news">Neuigkeiten</button>
+      <button data-a="rules">Spielregeln</button>
+      <button data-a="odds">Wahrscheinlichkeiten</button>
+      <button data-a="exp">Backup sichern</button>
+      <button data-a="imp">Backup laden</button>
+      ${PREVIEW ? '<button data-a="test">Vorabversion: Test-Code einsetzen</button>' : ''}
+    </div>
+    <h4>Errungenschaften · ${got} von ${ACH.length}</h4>
+    <div class="achs">${ACH.map(tile).join('')}</div>
+    <p class="ver">Splintergate ${APP_VERSION}</p>`;
+  $('profBody').scrollTop = st;
+}
+
+/* ---------- Laufendes Duell sichern und fortsetzen ---------- */
+const cardKey = c => c.id + '#' + c.u;
+function duelSnap(phase) {
+  if (!G || G.over || G.tut) return;
+  const P2 = P => ({name: P.name, deck: P.deck.map(cardKey), hand: P.hand.map(cardKey), disc: P.disc.map(cardKey),
+    sets: P.sets.map(X => Object.assign({}, X, {cards: X.cards.map(cardKey)})), freeze: P.freeze.slice(),
+    banner: P.banner || null, bannerUsed: !!P.bannerUsed, ward: !!P.ward, extra: !!P.extra, luck: P.luck, see: P.see, hunt: P.hunt, dx: P.dx});
+  S.run = {v: 1, ver: APP_VERSION, phase, at: Date.now(), opps: G.opps.map(o => o.id), lvls: G.op.map(x => x && x.lvl), lvlSel: G.lvlSel || null,
+    foc: G.foc, sid: G.sid, k: G.k, first: G.first, hints: G.hints || {}, discard: G.discard || 0, extraNow: !!G.extraNow, p: G.p.map(P2)};
+  save();
+}
+function dropRun() { if (S.run) { delete S.run; save(); } }
+function restoreDuel() {
+  const r = S.run; if (!r) return false;
+  try {
+    if (r.v !== 1 || !Array.isArray(r.p) || !Array.isArray(r.opps)) throw new Error('run');
+    const opps = r.opps.map(id => OBY[id]); if (!opps.length || opps.some(o => !o) || r.p.length !== opps.length + 1) throw new Error('opps');
+    let maxU = 0;
+    const mk = key => { const i = String(key).lastIndexOf('#'), c = DE.CARDS[key.slice(0, i)], u = +key.slice(i + 1); if (!c || !(u > 0)) throw new Error('card'); const o = Object.create(c); o.u = u; maxU = Math.max(maxU, u); return o; };
+    const p = r.p.map(q => {
+      const P = {name: q.name, deck: q.deck.map(mk), hand: q.hand.map(mk), disc: q.disc.map(mk), sets: q.sets.map(X => Object.assign({}, X, {cards: X.cards.map(mk)})), freeze: q.freeze || [], banner: q.banner || null, bannerUsed: !!q.bannerUsed, ward: !!q.ward, extra: !!q.extra};
+      for (const k of ['luck', 'see', 'hunt', 'dx']) if (q[k] !== undefined && q[k] !== null) P[k] = q[k];
+      return P;
+    });
+    UID = Math.max(UID, maxU);
+    const op = [null].concat(opps.map((o, i) => ({o, lvl: r.lvls[i + 1] || o.lvl})));
+    G = {gid: ++UID, R: DE.rng((Math.random() * 4294967295) >>> 0), o: opps[0], opps, op, lvl: op[1].lvl, lvlSel: r.lvlSel, tut: false, multi: p.length > 2, foc: r.foc || 1, sid: r.sid || 0, ev: [], preview: false,
+      k: r.k | 0, cur: -1, over: false, busy: true, hints: r.hints || {}, discard: r.discard | 0, extraNow: !!r.extraNow, flying: new Set(), first: r.first | 0, p, restored: r.phase === 'human' ? 'human' : 'turn'};
+    return true;
+  } catch (e) { delete S.run; save(); G = null; return false; }
+}
+async function resumeLoop(g) {
+  const phase = g.restored; g.restored = null;
+  await awake(g); if (G !== g || G.over) return;
+  sel = []; pending = null; $('dFx').innerHTML = ''; $('dEnd').hidden = true; hideMsg();
+  if (phase === 'human' && (G.first + G.k) % NP() === 0) {
+    const t = Math.floor(G.k / NP());
+    G.cur = 0; G.turnsLeft = T6() - 1 - t; G.lastTurn = G.turnsLeft === 0;
+    await new Promise(res => {
+      g.done = res; G.busy = false;
+      setStatus(G.discard ? `Abwerfen: ${G.discard === 1 ? 'eine Karte' : G.discard + ' Karten'} wählen` : G.extraNow ? 'Noch eine Aktion' : G.lastTurn ? 'Dein letzter Zug' : `Dein Zug · ${t + 1} von ${T6()}`);
+      renderDuel();
+    });
+    if (G !== g || G.over) return;
+    G.k++;
+  }
+  duelLoop(g);
+}
+function duelMore() {
+  sheet(`<h3>${G && G.multi ? 'Spiel' : 'Duell'}</h3><button data-a="rules">Spielregeln</button>${G && !G.over ? `<button data-a="giveup">${G.multi ? 'Spiel aufgeben' : 'Duell aufgeben'}</button>` : ''}`);
+}
+
 /* ---------- Start ---------- */
-$('stackSvg').innerHTML = stackSVG();
+buildScene();
 $('shardbox').addEventListener('click', tapShard);
 $('shardbox').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tapShard(); } });
-$('openBtn').addEventListener('click', enterPack);
-$('stackWrap').addEventListener('click', enterPack);
-$('tAlbum').addEventListener('click', () => show('album'));
-$('tCode').addEventListener('click', () => show('code'));
-$('tDuel').addEventListener('click', openDuel);
-$('tDeck').addEventListener('click', () => show('deck'));
+$('scene').addEventListener('click', e => { const b = e.target.closest('.bld'); if (b) openBuilding(b.dataset.b); });
+$('tabs').addEventListener('click', e => { const b = e.target.closest('button[data-tab]'); if (b) { closeSheet(); show(b.dataset.tab); } });
+$('codeBtn').addEventListener('click', () => show('code'));
+$('dLeave').addEventListener('click', () => { closeCoach(); hideMsg(); show('lager'); });
+$('dMore').addEventListener('click', duelMore);
+$('duelGo').addEventListener('click', openDuel);
+$('profBody').addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (b && ACT[b.dataset.a]) ACT[b.dataset.a](b); });
+addEventListener('resize', () => { if (view === 'lager') campLayout(); });
 $('dAuto').addEventListener('click', () => { autoDeck(); renderDeck(); setGM('Vorschlag erstellt. Du kannst ihn frei ändern.'); });
 $('dClear').addEventListener('click', () => { S.deck.cards = []; save(); renderDeck(); });
 $('dList').addEventListener('click', deckClick);
@@ -3075,7 +3292,6 @@ $('bBan').addEventListener('click', banClick);
 $('dHelp').addEventListener('click', showRules);
 $('dEnd').addEventListener('click', () => { if (G && G.result) showResult(); });
 $('coach').addEventListener('click', closeCoach);
-$('menuBtn').addEventListener('click', openMenu);
 document.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => show(b.dataset.go)));
 document.querySelectorAll('.seg button').forEach(b => b.addEventListener('click', () => { albumTab = b.dataset.tab; renderAlbum(); $('grid').scrollTop = 0; }));
 $('grid').addEventListener('click', e => { const t = e.target.closest('.th[data-k]'); if (t) openAlbumCard(t.dataset.k); });
@@ -3089,6 +3305,7 @@ addEventListener('keydown', e => { if (e.key === 'Escape') { closeSheet(); close
 new ResizeObserver(() => { if (view === 'table') layout(); }).observe(stage);
 new ResizeObserver(() => { if (view === 'duel') renderDuel(); }).observe($('dStage'));
 const retroMsg = profRetro();
+if (restoreDuel()) resumeLoop(G);
 show('home');
 $('pfBtn').addEventListener('click', openProfile);
 $('toast').addEventListener('click', hideToast);
@@ -3102,7 +3319,7 @@ function afterStart() {
 }
 if (TEST && !/[?&]splash\b/.test(location.search)) afterStart(); else splash(afterStart);
 if ('serviceWorker' in navigator && location.protocol === 'https:' && location.hostname.endsWith('github.io')) { try { navigator.serviceWorker.register('./sw.js').catch(() => {}); } catch (e) {} }
-if (TEST) window.__sg = {profTick, openProfile, lvlOf, ACH, closeCoach, coachOpen, DE, OPP, autoDeck, normDeck, startDuel, avail, save, setSP(v) { SP = v; }, get G() { return G; }, makePack, applyCode, decodeCode, encodeCode, dupCount, doTrade, canTrade, owned, doFrag, fragUnits, fragSurplus, fragCode, get S() { return S; }, reset() { S = def(); save(); }};
+if (TEST) window.__sg = {duelSnap, restoreDuel, resumeLoop, campLayout, show, get view() { return view; }, set G(v) { G = v; }, profTick, openProfile, lvlOf, ACH, closeCoach, coachOpen, DE, OPP, autoDeck, normDeck, startDuel, avail, save, setSP(v) { SP = v; }, get G() { return G; }, makePack, applyCode, decodeCode, encodeCode, dupCount, doTrade, canTrade, owned, doFrag, fragUnits, fragSurplus, fragCode, get S() { return S; }, reset() { S = def(); save(); }};
 
 }
 </script>

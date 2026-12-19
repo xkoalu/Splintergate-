@@ -1,5 +1,5 @@
 // Splintergate Service Worker: Seiten zuerst aus dem Netz, Dateien zuerst aus dem Speicher
-const CACHE = 'splintergate-v0.8.0';
+const CACHE = 'splintergate-v0.9.0';
 const FILES = [
  "./",
  "./index.html",
@@ -16,6 +16,13 @@ const FILES = [
  "./ht-brust.jpg",
  "./ht-ruecken.jpg",
  "./ht-schultern.jpg",
+ "./lager-hg.jpg",
+ "./lg-a1.webp",
+ "./lg-d1.webp",
+ "./lg-h1.webp",
+ "./lg-r1.webp",
+ "./lg-s1.webp",
+ "./lg-t1.webp",
  "./k1-01.jpg",
  "./k1-02.jpg",
  "./k1-03.jpg",
