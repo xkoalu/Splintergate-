@@ -735,6 +735,23 @@ body.buch-on .gm{display:none}
 .kbn .ic{width:16px;height:16px;vertical-align:-3px;color:#e8c46a}
 .krow.cur{border-color:#e8c46a}
 #pan .krow{width:100%}
+.pfline{text-shadow:0 1px 1px rgba(0,0,0,.7)}
+.pfline small{color:#a3adbd}
+.gm{text-shadow:0 1px 1px rgba(0,0,0,.8)}
+.vhead h2,h4.akt{text-shadow:0 1px 1px rgba(0,0,0,.8)}
+html.pwa .app{padding-top:calc(env(safe-area-inset-top,0px) + 22px)}
+html.pwa .toast{top:calc(env(safe-area-inset-top,0px) + 26px)}
+html.pwa #detail{padding-top:calc(env(safe-area-inset-top,0px) + 22px)}
+.bld .rdy{position:absolute;left:50%;top:40%;width:46px;height:52px;margin:-26px 0 0 -23px;z-index:4;display:none;place-items:center;background:#ffd27a;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);animation:rdyp 1.6s ease-in-out infinite;pointer-events:none}
+.bld.ready .rdy{display:grid}
+.bld.empty .rdy{top:auto;bottom:10%;margin-top:0}
+.bld .rdy svg{width:24px;height:24px}
+.bld.ready img{animation:freshg 1.6s ease-in-out infinite}
+.bld.ready .lbl{border-color:#ffd27a;color:#ffe7b0}
+@keyframes rdyp{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-6px) scale(1.06)}}
+.bld .bfx{position:absolute;left:50%;top:46%;width:130%;aspect-ratio:1;margin:-65% 0 0 -65%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.95),rgba(170,240,255,.65) 32%,rgba(79,214,255,.18) 62%,rgba(79,214,255,0));mix-blend-mode:screen;pointer-events:none;z-index:5;opacity:0}
+.bld .bsp{position:absolute;left:50%;top:46%;width:9px;height:9px;border-radius:50%;background:#e6fbff;box-shadow:0 0 8px 2px rgba(79,214,255,.9);pointer-events:none;z-index:6}
+.bld .bup{position:absolute;left:50%;top:18%;z-index:7;white-space:nowrap;font:700 22px/1 "Rajdhani",system-ui,sans-serif;letter-spacing:.04em;color:#ffe7b0;text-shadow:0 0 12px rgba(255,200,90,.9),0 1px 2px #000;pointer-events:none;opacity:0}
 </style>
 </head>
 <body>
@@ -875,9 +892,19 @@ body.buch-on .gm{display:none}
 <script>
 {
 'use strict';
-const APP_VERSION = '0.12.0';
+const APP_VERSION = '0.12.2';
 const PREVIEW = true; // Vorabversion: Test-Code im Menü, fällt mit 1.0.0 weg
 const NEWS = [
+  {v: '0.12.2', d: '20. Dezember 2026', t: 'Testversion', items: [
+    'Kapitel 1 der Chronik erzählt jetzt ausführlicher, wie alles anfängt. Wer die App neu startet, landet nach der Namenswahl direkt darin, mit einem Übungsdeck fürs Lernduell.',
+    'Banner aus deinen Heldentaten kommen erst mit ins Duell, wenn die Heldenhalle im Lager steht, genau wie die Schatten mit der Schattenhalle.',
+    'Steht das Archiv, bringt jedes Romankapitel, das du zum ersten Mal zu Ende liest, 5 Staub je Archivstufe.',
+    'Ein fertiger Ausbau wartet jetzt auf dich: Tippe auf dem Parkplatz auf das Gebäude, dann schließt du ihn mit einem kurzen Effekt ab und siehst gleich, was sich verändert hat. Erst danach ist der Baumeister wieder frei.',
+    'Oben bleibt mehr Abstand zur Dynamic Island, damit iOS dort nichts mehr unscharf zeichnet.']},
+  {v: '0.12.1', d: '20. Dezember 2026', t: 'Testversion', items: [
+    'Schatten aus GYM.LOG dürfen erst ins Deck, wenn die Schattenhalle im Lager steht. Bis dahin warten sie dort, im Album siehst du sie weiter.',
+    'Die Schrift oben in der Leiste ist schärfer.',
+    'Die Weltkarte in der Chronik wird wieder angezeigt.']},
   {v: '0.12.0', d: '20. Dezember 2026', t: 'Testversion', items: [
     'Neu: Vevra, der Roman zur Chronik. Jedes geschaffte Kapitel schaltet das ganze Romankapitel frei, ungekürzt und kostenlos.',
     'Die Hauptfigur trägt deinen Namen aus dem Profil. Hast du dort die weibliche Form gewählt, erzählt der Roman von einer Frau.',
@@ -1864,7 +1891,7 @@ function def() {
     cards: {}, variants: {}, shadows: {}, deeds: {}, log: [],
     deck: {cards: [], banner: null}, duel: {tutorial: false, stats: {}}, frag: {total: 0},
     chron: {done: {}, opened: {}, lastNew: '', titles: {}, backs: {}, back: 'tor'},
-    buch: {k: 0, pos: {}, fs: 2},
+    buch: {k: 0, pos: {}, fs: 2, tm: {}, paid: {}},
     lager: {v: 1, staub: 150, tk: 0, tkSum: 0, stSum: 0, tor: 1, b: {s: 0, a: 0, d: 0, r: 0, h: 0}, jobs: [], msg: ''},
     prof: {v: 0, name: '', form: 'm', xp: 0, lv: 1, ach: {}, f: {}, n: {trade: 0}, streak: 0, best: 0}};
 }
@@ -2677,14 +2704,14 @@ const shadowId = x => { const st = S.shadows[x.gid]; return st ? x.id + ':' + sh
 function avail() {
   const a = {r1: 3, r2: 3, r3: 3};
   for (const c of ALL) if (owned(c.id)) a[c.id] = Math.min(S.cards[c.id].n, DE.copyLimit(DE.CARDS[c.id]));
-  for (const x of SHW) { const id = shadowId(x); if (id) a[id] = 1; }
+  if (shOK()) for (const x of SHW) { const id = shadowId(x); if (id) a[id] = 1; }
   return a;
 }
 function normDeck() {
   const d = S.deck, a = avail(), cnt = {};
   d.cards = d.cards.map(id => { const c = DE.CARDS[id]; if (c && c.kind === 'schatten') { const x = SHW.find(z => z.id === c.base); return shadowId(x) || id; } return id; })
     .filter(id => { cnt[id] = (cnt[id] || 0) + 1; return a[id] && cnt[id] <= a[id]; });
-  if (d.banner && !S.deeds[d.banner]) d.banner = null;
+  if (d.banner && (!S.deeds[d.banner] || !bannerOK())) d.banner = null;
   return d;
 }
 function autoDeck() {
@@ -2703,7 +2730,7 @@ function autoDeck() {
     take.push(id); used.add(i); macht += m; if (c.kind === 'schatten') sh++;
   });
   S.deck.cards = take.concat(free.slice(0, N - take.length));
-  if (!S.deck.banner) S.deck.banner = Object.keys(S.deeds).sort((x, y) => S.deeds[y].g - S.deeds[x].g)[0] || null;
+  if (!S.deck.banner && bannerOK()) S.deck.banner = bestBanner();
   save();
 }
 function miniHTML(c, cls, style, val, r) {
@@ -2717,7 +2744,7 @@ function renderDeck() {
   d.cards.forEach(id => cnt[id] = (cnt[id] || 0) + 1);
   const C = DE.CFG; $('dSum').innerHTML = `<span class="${d.cards.length === C.deckSize ? 'ok' : 'bad'}">${d.cards.length} / ${C.deckSize} Karten</span><span class="${ck.macht > C.budget ? 'bad' : ''}">Macht ${ck.macht} / ${C.budget}</span><span class="${ck.sh > C.maxShadows ? 'bad' : ''}">Schatten ${ck.sh} / ${C.maxShadows}</span>`;
   const deeds = DEEDS.filter(x => S.deeds[x.g]);
-  $('dBanner').innerHTML = '<b>Banner:</b>' + (deeds.length ? deeds.map(x => `<button data-b="${x.g}" aria-pressed="${d.banner === x.g}">${x.name}</button>`).join('') + `<button data-b="" aria-pressed="${!d.banner}">Keins</button>` : '<b>noch keine Heldentat</b>');
+  $('dBanner').innerHTML = '<b>Banner:</b>' + (deeds.length && !bannerOK() ? `<b>warten auf die Heldenhalle${S.lager.tor < UNL.h ? ` (ab Tor-Stufe ${UNL.h})` : ''}</b>` : deeds.length ? deeds.map(x => `<button data-b="${x.g}" aria-pressed="${d.banner === x.g}">${x.name}</button>`).join('') + `<button data-b="" aria-pressed="${!d.banner}">Keins</button>` : '<b>noch keine Heldentat</b>');
   const row = id => {
     const c = DE.CARDS[id], n = cnt[id] || 0, max = a[id];
     const rang = c.kind === 'rune' ? '' : c.kind === 'schatten' ? `Schatten ${c.rang} · ` : `${c.rang} · `;
@@ -2727,7 +2754,7 @@ function renderDeck() {
     return `<div class="drow" style="--rc:${col}">${miniHTML(c, '', 'position:relative')}<div class="inf"><b>${c.name}</b><span>${line}</span>${txt ? `<span>${txt}</span>` : ''}</div><div class="q"><button data-id="${id}" data-d="-1" ${n ? '' : 'disabled'} aria-label="Eine weniger">−</button><i>${n}/${max}</i><button data-id="${id}" data-d="1" ${n < max && d.cards.length < DE.CFG.deckSize ? '' : 'disabled'} aria-label="Eine mehr">+</button></div></div>`;
   };
   const s1 = SET1.filter(c => a[c.id]).map(c => c.id), s2 = SET2.filter(c => a[c.id]).map(c => c.id), shs = SHW.map(shadowId).filter(Boolean);
-  $('dList').innerHTML = (s1.length ? `<div class="dsec">Set 1</div>${s1.map(row).join('')}` : '') + (s2.length ? `<div class="dsec">Set 2</div>${s2.map(row).join('')}` : '') + (s1.length || s2.length ? '' : '<p class="empty-note">Öffne Splitter, um Karten zu sammeln.</p>') + (shs.length ? '<div class="dsec">Schatten</div>' + shs.map(row).join('') : '') + `<div class="dsec">Runen, immer verfügbar</div>${['r3', 'r2', 'r1'].map(row).join('')}`;
+  $('dList').innerHTML = (s1.length ? `<div class="dsec">Set 1</div>${s1.map(row).join('')}` : '') + (s2.length ? `<div class="dsec">Set 2</div>${s2.map(row).join('')}` : '') + (s1.length || s2.length ? '' : '<p class="empty-note">Öffne Splitter, um Karten zu sammeln.</p>') + (shs.length ? '<div class="dsec">Schatten</div>' + (shOK() ? shs.map(row).join('') : `<p class="empty-note">${shs.length === 1 ? 'Dein Schatten wartet' : `Deine ${shs.length} Schatten warten`} in der Schattenhalle. Sobald sie im Lager steht, ${shs.length === 1 ? 'darf er' : 'dürfen sie'} mit ins Deck.${S.lager.tor < UNL.d ? ` Den Bauplatz gibt es ab Tor-Stufe ${UNL.d}.` : ''}</p>`) : '') + `<div class="dsec">Runen, immer verfügbar</div>${['r3', 'r2', 'r1'].map(row).join('')}`;
   $('duelGo').textContent = G && !G.over ? 'Duell fortsetzen' : !S.duel.tutorial ? 'Lernduell starten' : 'Duell starten';
   setGM(G && !G.over ? 'Ein Duell läuft noch. Tippe oben auf Duell fortsetzen.' : ck.ok ? 'Dein Deck ist bereit für das Duell.' : ck.errs[0] + '.');
 }
@@ -2785,7 +2812,7 @@ async function startDuel(opps, lvl, tut, story) {
   closeSheet(); closeCoach(); dropRun();
   const R = DE.rng((Math.random() * 4294967295) >>> 0);
   const op = [null].concat(opps.map(o => ({o, lvl: tut ? 'leicht' : story ? story.lvl : effLvl(o, lvl)})));
-  const p = [DE.newPlayer(story ? storyDeck(S.deck.cards, story) : S.deck.cards, story && story.noBanner ? null : S.deck.banner, R, 'Du')].concat(op.slice(1).map(({o, lvl: l}) => DE.newPlayer(tut ? TUT : l === 'gnadenlos' && o.deckG || o.deck, tut ? null : o.banner, R, o.name)));
+  const p = [DE.newPlayer(story ? storyDeck(story.deck || S.deck.cards, story) : S.deck.cards, story && (story.noBanner || story.ueb) || !bannerOK() ? null : S.deck.banner, R, 'Du')].concat(op.slice(1).map(({o, lvl: l}) => DE.newPlayer(tut ? TUT : l === 'gnadenlos' && o.deckG || o.deck, tut ? null : o.banner, R, o.name)));
   p.forEach(P => { P.deck = P.deck.map(inst); });
   const n = p.length;
   op.forEach((x, i) => { if (x && x.lvl === 'gnadenlos') Object.assign(p[i], {luck: DE.CFG.luck, see: true, hunt: true, dx: DE.CFG.gnDraw}); });
@@ -3254,7 +3281,7 @@ function giveUp() {
   if (G.multi) { const n = NP(); S.duel.ffa = S.duel.ffa || {}; const fs = S.duel.ffa[n] || (S.duel.ffa[n] = Array(n).fill(0)); fs[n - 1]++; }
   else if (!G.story) { const st = S.duel.stats[G.o.id] || (S.duel.stats[G.o.id] = {w: 0, l: 0, d: 0}); st.l++; }
   S.prof.streak = 0; delete S.run; save();
-  G.over = true; G.cur = -1; closeSheet(); closeCoach(); hideMsg(); show(G.story ? 'chronik' : 'home'); setGM(G.multi ? 'Spiel aufgegeben.' : 'Duell aufgegeben.');
+  G.over = true; G.cur = -1; closeSheet(); closeCoach(); hideMsg(); show(G.story && !G.story.intro ? 'chronik' : 'home'); setGM(G.multi ? 'Spiel aufgegeben.' : 'Duell aufgegeben.');
 }
 
 /* ---------- Spielregeln ---------- */
@@ -3275,8 +3302,8 @@ function showRules() {
       <li><b>Schatten:</b> Joker. Sie zählen als jede Stärke bis zu ihrer Grenze (Rang B bis 6, A bis 8, S bis 9) und passen zu jeder Familie. Dazu kommt ihre eigene Fähigkeit.</li>
       <li><b>Geschützt:</b> Gegnerische Fähigkeiten können den Satz nicht schwächen oder abwerfen. Ausnahmen: Gift wirkt trotzdem, und manche Fähigkeiten nehmen den Schild weg.</li>
       <li><b>Letzter Zug:</b> Dann wird nichts mehr abgeworfen, Abwerfen wirkt als −4.</li>
-      <li><b>Banner:</b> Eine Heldentat aus GYM.LOG. Ihre Wirkung setzt du einmal pro Duell ein, zusätzlich zu deiner Aktion.</li></ul>
-    <h4>Deck</h4><ul><li>Genau 24 Karten, höchstens 36 Macht und 2 Schatten.</li><li>Macht je Karte: E 0, D 1, C 2, B 5, A 6, S 9. Schatten 5, 8 oder 11.</li><li>Höchstens je 3 Kopien von E, D und C, 2 von B, 1 von A und S.</li></ul>
+      <li><b>Banner:</b> Eine Heldentat aus GYM.LOG. Ihre Wirkung setzt du einmal pro Duell ein, zusätzlich zu deiner Aktion. Banner gibt es erst, wenn die Heldenhalle im Lager steht.</li></ul>
+    <h4>Deck</h4><ul><li>Genau 24 Karten, höchstens 36 Macht und 2 Schatten.</li><li>Schatten dürfen erst ins Deck, wenn die Schattenhalle im Lager steht.</li><li>Macht je Karte: E 0, D 1, C 2, B 5, A 6, S 9. Schatten 5, 8 oder 11.</li><li>Höchstens je 3 Kopien von E, D und C, 2 von B, 1 von A und S.</li></ul>
     <h4>Zu dritt und zu viert</h4><p>Jeder gegen jeden, reihum, jeder hat acht Züge. Angriffe wie Stehlen, Abwerfen, Gift oder Raureif treffen immer den, der gerade führt. Am Ende zählen die Plätze nach Punkten, bei Gleichstand der höhere Einzelsatz.</p>
     <h4>Zeichen ✦</h4><p>Karten mit eigener Fähigkeit. Tippst du Karten an, steht über deiner Auslage, was sie tun und ob es auslöst.</p>
     <h4>Gegner und Stufen</h4><p>Die Gegner werden der Reihe nach frei: Ein Sieg gegen den neuesten schaltet den nächsten frei. Bis zum ersten Sieg spielt jeder Gegner auf seiner vorgesehenen Stufe, danach wählst du sie frei.</p>
@@ -3316,6 +3343,8 @@ Object.assign(ACT, {
   bkGo: b => { closeSheet(); bookMark(true); openBook(+b.dataset.k); },
   bkToc: () => openToc(), bkRetry: () => renderBook(),
   bkChron: () => { closeSheet(); show('chronik'); },
+  introEnd: () => introEnd(),
+  collect: b => { closeSheet(); if (view !== 'lager') show('lager'); setTimeout(() => collectJob(b.dataset.b), 330); },
   stTest: b => { if (!PREVIEW) return; S.lager.staub += +b.dataset.n; save(); renderRes(); showRes(); toast('Vorabversion', `+${fmtN(+b.dataset.n)} Staub`, 'Nur zum Testen', 'lv'); },
   ctSet: b => { S.prof.ct = b.dataset.k || ''; save(); renderProfLine(); openTitles(); },
   backSet: b => { S.chron.back = b.dataset.k; save(); MC.clear(); openBacks(); },
@@ -3342,6 +3371,7 @@ addEventListener('keydown', e => { if (e.key === 'Escape') closeDetail(); });
    Dann bleibt unten ein leerer Streifen. Nur in diesem Fall wird die volle Bildschirmhöhe gesetzt. */
 function fitScreen() {
   const r = document.documentElement.style, st = navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
+  document.documentElement.classList.toggle('pwa', st);
   r.removeProperty('--appH');
   if (!st || innerHeight <= innerWidth) return;
   const sh = Math.max(screen.width, screen.height), ch = document.documentElement.clientHeight;
@@ -3351,6 +3381,7 @@ function fitScreen() {
 
 /* ---------- Lager: gemalte Ansicht, Ausbau mit Staub und Tatkraft ---------- */
 const BNAME = {t: 'Tor', s: 'Späherposten', a: 'Arena', d: 'Schattenhalle', r: 'Archiv', h: 'Heldenhalle'};
+const BNOM = {t: 'Das Tor', s: 'Der Späherposten', a: 'Die Arena', d: 'Die Schattenhalle', r: 'Das Archiv', h: 'Die Heldenhalle'};
 const BACC = {t: 'das Tor', s: 'den Späherposten', a: 'die Arena', d: 'die Schattenhalle', r: 'das Archiv', h: 'die Heldenhalle'};
 const UNL = {s: 1, a: 2, d: 3, r: 4, h: 5};
 const ORDER = ['t', 'h', 'r', 's', 'd', 'a'];
@@ -3407,7 +3438,7 @@ function buildCheck(k) {
     const miss = Object.keys(UNL).filter(b => UNL[b] <= L && S.lager.b[b] < L);
     if (miss.length) return {ok: false, c, to, miss, why: `Erst ${miss.map(b => BACC[b]).join(', ').replace(/, ([^,]*)$/, ' und $1')} auf Stufe ${L} ausbauen.`};
   }
-  if (S.lager.jobs.length >= builders()) return {ok: false, c, to, why: builders() === 1 ? 'Der Baumeister ist noch beschäftigt.' : 'Beide Baumeister sind noch beschäftigt.'};
+  if (S.lager.jobs.length >= builders()) { const rd = S.lager.jobs.find(isReady); return {ok: false, c, to, why: rd ? `${BNOM[rd.k]} ist fertig. Tippe zuerst auf dem Parkplatz darauf, dann ist der Baumeister wieder frei.` : builders() === 1 ? 'Der Baumeister ist noch beschäftigt.' : 'Beide Baumeister sind noch beschäftigt.'}; }
   const ms = Math.max(0, c.st - S.lager.staub), mt = Math.max(0, c.tk - S.lager.tk);
   if (ms || mt) return {ok: false, c, to, ms, mt, why: `Es fehlen ${[ms ? fmtN(ms) + ' Staub' : '', mt ? fmtN(mt) + ' Tatkraft' : ''].filter(Boolean).join(' und ')}.`};
   return {ok: true, c, to};
@@ -3420,27 +3451,56 @@ function startBuild(k) {
   closeSheet(); renderRes(); renderScene();
   setGM(`${BNAME[k]} wird auf Stufe ${r.to} ausgebaut. Fertig in ${fmtMin(r.c.min)}.`);
 }
+const isReady = j => j.end <= Date.now();
 function checkJobs(quiet) {
-  const now = Date.now(), done = S.lager.jobs.filter(j => j.end <= now);
-  if (!done.length) return 0;
-  for (const j of done.sort((a, b) => a.end - b.end)) {
-    S.lager.jobs.splice(S.lager.jobs.indexOf(j), 1);
-    if (j.k === 't') S.lager.tor = Math.max(S.lager.tor, j.to); else S.lager.b[j.k] = Math.max(S.lager.b[j.k], j.to);
-    S.lager.fresh = S.lager.fresh || {}; S.lager.fresh[j.k] = now;
-    const neu = j.k === 't' ? Object.keys(UNL).filter(b => UNL[b] === j.to).map(b => BNAME[b]) : [];
-    if (!quiet) toast('Ausbau fertig', `${BNAME[j.k]} · Stufe ${j.to}`, neu.length ? `Neuer Bauplatz: ${neu.join(', ')}` : j.k === 't' && j.to === 5 ? 'Ab jetzt zwei Baumeister' : 'Tippe drauf für den nächsten Ausbau', 'lv');
-    S.lager.msg = `${BNAME[j.k]} steht jetzt auf Stufe ${j.to}.${neu.length ? ` Neuer Bauplatz: ${neu.join(', ')}.` : ''}`;
-  }
+  const fin = S.lager.jobs.filter(j => isReady(j) && !j.rdy);
+  if (!fin.length) return 0;
+  for (const j of fin) j.rdy = 1;
   save();
-  if (view === 'lager') { renderScene(); renderLagerGM(); }
-  renderRes();
-  const t = $('bjobT'); if (t && $('sheet').classList.contains('show') && done.some(j => j.k === t.dataset.k)) openBuilding(t.dataset.k);
-  return done.length;
+  const names = fin.map(j => BNAME[j.k]).join(' und '), nom = fin.map((j, i) => i ? BNOM[j.k].toLowerCase() : BNOM[j.k]).join(' und ');
+  if (view === 'lager') { renderScene(); setGM(`${nom} ${fin.length > 1 ? 'sind' : 'ist'} fertig. Tippe auf dem Parkplatz darauf, um den Ausbau abzuschließen.`); }
+  else if (!quiet) toast('Ausbau fertig', fin.length > 1 ? names : `${BNAME[fin[0].k]} · Stufe ${fin[0].to}`, 'Tippe im Lager auf das Gebäude', 'lv');
+  renderTabs();
+  const t = $('bjobT'); if (t && $('sheet').classList.contains('show') && fin.some(j => j.k === t.dataset.k)) openBuilding(t.dataset.k);
+  return fin.length;
+}
+/* Abschließen durch Antippen, mit kurzem Effekt */
+function collectJob(k) {
+  const j = jobOf(k); if (!j || !isReady(j)) return false;
+  S.lager.jobs.splice(S.lager.jobs.indexOf(j), 1);
+  if (k === 't') S.lager.tor = Math.max(S.lager.tor, j.to); else S.lager.b[k] = Math.max(S.lager.b[k], j.to);
+  if (k === 'h' && j.to === 1 && !S.deck.banner && typeof bestBanner === 'function') S.deck.banner = bestBanner();
+  S.lager.fresh = S.lager.fresh || {}; S.lager.fresh[k] = Date.now();
+  logAdd('baufertig', {k, to: j.to}); save(); renderRes();
+  const neu = k === 't' ? Object.keys(UNL).filter(b => UNL[b] === j.to).map(b => BNAME[b]) : [];
+  let x = neu.length ? ` Neuer Bauplatz: ${neu.join(', ')}.` : k === 't' && j.to === 5 ? ' Ab jetzt arbeiten zwei Baumeister.' : k === 'a' ? ` Jetzt +${Math.round((arenaBonus() - 1) * 100)} % Staub aus Duellen.` : k === 'd' && j.to === 1 ? ' Deine Schatten dürfen jetzt mit ins Deck.' : k === 'h' && j.to === 1 ? ' Deine Banner kommen jetzt mit ins Duell.' : '';
+  if (k === 't') { const kn = nextKap(), ks = kapState(kn); if (ks.s === 'open' && !S.chron.opened[kn]) x += ` In der Chronik wartet Kapitel ${kn}.`; }
+  const el = $('scene').querySelector(`.b-${k}`);
+  bldFx(el, `Stufe ${j.to}`, () => renderScene());
+  setGM(`${BNOM[k]} steht jetzt auf Stufe ${j.to}.${x}`);
+  renderTabs();
+  return true;
+}
+function bldFx(el, txt, mid) {
+  if (!el || view !== 'lager') { mid(); return; }
+  const d = 950 * SP, add = (tag, cls) => { const e = document.createElement(tag); e.className = cls; el.appendChild(e); return e; };
+  el.classList.remove('ready', 'busy'); el.querySelector('.lbl').innerHTML = `${BNAME[el.dataset.b]} <i>${txt.replace(/\D/g, '')}</i>`;
+  const fl = add('span', 'bfx');
+  fl.animate([{opacity: 0, transform: 'scale(.35)'}, {opacity: 1, transform: 'scale(1)', offset: .32}, {opacity: 0, transform: 'scale(1.75)'}], {duration: d, easing: 'ease-out'}).onfinish = () => fl.remove();
+  const img = el.querySelector('img');
+  if (img) img.animate([{transform: 'none', filter: 'none'}, {transform: 'scale(1.07)', filter: 'brightness(2.3)', offset: .32}, {transform: 'scale(.97)', filter: 'brightness(1.25)', offset: .6}, {transform: 'none', filter: 'none'}], {duration: d * 1.1, easing: 'ease-out'});
+  setTimeout(mid, d * .32);
+  for (let i = 0; i < 16; i++) {
+    const s = add('i', 'bsp'), a = Math.random() * Math.PI * 2, r = 45 + Math.random() * 75;
+    s.animate([{transform: 'translate(-50%,-50%) scale(1)', opacity: 1}, {transform: `translate(calc(-50% + ${(Math.cos(a) * r).toFixed(0)}px), calc(-50% + ${(Math.sin(a) * r - 24).toFixed(0)}px)) scale(.2)`, opacity: 0}], {duration: d * (.8 + Math.random() * .6), delay: d * .22, easing: 'cubic-bezier(.2,.7,.3,1)', fill: 'backwards'}).onfinish = () => s.remove();
+  }
+  const t = add('b', 'bup'); t.textContent = txt;
+  t.animate([{opacity: 0, transform: 'translate(-50%, 10px)'}, {opacity: 1, transform: 'translate(-50%, -6px)', offset: .25}, {opacity: 1, transform: 'translate(-50%, -22px)', offset: .75}, {opacity: 0, transform: 'translate(-50%, -34px)'}], {duration: d * 1.9, delay: d * .2, easing: 'ease-out', fill: 'backwards'}).onfinish = () => t.remove();
 }
 
 /* Szene */
 function buildScene() {
-  $('scene').innerHTML = ORDER.map(k => `<button class="bld b-${k}" data-b="${k}"><span class="shd"></span>${k === 't' ? '<span class="glow"></span>' : ''}<span class="plot"></span><img alt="" draggable="false">${k === 't' ? '<b class="cntb" id="gateCnt" hidden></b>' : ''}<span class="ring" hidden><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="18" class="rt"/><circle cx="22" cy="22" r="18" class="rp" pathLength="100"/></svg>${IC.ham}</span><span class="lbl"></span></button>`).join('');
+  $('scene').innerHTML = ORDER.map(k => `<button class="bld b-${k}" data-b="${k}"><span class="shd"></span>${k === 't' ? '<span class="glow"></span>' : ''}<span class="plot"></span><img alt="" draggable="false">${k === 't' ? '<b class="cntb" id="gateCnt" hidden></b>' : ''}<span class="ring" hidden><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="18" class="rt"/><circle cx="22" cy="22" r="18" class="rp" pathLength="100"/></svg>${IC.ham}</span><span class="rdy" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#1a1205" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="lbl"></span></button>`).join('');
   renderScene();
 }
 function renderScene() {
@@ -3451,7 +3511,7 @@ function renderScene() {
     const img = el.querySelector('img'), src = `lg-${k}${st}.webp`;
     if (L && img.getAttribute('src') !== src) img.setAttribute('src', src);
     const locked = k !== 't' && UNL[k] > S.lager.tor;
-    el.classList.toggle('empty', !L); el.classList.toggle('locked', locked); el.classList.toggle('busy', !!j);
+    el.classList.toggle('empty', !L); el.classList.toggle('locked', locked); el.classList.toggle('busy', !!j && !isReady(j)); el.classList.toggle('ready', !!j && isReady(j));
     el.classList.toggle('fresh', !!(S.lager.fresh && S.lager.fresh[k] && Date.now() - S.lager.fresh[k] < 6000));
     el.querySelector('.lbl').innerHTML = L ? `${BNAME[k]} <i>${L}</i>` : locked ? `${IC.lock}${BNAME[k]} · Tor ${UNL[k]}` : j ? `${BNAME[k]}` : `${BNAME[k]} bauen`;
     el.setAttribute('aria-label', L ? `${BNAME[k]}, Stufe ${L}` : locked ? `${BNAME[k]}, Bauplatz, frei ab Tor-Stufe ${UNL[k]}` : `${BNAME[k]}, Bauplatz`);
@@ -3462,8 +3522,9 @@ function renderScene() {
 function updateRings() {
   for (const k of ORDER) {
     const el = $('scene').querySelector(`.b-${k}`); if (!el) continue;
-    const j = jobOf(k), r = el.querySelector('.ring'); r.hidden = !j;
+    const j = jobOf(k), r = el.querySelector('.ring'); r.hidden = !j || isReady(j);
     if (!j) continue;
+    if (isReady(j)) { el.querySelector('.lbl').innerHTML = `${BNAME[k]} · fertig`; el.classList.add('ready'); el.classList.remove('busy'); continue; }
     const p = Math.min(1, Math.max(0, (Date.now() - j.start) / (j.end - j.start)));
     r.querySelector('.rp').style.strokeDasharray = `${(p * 100).toFixed(1)} 100`;
     el.querySelector('.lbl').innerHTML = `${BNAME[k]} · ${fmtMin(leftMin(j))}`;
@@ -3484,6 +3545,8 @@ function renderLagerGM() {
   const n = S.packs.unopened;
   if (!S.code.base) return setGM('Willkommen im Lager. Löse oben rechts deinen ersten Code aus GYM.LOG ein, dann liegen drei Starter-Splitter im Tor.');
   if (S.lager.msg) { const m = S.lager.msg; S.lager.msg = ''; save(); return setGM(m); }
+  const rd = S.lager.jobs.filter(isReady);
+  if (rd.length) return setGM(`${rd.map((j, i) => i ? BNOM[j.k].toLowerCase() : BNOM[j.k]).join(' und ')} ${rd.length > 1 ? 'sind' : 'ist'} fertig. Tippe auf dem Parkplatz darauf, um den Ausbau abzuschließen.`);
   if (n) return setGM(n === 1 ? 'Ein Splitter liegt im Tor bereit.' : `${NUM[n] || n} Splitter liegen im Tor bereit.`);
   if (G && !G.over) return setGM('Ein Duell wartet auf dich. Unter Duell geht es weiter.');
   if (!S.code.xp) return setGM('Löse nach dem nächsten Training deinen Code aus GYM.LOG ein. Ab dann wird dein Training zu Tatkraft für den Ausbau.');
@@ -3494,7 +3557,8 @@ function renderLagerGM() {
 function renderLager() { renderScene(); requestAnimationFrame(campLayout); renderLagerGM(); }
 function renderTabs() {
   const n = S.packs.unopened, b = $('tabBadge');
-  b.textContent = n; b.hidden = !n || view === 'lager';
+  const rdy = S.lager.jobs.some(isReady);
+  b.textContent = n || ''; b.classList.toggle('dot', !n && rdy); b.hidden = !(n || rdy) || view === 'lager';
   $('tabDuel').hidden = !(G && !G.over) || view === 'deck';
   const kn = nextKap(), ks = kapState(kn); $('tabChron').hidden = view === 'chronik' || view === 'kap' || !(ks.s === 'open' && !S.chron.opened[kn]);
 }
@@ -3519,9 +3583,9 @@ const BTXT = {
   t: 'Hier öffnest du deine Splitter. Je höher das Tor steht, desto höher dürfen die anderen Gebäude stehen, und mit ihm werden neue Bauplätze frei.',
   s: 'Das alte Stellwerk. Von oben siehst du weit über die Gleise. Bald schickst du von hier Expeditionen los, mit jeder Stufe mehr und längere.',
   a: 'Ein Ring aus alten Schwellen auf der Brache. Jede Stufe bringt 10 % mehr Staub aus Duellen.',
-  d: 'Im alten Lokschuppen wohnen deine Schatten aus GYM.LOG. Bald gehen sie von hier mit auf Expedition.',
-  r: 'Ein Güterwagen auf dem Abstellgleis, innen voller Regale. Hier steht Vevra, der Roman zur Chronik. Bald liest du hier auch, woher deine Karten und Schatten kommen.',
-  h: 'In der großen Halle hängen deine Heldentaten aus GYM.LOG. Bald geben sie dem Lager Boni.'
+  d: 'Im alten Lokschuppen wohnen deine Schatten aus GYM.LOG. Erst wenn die Halle steht, dürfen sie mit ins Deck. Bald gehen sie von hier auch mit auf Expedition.',
+  r: 'Ein Güterwagen auf dem Abstellgleis, innen voller Regale. Hier steht Vevra, der Roman zur Chronik: Jedes Kapitel, das du zum ersten Mal zu Ende liest, bringt 5 Staub je Stufe. Bald liest du hier auch, woher deine Karten und Schatten kommen.',
+  h: 'In der großen Halle hängen deine Heldentaten aus GYM.LOG. Erst wenn sie steht, kommen deine Banner mit ins Duell. Bald geben sie dem Lager auch Boni.'
 };
 const BUSE = {r: ['Vevra lesen', 'bkOpen'], a: ['Zum Duell', 'bDuel'], d: ['Schatten ansehen', 'bShw'], h: ['Heldentaten ansehen', 'bDeed']};
 function costHTML(c, r) {
@@ -3532,11 +3596,13 @@ function openBuilding(k) {
   const L = bLvl(k), j = jobOf(k), r = buildCheck(k), locked = k !== 't' && UNL[k] > S.lager.tor;
   let h = `<h3>${BNAME[k]}</h3><p class="bst">${L ? `Stufe ${L} von 10` : 'Bauplatz'}</p><p>${BTXT[k]}</p>`;
   if (k === 'a' && L) h += `<p class="bnote">Zurzeit +${Math.round((arenaBonus() - 1) * 100)} % Staub aus Duellen.</p>`;
+  if (k === 'r' && L) h += `<p class="bnote">Zurzeit ${bookStaub()} Staub je Kapitel, das du zum ersten Mal zu Ende liest.</p>`;
   if (k === 't') {
     const n = S.packs.unopened;
     h += n ? `<button class="main" data-a="gOpen">Splitter öffnen (${n})</button>` : `<p class="bnote">${S.code.base ? 'Alle Splitter sind offen. Das nächste Training in GYM.LOG bringt neue.' : 'Löse deinen ersten Code aus GYM.LOG ein, dann liegen drei Starter-Splitter im Tor.'}</p>${S.code.base ? '' : '<button class="main" data-a="gCode">Code einlösen</button>'}`;
   }
   if (locked) h += `<p class="bnote">${IC.lock} Frei ab Tor-Stufe ${UNL[k]}.</p>`;
+  else if (j && isReady(j)) h += `<div class="bnext"><b>Stufe ${j.to} ist fertig</b><p class="bnote">Tippe auf dem Parkplatz auf ${BACC[k]}, um den Ausbau abzuschließen.</p></div><button class="main" data-a="collect" data-b="${k}">Jetzt abschließen</button>`;
   else if (j) h += `<div class="bnext"><b>Ausbau auf Stufe ${j.to}</b><p class="bjob">${IC.ham} Fertig in <span id="bjobT" data-k="${k}">${fmtMin(leftMin(j))}</span></p></div>${PREVIEW ? `<button data-a="rush" data-b="${k}">Vorabversion: sofort fertig</button>` : ''}`;
   else if (r.max) h += '<p class="bnote">Voll ausgebaut.</p>';
   else {
@@ -3641,7 +3707,7 @@ function duelMore() {
 }
 
 /* ---------- Chronik des Tores: Kapitel, Szenen, Story-Duelle ---------- */
-const KTXT = {"1": {"t": "Spätschicht", "o": "Halle 9, der Parkplatz dahinter", "s": [["Spielleiter", "Lager", "Kurz vor Mitternacht gehört Halle 9 dir allein. Hundertzwanzig Kilo, die fünfte Wiederholung kommt nicht, die Stange sinkt auf deine Brust. Dann liegen zwei fremde Finger darunter, und sie steigt wieder."], ["Vela", "", "„Eine ging noch.“"], ["Spielleiter", "Lager", "Draußen auf dem Parkplatz wird es still, viel zu still. Über der dritten Laterne hängt ein Riss in der Luft, sein Licht kalt wie Mondlicht unter Eis. Ein alter Kombi fährt mitten hindurch, als wäre nichts da."], ["Vela", "", "„Du siehst ihn also auch. Komm morgen zur alten Brache hinter den Gleisen, da, wo das Stellwerk steht.“"]], "d": "Lernduell gegen die Kerzenkobold-Bande, der Spielleiter erklärt Paar, Folge und Drilling."}, "2": {"t": "Die Brache", "o": "die Brache, das Stellwerk", "s": [["Spielleiter", "Lager", "Um fünf Uhr früh sitzt sie auf der Treppe des Stellwerks, einen Pappbecher Kaffee in der Hand. Sie lässt dich drei Meter Schiene stemmen. Erst danach merkst du, dass das eigentlich niemand kann."], ["Vela", "", "„Du bist veranlagt. Hinter dem Riss liegt die Kehrseite, und was dort lebt, will herüber.“"], ["Spielleiter", "Lager", "Wochen vergehen mit Training vor Sonnenaufgang. Der Riss wächst, erst so breit wie ein Finger, dann wie eine Hand, bis er höher steht als die Laternen. Raureif kriecht über den Asphalt."], ["Spielleiter", "k1-01", "In der Nacht, in der er ganz offen ist, fehlt Vela. Auf der Schwelle steht etwas Kleines mit einer Kerze auf dem Kopf und betrachtet den Parkplatz."]], "d": "Kerzenkobold-Bande, nur 6 Züge."}, "3": {"t": "Kerzenlicht", "o": "der Parkplatz", "s": [["Spielleiter", "k1-01", "Der Kerzenkobold reicht dir kaum bis zum Knie, ist aber schneller als alles, was du kennst. Erst weichst du nur aus, dann findest du einen Rhythmus und schlägst in die Lücke."], ["Spielleiter", "Lager", "Er fliegt gegen die Laterne, deren Mast sich biegt wie ein Strohhalm. Am Morgen heißt es in den Nachrichten, ein Auto sei hineingefahren."], ["Spielleiter", "Lager", "Seit dieser Nacht zieht das Tor an dir wie eine Leine. Solange alles ruhig ist, wird der Zug leiser. Sobald etwas kommt, wird er lauter."]], "d": "Kerzenkobold-Bande, ohne Heldentat."}, "4": {"t": "Zu viele", "o": "der Parkplatz", "s": [["Spielleiter", "k1-10", "Diesmal kommen neun Kleine und ein Großes, das eine Tür als Keule schwingt. Du gehst auf das Große los, weil du glaubst, die Kleinen laufen dann weg."], ["Spielleiter", "k1-04", "Sie laufen nicht. Ein Löffel trifft dich an der Wange, die Keule an den Rippen, und du liegst auf dem nassen Asphalt neben einem Auto, dessen Alarmanlage heult."], ["Spielleiter", "sh1", "Dann steigt aus dem Dunkel eine Säule aus Rauch, höher als das Große, rote Klingen kreisen um sie. Ein einziges Mal drehen sie sich, und alles ist fort, das Auto liegt in zwei Hälften. Ganz zum Schluss sieht dich das Ding aus zwei roten Schlitzen an, als würdest du es kennen."]], "d": "Kerzenkobold-Bande mit dem Torbrecher. Überstehe 6 Züge mit mindestens halb so vielen Punkten."}, "5": {"t": "Zwölf Tage", "o": "Velas Wohnung", "s": [["Spielleiter", "Lager", "Du wachst auf einem zu kurzen Sofa auf, die Rippen verbunden, es riecht nach Kaffee. Die Wohnung sieht aus wie aus einer einzigen Lieferung, an den Wänden hängt kein einziges Foto."], ["Vela", "", "„Vierzehn Stunden. Falls du fragen wolltest, wie lange.“"], ["Spielleiter", "sh1", "Du erzählst von der Säule mit den roten Klingen. Sie fragt nur, ob sie dich angesehen hat, ihre Finger liegen dabei viel zu still um den Becher. Wo sie die zwölf Tage war, sagt sie nicht."], ["Spielleiter", "Lager", "Zum Abschied gibt sie dir deinen Zettel zurück, auf dem *Wo bist du?* steht. Auf der Rückseite hat sie ihre Nummer geschrieben."]], "d": "Training mit Vela, ohne Heldentat, weil deine Rippen noch heilen."}, "6": {"t": "Wer bleibt", "o": "das Stellwerk", "s": [["Spielleiter", "lg-s1", "Du machst das alte Stellwerk zu deinem Posten: ein Campingstuhl, eine Lampe, ein Fernglas, ein geputztes Fenster. Von der Treppe aus siehst du über die Gleise bis zum Tor."], ["Spielleiter", "k1-04", "Zwei Rattenreiter kommen durch, und zum ersten Mal ist der Kampf sauber, ohne einen Kratzer. Danach hört das Tor auf zu wachsen, als hätte es eine Antwort bekommen."], ["Vela", "", "„Ein Wächter ist keiner, der kämpft. Ein Wächter ist einer, der bleibt.“"], ["Spielleiter", "Lager", "Kurz vor Morgen hebt Vela den Kopf, als hätte sie jemand gerufen. „Im Osten“, sagt sie nur, dann ist sie fort."]], "d": "Kerzenkobold-Bande, Stufe Mittel, nur 3 Kartenfamilien erlaubt."}, "7": {"t": "Die leere Hand", "o": "der Parkplatz, die Kleingärten", "s": [["Spielleiter", "sh1", "Drei Wochen lang versuchst du, die Säule aus Rauch zu rufen, und nichts geschieht. Vela ist oft im Osten, wo ein neues Tor aufgegangen ist."], ["Spielleiter", "k1-05", "Dein Tor riecht jetzt nach Wald. Ein Nebelfuchs lockt dich bis in die Kleingärten, während hinter deinem Rücken Dornhasen durchkommen."], ["Spielleiter", "k1-02", "Die ganze Nacht jagst du sie, sieben Stück. Ob das alle waren, weißt du nicht."], ["Vela", "", "„Ein Wächter lässt sich nicht weglocken.“"]], "d": "Hüter des Wildwalds, der Gegner beginnt."}, "8": {"t": "Rot", "o": "der Parkplatz", "s": [["Spielleiter", "k1-08", "Ein Rindendachs gräbt sich durch den Asphalt, ein Dutzend Dornhasen hinterher. Ausgerechnet jetzt kommt der Nachbar aus dem zweiten Stock mit seinem alten Dackel Bruno heraus."], ["Spielleiter", "k1-02", "Bruno bellt die Wesen an, die sein Herrchen nicht sieht, und sie drehen sich zu ihm um. Du denkst nicht an dich, nur daran, dass jemand zwischen ihnen und dem Hund stehen muss."], ["Spielleiter", "sh1", "Aus deinem Schatten steigt die Säule aus Rauch, kleiner als damals, mit sieben roten Klingen, und diesmal gehorcht sie dir. Den Namen findest du selbst: Erythor, nach dem Rot im Blut."], ["Vela", "", "„Er kommt, wenn jemand dich braucht.“"]], "d": "Hüter des Wildwalds, Stufe Mittel."}, "9": {"t": "Was der Wald sagt", "o": "der Parkplatz", "s": [["Spielleiter", "sh1", "Jede Nacht übst du mit Erythor, dabei isst du doppelt so viel wie früher. Eines Morgens sind es acht Klingen, ein Waldwisent ist kein Problem mehr."], ["Spielleiter", "k1-14", "Dann kommt ein Bär durchs Tor, groß wie ein Lieferwagen, mit einem kleinen Wald auf dem Rücken. Statt anzugreifen, setzt er sich hin. Seine Worte kommen durch das Ziehen."], ["Vetrlidi", "k1-14", "„Schatten. Lange her. Manche kommen, um zu sehen, ob es stimmt. Man sucht dich, drüben.“"], ["Spielleiter", "k1-02", "Er bringt den achten Dornhasen zurück und geht wieder durchs Tor. Vela kennt seinen Namen, und an diesem Abend geht sie früher als sonst."]], "d": "Vetrlidi prüft dich mit dem Deck des Wildwalds. Lege mindestens eine Folge."}, "10": {"t": "Das Tor im Osten", "o": "das Tor hinter dem Heizkraftwerk", "s": [["Spielleiter", "Lager", "Am Samstag fahrt ihr mit dem Zug in den Osten, der Schaffner übersieht Vela. Hinter einem Heizkraftwerk steht ein Tor mit einem Rand halb aus Raureif, halb aus Glut. Sein Wächter heißt Léon, zur Begrüßung friert er seinen Tee ein und zündet mit derselben Hand ein Blatt an."], ["Léon", "", "„Erster Hauptsatz. Energie geht nicht verloren, sie wechselt nur den Platz.“"], ["Spielleiter", "k2-07", "Dann greift ein Rudel Reifwölfe an, lautlos, von allen Seiten, und alle wollen zu Léon. Als der größte springt, steigt aus deinem Schatten ein Luchs aus Rauch mit Krallen aus Eis."], ["Spielleiter", "sh2", "Den Namen findet Léon: Hrimar, nach dem alten Wort für Raureif. Nachts schreibt er dir zum ersten Mal: *Bist du wach?* Du antwortest: *Immer.*"]], "d": "Reifwolf-Rudel, Stufe Mittel, der Gegner beginnt."}, "11": {"t": "Steinerne Wache", "o": "der Parkplatz, die Güterzuggleise", "s": [["Spielleiter", "k1-15", "Erst kommen Kieselwichte und ein Quarzigel. Dann stehen ein Felsgolem und eine Schildkröte mit einem Tempel auf dem Rücken drei Nächte lang vor dem Tor wie Türsteher."], ["Spielleiter", "sh3", "Ein Stoß von hinten wirft die Schildkröte auf die Gleise, ein Güterzug kommt. Aus deinem Schatten steigt ein Golem aus Eisen mit einem Schild und schiebt sie von den Schienen, der Felsgolem zerbricht am Kreuzungspunkt seiner Zeichen."], ["Léon", "", "„Ferron, von Ferrum. Den Golem hast du dir also genommen? Und Erythor? Wen hattest du da besiegt?“"], ["Spielleiter", "Lager", "Du fragst Vela, ob man durch das Tor kommt. Ihr Nein kommt zu schnell, und auf die Frage, wen sie sterben sah, sagt sie: „Jemanden, der auch dachte, er wäre der Erste, der es schafft.“"]], "d": "Tempelwache, der Gegner beginnt mit einem fertigen Satz."}, "12": {"t": "Der Torherr", "o": "der Parkplatz", "s": [["Spielleiter", "k1-16", "Das Tor bekommt einen Bogen aus Stein mit blauen Zeichen. Vier Nächte lang steht dahinter ein Riese, das Tor in seiner eigenen Brust, Kobolde zu seinen Füßen."], ["Léon", "", "„Nimm den Schlussstein raus, und der ganze Bogen fällt.“"], ["Spielleiter", "k1-16", "Portarius tritt heraus, das Tor trägt er mit sich. Durch seine Brust siehst du zum ersten Mal die Kehrseite. Mit Ferron und Erythor zugleich bringst du ihn ins Wanken, dein Schlag trifft den Schlussstein."], ["Spielleiter", "k1-16", "Er verneigt sich vor deinem Schatten und wird wieder zum Tor. Vela ist blass. „Jetzt wissen sie es“, sagt sie. „Alle, die es wissen wollten.“"]], "d": "Portarius am Tor. Überstehe 8 Züge mit mindestens halb so vielen Punkten."}, "13": {"t": "Die Dunkelheit läuft mit", "o": "im Osten, die Gleise, der Parkplatz", "s": [["Spielleiter", "k2-03", "Wochen Ruhe am eigenen Tor. Du und Léon lernt, zu zweit zu kämpfen, bis ein Schwarm Nadelmücken zeigt, wo er nicht mithalten kann: bei Gift."], ["Spielleiter", "Lager", "Im Café bringt die Kellnerin die dritte Tasse nur mit einem Stirnrunzeln. Später fragt Léon, ob du je gesehen hast, dass jemand anders mit Vela redet."], ["Spielleiter", "k2-10", "Nach einem Gletschertroll im Osten fällt der letzte Zug aus, Störung am Stellwerk. Dein Tor reißt an dir, also rennst du in die Dunkelheit neben den Gleisen."], ["Spielleiter", "Lager", "Minuten später trittst du auf deinem Parkplatz heraus, hundertzwanzig Kilometer weiter, dein Schatten einen Moment nach dir. Vela steht oben im Fenster des Stellwerks und kommt nicht herunter. Léon schreibt nur: *Wie?*"]], "d": "Furax’ Schatzkammer, du beginnst erschöpft mit einer Karte weniger."}, "14": {"t": "Dreizehn Minuten", "o": "im Osten, die Brache", "s": [["Spielleiter", "Lager", "Die Schulter wird eingerenkt, Vela bleibt eine Woche weg. Léon rechnet die Strecke nach und findet nur ein Bild dafür: so schnell wie Licht, das ausgeht."], ["Spielleiter", "Lager", "Im Osten lernst du die Regeln. Nicht denken, einfach treten; Licht ist eine Wand, nur zusammenhängende Dunkelheit trägt dich, ins Leuchten eines Tors kommst du nicht."], ["Léon", "", "„Dein Schatten kommt eine halbe Sekunde nach dir. Ich hab mitgezählt.“"], ["Spielleiter", "Lager", "Da tritt Vela aus dem Schatten des Schornsteins. „Du kannst das auch“, sagst du. „Länger als du“, sagt sie. Auf dem Heimweg durch die Felder fühlt sich das Ziehen zum ersten Mal an wie ein Weg nach Hause."]], "d": "Training mit Vela, ohne Schatten."}, "15": {"t": "Ein leerer Stuhl", "o": "ein Café im Osten, die Treppe des Stellwerks", "s": [["Spielleiter", "Lager", "Inzwischen liest du die Dunkelheit wie eine Karte, nachts bist du in Minuten im Osten. Im Café fragt Léon die Kellnerin, was deine Freundin trinken möchte. Sie sieht auf einen leeren Stuhl."], ["Vela", "", "„Die meisten sehen mich nicht. Das war schon immer so. Nur ihr beide.“"], ["Léon", "", "„Eine Gabe hat einen Anfang. Ihre war schon immer.“"], ["Vela", "", "„Du siehst mich. Das reicht meistens.“"]], "d": "Training mit Léon, sein Deck aus Frostbrut und Glutbrut."}, "16": {"t": "Das stille Tor", "o": "ein Steinbruch im Süden", "s": [["Spielleiter", "ch-05", "Vela führt dich durch die Dunkelheit in einen Steinbruch im Süden. Dort liegt im Mai Schnee, das Tor ist kaum mehr als eine Narbe in der Luft, ohne Wächter und ohne Zug."], ["Vela", "", "„Sein Wächter ist hindurchgegangen und nicht zurückgekommen. Seitdem halte ich es.“"], ["Spielleiter", "k2-13", "Kaldrek hat es mit der Nase gefunden, ein Wolf mit einer Mähne aus Eis, der sein Rudel mit Stille lenkt. Vela muss das Tor zuhalten, und das Rudel drängt dich an die Felswand."], ["Spielleiter", "sh4", "Du denkst an deinen Vater: Wildschweine rennen nur geradeaus. Aus deinem Schatten bricht ein Keiler mit glühenden Hauern, du ziehst Kaldrek in seine Bahn, und der Wolf flieht schwer verletzt durchs Tor. Léon nennt den Keiler später Glodar."]], "d": "Reifwolf-Rudel mit Kaldrek, Stufe Schwer, nur 6 Züge."}, "17": {"t": "Drei Gesichter", "o": "das Tor hinter dem Heizkraftwerk", "s": [["Spielleiter", "k2-16", "An Léons Tor erscheint ein dritter Rand, grün wie Gift. Dann steht sie darin, hoch, schmal, mit drei Gesichtern aus Eis, Glut und Gift, in den Händen drei Laternen."], ["Spielleiter", "sh4", "Ihr Giftatem bringt Léon fast um, blind trägst du ihn aus dem Nebel. Als Glodar die grüne Laterne zerschlägt, erlischt das Giftgesicht."], ["Spielleiter", "k2-16", "Léon sieht die Naht an ihrem Hals, die Eis und Glut auseinanderhält. Du hältst ihren Kopf fest, ein Arm erfriert, der andere verbrennt, bis Léon die Glut ins Eis leitet und die Naht reißt."], ["Trimorpha", "", "„Ihr sucht den Schlüssel am falschen Ende.“"]], "d": "Trimorpha am Tor. Überstehe 8 Züge mit mindestens halb so vielen Punkten."}, "18": {"t": "Was der Wald weiß", "o": "die Brache, der Parkplatz", "s": [["Spielleiter", "sh4", "Auf der Brache übst du, Glodar zu zielen, Palette um Palette. Léon hat im Krankenhaus etwas ausgerechnet: Ein Tor hat zwei Enden."], ["Spielleiter", "k1-14", "Vetrlidi kommt ein zweites Mal und bestätigt es. Drüben steht einer, der das Tor bewacht, und bei ihm liegt der Schlüssel."], ["Vetrlidi", "k1-14", "„Wer schließen will, muss hindurch. Die Kälte drüben frisst, was nicht von dort ist. Dich nicht.“"], ["Spielleiter", "Lager", "Auf dein Warum sieht er lange zu Vela, sie sieht zuerst weg. „Man sucht dich noch“, sagt er. „Lauter jetzt. Einer, der viele Schatten hat.“ In dieser Nacht schreibst du zum ersten Mal eine Liste über Vela."]], "d": "Hüter des Wildwalds, Stufe Schwer. Lege mindestens einen Drilling."}, "19": {"t": "Die Narbe", "o": "das Stellwerk, der Steinbruch im Süden", "s": [["Spielleiter", "lg-s1", "Im Stellwerk liest du Vela deine Liste vor. Sie schiebt den Ärmel hoch: Um ihr Handgelenk läuft eine Narbe, geformt wie der Frostrand eines Tors."], ["Vela", "", "„Man kommt hindurch. Die zwölf Tage war ich drüben. Warum ich gelogen habe? Nicht heute.“"], ["Spielleiter", "ch-05", "Am stillen Tor greift die Kälte nach Léons Hand. Du packst sie, und dein Schatten legt sich darum wie ein Handschuh, dann wie ein Mantel um seinen ganzen Körper."], ["Spielleiter", "Lager", "„So geht es“, sagt Vela. Léon will mit, sein Tor hat schließlich auch zwei Enden. Beim nächsten Neumond brecht ihr auf."]], "d": "Training mit Vela. Du hältst den Mantel und spielst mit einer Karte weniger."}};
+const KTXT = {"1": {"t": "Spätschicht", "o": "Halle 9, der Parkplatz dahinter", "s": [["Spielleiter", "Lager", "Seit einem Jahr schläfst du kaum noch. Kein Arzt findet etwas, die Nächte werden einfach lang. Nach der Spätschicht im Paketzentrum fährst du deshalb in die Halle 9, ein altes Lagerhaus an den Gleisen, und füllst sie mit Gewichten."], ["Spielleiter", "Lager", "Kurz vor Mitternacht gehört die Halle dir allein. Hundertzwanzig Kilo, mehr als je zuvor, die fünfte Wiederholung kommt nicht, die Stange sinkt auf deine Brust. Dann liegen zwei fremde Finger darunter, und sie steigt wieder."], ["Vela", "", "„Eine ging noch. Aber wenn du dich das nächste Mal umbringen willst, such dir was Schnelleres.“"], ["Spielleiter", "Lager", "Sie heißt Vela, trinkt ihren Kaffee schwarz und verrät nie, wo sie wohnt. Bald trainiert ihr jede Nacht zusammen, nur der Kartenleser an der Tür piept nie, wenn sie hereinkommt."], ["Vela", "", "„Du wirst schneller stärker, als du solltest.“"], ["Spielleiter", "Lager", "Sie hat recht. Jede Woche legst du mehr auf, ohne dass es schwerer wird. Im November flimmert die Luft über der Straße wie Hitze, und einmal hebt dein Schatten die Stange einen Lidschlag später als du."], ["Spielleiter", "Lager", "In der sechsten Woche trittst du nach einem Regentag auf den Parkplatz. Die Stadt ist still, als hielte sie den Atem an. Über der dritten Laterne hängt ein Riss in der Luft, kalt wie Mondlicht unter Eis, und er atmet im selben Takt wie du."], ["Spielleiter", "Lager", "Ein alter Kombi fährt mitten hindurch, der Fahrer sieht nichts. Unter deinem Brustbein zieht etwas wie ein Faden, an dem jemand zupft. Ohne es zu wollen, machst du einen Schritt darauf zu."], ["Vela", "", "„Du siehst ihn also auch. Nicht hier. Komm morgen zur alten Brache hinter den Gleisen, da, wo das Stellwerk steht. Jetzt geh nach Hause, nicht näher ran.“"], ["Spielleiter", "Lager", "Was hinter dem Riss wartet, triffst du hier als Karten. Jedes Training in GYM.LOG macht dich auch hier stärker, mit dem Code danach bekommst du Splitter, Schatten und Tatkraft. Bevor du zur Brache gehst, kommt ein kurzes Lernduell."]], "d": "Lernduell gegen die Kerzenkobold-Bande, der Spielleiter erklärt Paar, Folge und Drilling."}, "2": {"t": "Die Brache", "o": "die Brache, das Stellwerk", "s": [["Spielleiter", "Lager", "Um fünf Uhr früh sitzt sie auf der Treppe des Stellwerks, einen Pappbecher Kaffee in der Hand. Sie lässt dich drei Meter Schiene stemmen. Erst danach merkst du, dass das eigentlich niemand kann."], ["Vela", "", "„Du bist veranlagt. Hinter dem Riss liegt die Kehrseite, und was dort lebt, will herüber.“"], ["Spielleiter", "Lager", "Wochen vergehen mit Training vor Sonnenaufgang. Der Riss wächst, erst so breit wie ein Finger, dann wie eine Hand, bis er höher steht als die Laternen. Raureif kriecht über den Asphalt."], ["Spielleiter", "k1-01", "In der Nacht, in der er ganz offen ist, fehlt Vela. Auf der Schwelle steht etwas Kleines mit einer Kerze auf dem Kopf und betrachtet den Parkplatz."]], "d": "Kerzenkobold-Bande, nur 6 Züge."}, "3": {"t": "Kerzenlicht", "o": "der Parkplatz", "s": [["Spielleiter", "k1-01", "Der Kerzenkobold reicht dir kaum bis zum Knie, ist aber schneller als alles, was du kennst. Erst weichst du nur aus, dann findest du einen Rhythmus und schlägst in die Lücke."], ["Spielleiter", "Lager", "Er fliegt gegen die Laterne, deren Mast sich biegt wie ein Strohhalm. Am Morgen heißt es in den Nachrichten, ein Auto sei hineingefahren."], ["Spielleiter", "Lager", "Seit dieser Nacht zieht das Tor an dir wie eine Leine. Solange alles ruhig ist, wird der Zug leiser. Sobald etwas kommt, wird er lauter."]], "d": "Kerzenkobold-Bande, ohne Heldentat."}, "4": {"t": "Zu viele", "o": "der Parkplatz", "s": [["Spielleiter", "k1-10", "Diesmal kommen neun Kleine und ein Großes, das eine Tür als Keule schwingt. Du gehst auf das Große los, weil du glaubst, die Kleinen laufen dann weg."], ["Spielleiter", "k1-04", "Sie laufen nicht. Ein Löffel trifft dich an der Wange, die Keule an den Rippen, und du liegst auf dem nassen Asphalt neben einem Auto, dessen Alarmanlage heult."], ["Spielleiter", "sh1", "Dann steigt aus dem Dunkel eine Säule aus Rauch, höher als das Große, rote Klingen kreisen um sie. Ein einziges Mal drehen sie sich, und alles ist fort, das Auto liegt in zwei Hälften. Ganz zum Schluss sieht dich das Ding aus zwei roten Schlitzen an, als würdest du es kennen."]], "d": "Kerzenkobold-Bande mit dem Torbrecher. Überstehe 6 Züge mit mindestens halb so vielen Punkten."}, "5": {"t": "Zwölf Tage", "o": "Velas Wohnung", "s": [["Spielleiter", "Lager", "Du wachst auf einem zu kurzen Sofa auf, die Rippen verbunden, es riecht nach Kaffee. Die Wohnung sieht aus wie aus einer einzigen Lieferung, an den Wänden hängt kein einziges Foto."], ["Vela", "", "„Vierzehn Stunden. Falls du fragen wolltest, wie lange.“"], ["Spielleiter", "sh1", "Du erzählst von der Säule mit den roten Klingen. Sie fragt nur, ob sie dich angesehen hat, ihre Finger liegen dabei viel zu still um den Becher. Wo sie die zwölf Tage war, sagt sie nicht."], ["Spielleiter", "Lager", "Zum Abschied gibt sie dir deinen Zettel zurück, auf dem *Wo bist du?* steht. Auf der Rückseite hat sie ihre Nummer geschrieben."]], "d": "Training mit Vela, ohne Heldentat, weil deine Rippen noch heilen."}, "6": {"t": "Wer bleibt", "o": "das Stellwerk", "s": [["Spielleiter", "lg-s1", "Du machst das alte Stellwerk zu deinem Posten: ein Campingstuhl, eine Lampe, ein Fernglas, ein geputztes Fenster. Von der Treppe aus siehst du über die Gleise bis zum Tor."], ["Spielleiter", "k1-04", "Zwei Rattenreiter kommen durch, und zum ersten Mal ist der Kampf sauber, ohne einen Kratzer. Danach hört das Tor auf zu wachsen, als hätte es eine Antwort bekommen."], ["Vela", "", "„Ein Wächter ist keiner, der kämpft. Ein Wächter ist einer, der bleibt.“"], ["Spielleiter", "Lager", "Kurz vor Morgen hebt Vela den Kopf, als hätte sie jemand gerufen. „Im Osten“, sagt sie nur, dann ist sie fort."]], "d": "Kerzenkobold-Bande, Stufe Mittel, nur 3 Kartenfamilien erlaubt."}, "7": {"t": "Die leere Hand", "o": "der Parkplatz, die Kleingärten", "s": [["Spielleiter", "sh1", "Drei Wochen lang versuchst du, die Säule aus Rauch zu rufen, und nichts geschieht. Vela ist oft im Osten, wo ein neues Tor aufgegangen ist."], ["Spielleiter", "k1-05", "Dein Tor riecht jetzt nach Wald. Ein Nebelfuchs lockt dich bis in die Kleingärten, während hinter deinem Rücken Dornhasen durchkommen."], ["Spielleiter", "k1-02", "Die ganze Nacht jagst du sie, sieben Stück. Ob das alle waren, weißt du nicht."], ["Vela", "", "„Ein Wächter lässt sich nicht weglocken.“"]], "d": "Hüter des Wildwalds, der Gegner beginnt."}, "8": {"t": "Rot", "o": "der Parkplatz", "s": [["Spielleiter", "k1-08", "Ein Rindendachs gräbt sich durch den Asphalt, ein Dutzend Dornhasen hinterher. Ausgerechnet jetzt kommt der Nachbar aus dem zweiten Stock mit seinem alten Dackel Bruno heraus."], ["Spielleiter", "k1-02", "Bruno bellt die Wesen an, die sein Herrchen nicht sieht, und sie drehen sich zu ihm um. Du denkst nicht an dich, nur daran, dass jemand zwischen ihnen und dem Hund stehen muss."], ["Spielleiter", "sh1", "Aus deinem Schatten steigt die Säule aus Rauch, kleiner als damals, mit sieben roten Klingen, und diesmal gehorcht sie dir. Den Namen findest du selbst: Erythor, nach dem Rot im Blut."], ["Vela", "", "„Er kommt, wenn jemand dich braucht.“"]], "d": "Hüter des Wildwalds, Stufe Mittel."}, "9": {"t": "Was der Wald sagt", "o": "der Parkplatz", "s": [["Spielleiter", "sh1", "Jede Nacht übst du mit Erythor, dabei isst du doppelt so viel wie früher. Eines Morgens sind es acht Klingen, ein Waldwisent ist kein Problem mehr."], ["Spielleiter", "k1-14", "Dann kommt ein Bär durchs Tor, groß wie ein Lieferwagen, mit einem kleinen Wald auf dem Rücken. Statt anzugreifen, setzt er sich hin. Seine Worte kommen durch das Ziehen."], ["Vetrlidi", "k1-14", "„Schatten. Lange her. Manche kommen, um zu sehen, ob es stimmt. Man sucht dich, drüben.“"], ["Spielleiter", "k1-02", "Er bringt den achten Dornhasen zurück und geht wieder durchs Tor. Vela kennt seinen Namen, und an diesem Abend geht sie früher als sonst."]], "d": "Vetrlidi prüft dich mit dem Deck des Wildwalds. Lege mindestens eine Folge."}, "10": {"t": "Das Tor im Osten", "o": "das Tor hinter dem Heizkraftwerk", "s": [["Spielleiter", "Lager", "Am Samstag fahrt ihr mit dem Zug in den Osten, der Schaffner übersieht Vela. Hinter einem Heizkraftwerk steht ein Tor mit einem Rand halb aus Raureif, halb aus Glut. Sein Wächter heißt Léon, zur Begrüßung friert er seinen Tee ein und zündet mit derselben Hand ein Blatt an."], ["Léon", "", "„Erster Hauptsatz. Energie geht nicht verloren, sie wechselt nur den Platz.“"], ["Spielleiter", "k2-07", "Dann greift ein Rudel Reifwölfe an, lautlos, von allen Seiten, und alle wollen zu Léon. Als der größte springt, steigt aus deinem Schatten ein Luchs aus Rauch mit Krallen aus Eis."], ["Spielleiter", "sh2", "Den Namen findet Léon: Hrimar, nach dem alten Wort für Raureif. Nachts schreibt er dir zum ersten Mal: *Bist du wach?* Du antwortest: *Immer.*"]], "d": "Reifwolf-Rudel, Stufe Mittel, der Gegner beginnt."}, "11": {"t": "Steinerne Wache", "o": "der Parkplatz, die Güterzuggleise", "s": [["Spielleiter", "k1-15", "Erst kommen Kieselwichte und ein Quarzigel. Dann stehen ein Felsgolem und eine Schildkröte mit einem Tempel auf dem Rücken drei Nächte lang vor dem Tor wie Türsteher."], ["Spielleiter", "sh3", "Ein Stoß von hinten wirft die Schildkröte auf die Gleise, ein Güterzug kommt. Aus deinem Schatten steigt ein Golem aus Eisen mit einem Schild und schiebt sie von den Schienen, der Felsgolem zerbricht am Kreuzungspunkt seiner Zeichen."], ["Léon", "", "„Ferron, von Ferrum. Den Golem hast du dir also genommen? Und Erythor? Wen hattest du da besiegt?“"], ["Spielleiter", "Lager", "Du fragst Vela, ob man durch das Tor kommt. Ihr Nein kommt zu schnell, und auf die Frage, wen sie sterben sah, sagt sie: „Jemanden, der auch dachte, er wäre der Erste, der es schafft.“"]], "d": "Tempelwache, der Gegner beginnt mit einem fertigen Satz."}, "12": {"t": "Der Torherr", "o": "der Parkplatz", "s": [["Spielleiter", "k1-16", "Das Tor bekommt einen Bogen aus Stein mit blauen Zeichen. Vier Nächte lang steht dahinter ein Riese, das Tor in seiner eigenen Brust, Kobolde zu seinen Füßen."], ["Léon", "", "„Nimm den Schlussstein raus, und der ganze Bogen fällt.“"], ["Spielleiter", "k1-16", "Portarius tritt heraus, das Tor trägt er mit sich. Durch seine Brust siehst du zum ersten Mal die Kehrseite. Mit Ferron und Erythor zugleich bringst du ihn ins Wanken, dein Schlag trifft den Schlussstein."], ["Spielleiter", "k1-16", "Er verneigt sich vor deinem Schatten und wird wieder zum Tor. Vela ist blass. „Jetzt wissen sie es“, sagt sie. „Alle, die es wissen wollten.“"]], "d": "Portarius am Tor. Überstehe 8 Züge mit mindestens halb so vielen Punkten."}, "13": {"t": "Die Dunkelheit läuft mit", "o": "im Osten, die Gleise, der Parkplatz", "s": [["Spielleiter", "k2-03", "Wochen Ruhe am eigenen Tor. Du und Léon lernt, zu zweit zu kämpfen, bis ein Schwarm Nadelmücken zeigt, wo er nicht mithalten kann: bei Gift."], ["Spielleiter", "Lager", "Im Café bringt die Kellnerin die dritte Tasse nur mit einem Stirnrunzeln. Später fragt Léon, ob du je gesehen hast, dass jemand anders mit Vela redet."], ["Spielleiter", "k2-10", "Nach einem Gletschertroll im Osten fällt der letzte Zug aus, Störung am Stellwerk. Dein Tor reißt an dir, also rennst du in die Dunkelheit neben den Gleisen."], ["Spielleiter", "Lager", "Minuten später trittst du auf deinem Parkplatz heraus, hundertzwanzig Kilometer weiter, dein Schatten einen Moment nach dir. Vela steht oben im Fenster des Stellwerks und kommt nicht herunter. Léon schreibt nur: *Wie?*"]], "d": "Furax’ Schatzkammer, du beginnst erschöpft mit einer Karte weniger."}, "14": {"t": "Dreizehn Minuten", "o": "im Osten, die Brache", "s": [["Spielleiter", "Lager", "Die Schulter wird eingerenkt, Vela bleibt eine Woche weg. Léon rechnet die Strecke nach und findet nur ein Bild dafür: so schnell wie Licht, das ausgeht."], ["Spielleiter", "Lager", "Im Osten lernst du die Regeln. Nicht denken, einfach treten; Licht ist eine Wand, nur zusammenhängende Dunkelheit trägt dich, ins Leuchten eines Tors kommst du nicht."], ["Léon", "", "„Dein Schatten kommt eine halbe Sekunde nach dir. Ich hab mitgezählt.“"], ["Spielleiter", "Lager", "Da tritt Vela aus dem Schatten des Schornsteins. „Du kannst das auch“, sagst du. „Länger als du“, sagt sie. Auf dem Heimweg durch die Felder fühlt sich das Ziehen zum ersten Mal an wie ein Weg nach Hause."]], "d": "Training mit Vela, ohne Schatten."}, "15": {"t": "Ein leerer Stuhl", "o": "ein Café im Osten, die Treppe des Stellwerks", "s": [["Spielleiter", "Lager", "Inzwischen liest du die Dunkelheit wie eine Karte, nachts bist du in Minuten im Osten. Im Café fragt Léon die Kellnerin, was deine Freundin trinken möchte. Sie sieht auf einen leeren Stuhl."], ["Vela", "", "„Die meisten sehen mich nicht. Das war schon immer so. Nur ihr beide.“"], ["Léon", "", "„Eine Gabe hat einen Anfang. Ihre war schon immer.“"], ["Vela", "", "„Du siehst mich. Das reicht meistens.“"]], "d": "Training mit Léon, sein Deck aus Frostbrut und Glutbrut."}, "16": {"t": "Das stille Tor", "o": "ein Steinbruch im Süden", "s": [["Spielleiter", "ch-05", "Vela führt dich durch die Dunkelheit in einen Steinbruch im Süden. Dort liegt im Mai Schnee, das Tor ist kaum mehr als eine Narbe in der Luft, ohne Wächter und ohne Zug."], ["Vela", "", "„Sein Wächter ist hindurchgegangen und nicht zurückgekommen. Seitdem halte ich es.“"], ["Spielleiter", "k2-13", "Kaldrek hat es mit der Nase gefunden, ein Wolf mit einer Mähne aus Eis, der sein Rudel mit Stille lenkt. Vela muss das Tor zuhalten, und das Rudel drängt dich an die Felswand."], ["Spielleiter", "sh4", "Du denkst an deinen Vater: Wildschweine rennen nur geradeaus. Aus deinem Schatten bricht ein Keiler mit glühenden Hauern, du ziehst Kaldrek in seine Bahn, und der Wolf flieht schwer verletzt durchs Tor. Léon nennt den Keiler später Glodar."]], "d": "Reifwolf-Rudel mit Kaldrek, Stufe Schwer, nur 6 Züge."}, "17": {"t": "Drei Gesichter", "o": "das Tor hinter dem Heizkraftwerk", "s": [["Spielleiter", "k2-16", "An Léons Tor erscheint ein dritter Rand, grün wie Gift. Dann steht sie darin, hoch, schmal, mit drei Gesichtern aus Eis, Glut und Gift, in den Händen drei Laternen."], ["Spielleiter", "sh4", "Ihr Giftatem bringt Léon fast um, blind trägst du ihn aus dem Nebel. Als Glodar die grüne Laterne zerschlägt, erlischt das Giftgesicht."], ["Spielleiter", "k2-16", "Léon sieht die Naht an ihrem Hals, die Eis und Glut auseinanderhält. Du hältst ihren Kopf fest, ein Arm erfriert, der andere verbrennt, bis Léon die Glut ins Eis leitet und die Naht reißt."], ["Trimorpha", "", "„Ihr sucht den Schlüssel am falschen Ende.“"]], "d": "Trimorpha am Tor. Überstehe 8 Züge mit mindestens halb so vielen Punkten."}, "18": {"t": "Was der Wald weiß", "o": "die Brache, der Parkplatz", "s": [["Spielleiter", "sh4", "Auf der Brache übst du, Glodar zu zielen, Palette um Palette. Léon hat im Krankenhaus etwas ausgerechnet: Ein Tor hat zwei Enden."], ["Spielleiter", "k1-14", "Vetrlidi kommt ein zweites Mal und bestätigt es. Drüben steht einer, der das Tor bewacht, und bei ihm liegt der Schlüssel."], ["Vetrlidi", "k1-14", "„Wer schließen will, muss hindurch. Die Kälte drüben frisst, was nicht von dort ist. Dich nicht.“"], ["Spielleiter", "Lager", "Auf dein Warum sieht er lange zu Vela, sie sieht zuerst weg. „Man sucht dich noch“, sagt er. „Lauter jetzt. Einer, der viele Schatten hat.“ In dieser Nacht schreibst du zum ersten Mal eine Liste über Vela."]], "d": "Hüter des Wildwalds, Stufe Schwer. Lege mindestens einen Drilling."}, "19": {"t": "Die Narbe", "o": "das Stellwerk, der Steinbruch im Süden", "s": [["Spielleiter", "lg-s1", "Im Stellwerk liest du Vela deine Liste vor. Sie schiebt den Ärmel hoch: Um ihr Handgelenk läuft eine Narbe, geformt wie der Frostrand eines Tors."], ["Vela", "", "„Man kommt hindurch. Die zwölf Tage war ich drüben. Warum ich gelogen habe? Nicht heute.“"], ["Spielleiter", "ch-05", "Am stillen Tor greift die Kälte nach Léons Hand. Du packst sie, und dein Schatten legt sich darum wie ein Handschuh, dann wie ein Mantel um seinen ganzen Körper."], ["Spielleiter", "Lager", "„So geht es“, sagt Vela. Léon will mit, sein Tor hat schließlich auch zwei Enden. Beim nächsten Neumond brecht ihr auf."]], "d": "Training mit Vela. Du hältst den Mantel und spielst mit einer Karte weniger."}};
 const KSHIP = 19;
 const CHTOR = [0, 1, 2, 2, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4, 5, 5, 5, 5, 5, 5, 5, 5, 6, 6, 6, 6, 6, 6, 6, 6, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 8, 8, 8, 8, 8, 9, 9, 9, 9, 10];
 const AKTE = [[1, 'Das erste Tor', 1, 6], [2, 'Die Handvoll', 7, 13], [3, 'Hindurch', 14, 20]];
@@ -3712,7 +3778,8 @@ function storyRules(c) {
   if (c.oppSet) L.push('Der Gegner beginnt mit einem fertigen Satz.');
   if (c.turns) L.push(`Nur ${c.turns} Züge.`);
   if (c.handMinus) L.push('Du beginnst mit einer Karte weniger.');
-  if (c.noBanner) L.push('Ohne Banner aus deinen Heldentaten.');
+  if (c.noBanner && bannerOK()) L.push('Ohne Banner aus deinen Heldentaten.');
+  if (c.tut && !DE.checkDeck(normDeck().cards).ok) L.push('Du spielst mit einem Übungsdeck. Eigene Karten bekommst du mit deinem ersten Code aus GYM.LOG.');
   if (c.noShadow) L.push('Ohne Schatten: Sie werden für dieses Duell zu Runen.');
   if (c.fam3) L.push('Nur drei Kartenfamilien: Karten aus weiteren Familien werden zu Runen.');
   L.push(c.survive ? 'Ziel: Halte mindestens halb so viele Punkte wie der Gegner.' : c.need ? `Ziel: Gewinne und lege mindestens ${c.need === 'folge' ? 'eine Folge' : 'einen Drilling'}.` : 'Ziel: Gewinne das Duell.');
@@ -3737,9 +3804,11 @@ function oppReadySet(pi) {
 function startStory(n) {
   const c = KCFG[n]; if (!c) return;
   const story = Object.assign({n}, c), o = anyOpp(c.opp);
+  if (KP && KP.n === n && KP.intro) story.intro = 1;
   if (!normDeck().cards.length) autoDeck();
   const ck = DE.checkDeck(S.deck.cards);
-  if (!ck.ok) { const nc = Object.values(avail()).reduce((a, b) => a + b, 0); show('deck'); setGM(nc < DE.CFG.deckSize ? `Für das Story-Duell brauchst du ${DE.CFG.deckSize} Karten. Löse einen Code ein und öffne Splitter.` : `Für das Story-Duell brauchst du ein fertiges Deck: ${ck.errs[0]}.`); return; }
+  if (!ck.ok && c.tut) { story.deck = uebDeck(); story.ueb = 1; }
+  else if (!ck.ok) { const nc = Object.values(avail()).reduce((a, b) => a + b, 0); show('deck'); setGM(nc < DE.CFG.deckSize ? `Für das Story-Duell brauchst du ${DE.CFG.deckSize} Karten. Löse einen Code ein und öffne Splitter.` : `Für das Story-Duell brauchst du ein fertiges Deck: ${ck.errs[0]}.`); return; }
   if (c.tut && !S.duel.tutorial) return startDuel([OPP[0]], 'leicht', true, story);
   startDuel([o], c.lvl, false, story);
 }
@@ -3772,7 +3841,7 @@ function endStory() {
 }
 function storyResult() {
   const R = G.result, n = G.story.n;
-  if (!R.ok) return sheet(`<h3>Noch nicht geschafft</h3><p>${esc(R.why)}</p><p class="bnote">${storyRules(G.story).slice(-1)[0]}</p><button class="main" data-a="kapAgain">Nochmal</button><button data-a="toChron">Zur Chronik</button>`);
+  if (!R.ok) return sheet(`<h3>Noch nicht geschafft</h3><p>${esc(R.why)}</p><p class="bnote">${storyRules(G.story).slice(-1)[0]}</p><button class="main" data-a="kapAgain">Nochmal</button>${G.story.intro ? '<button data-a="introEnd">Zum Lager</button>' : '<button data-a="toChron">Zur Chronik</button>'}`);
   const L = [];
   if (R.rw) {
     L.push(`<li>${IC.st} <b>+${R.rw.st} Staub</b></li>`);
@@ -3782,7 +3851,7 @@ function storyResult() {
     const nx = n + 1, ks = kapState(nx);
     L.push(`<li>${nx > KSHIP ? 'Die Chronik geht bald weiter.' : ks.s === 'open' ? `Kapitel ${nx} ist schon frei.` : `Kapitel ${nx}: ${ks.why || ''}`}</li>`);
   }
-  sheet(`<h3>Kapitel ${n} geschafft</h3>${R.rw ? `<ul class="rw">${L.join('')}</ul>` : '<p>Die Belohnung hast du schon beim ersten Mal bekommen.</p>'}<button class="main" data-a="toChron">Zur Chronik</button>${n <= KSHIP ? `<button data-a="bkRead" data-k="${n}">Ganzes Kapitel lesen</button>` : ''}`);
+  sheet(`<h3>Kapitel ${n} geschafft</h3>${R.rw ? `<ul class="rw">${L.join('')}</ul>` : '<p>Die Belohnung hast du schon beim ersten Mal bekommen.</p>'}${G.story.intro ? '<button class="main" data-a="introEnd">Weiter zum Lager</button>' : '<button class="main" data-a="toChron">Zur Chronik</button>'}${n <= KSHIP ? `<button data-a="bkRead" data-k="${n}">Ganzes Kapitel lesen</button>` : ''}`);
   renderRes();
 }
 
@@ -3825,11 +3894,11 @@ function openRegion(i) {
 
 /* Kapitel lesen */
 let KP = null;
-function openKap(n, force) {
+function openKap(n, force, intro) {
   const s = kapState(n);
   if (s.s !== 'open' && s.s !== 'done' && !(force && s.k === 'day')) return;
-  if (!S.chron.opened[n]) { S.chron.opened[n] = today(); S.chron.lastNew = today(); save(); }
-  KP = {n, i: 0, last: ''}; show('kap'); renderKap();
+  if (!S.chron.opened[n]) { S.chron.opened[n] = today(); if (!intro) S.chron.lastNew = today(); save(); }
+  KP = {n, i: 0, last: '', intro: !!intro}; show('kap'); renderKap();
 }
 function kapImg(id) {
   if (!id) return null;
@@ -3860,11 +3929,12 @@ function renderKap() {
     $('kTx').innerHTML = `<b class="kopp">${esc(c.tut && !S.duel.tutorial ? 'Lernduell: ' : '')}${esc(o.name)} · ${LVL[c.lvl]}</b><ul class="krules">${storyRules(c).map(x => `<li>${esc(x)}</li>`).join('')}</ul>${done ? '<p class="bnote">Schon geschafft. Nochmal spielen bringt keine Belohnung.</p>' : `<p class="stg">${IC.st} Belohnung: ${KSTAUB(KP.n)} Staub${c.title ? `, Titel ${ctName(c.title)}` : ''}${c.back ? `, Kartenrücken ${BACKS[c.back]}` : ''}</p>`}${kapBookHTML(KP.n, done)}`;
     $('kNext').textContent = done ? 'Duell nochmal' : 'Duell starten';
   }
-  $('kBack').textContent = KP.i ? 'Zurück' : 'Zur Chronik';
+  $('kBack').textContent = KP.i ? 'Zurück' : KP.intro ? 'Überspringen' : 'Zur Chronik';
+  $('kLeave').textContent = KP.intro ? 'Überspringen' : '‹ Chronik';
   for (const e of [$('kSp'), $('kTx')]) e.animate([{opacity: 0, transform: 'translateY(6px)'}, {opacity: 1, transform: 'none'}], {duration: 260 * SP, easing: 'ease-out'});
 }
 function kapNext() { if (!KP) return; const N = KTXT[KP.n].s.length; if (KP.i >= N) return startStory(KP.n); KP.i++; renderKap(); }
-function kapBack() { if (!KP) return; if (!KP.i) return show('chronik'); KP.i--; renderKap(); }
+function kapBack() { if (!KP) return; if (!KP.i) return KP.intro ? introEnd() : show('chronik'); KP.i--; renderKap(); }
 
 /* Titel und Kartenrücken im Profil */
 function openTitles() {
@@ -3956,7 +4026,7 @@ async function renderBook() {
     K.p.map((p, i) => `<p data-i="${i}"${/^\*Ende von Akt/.test(p) ? ' class="akt"' : /^\*[^*]+\*$/.test(p) ? ' class="it"' : ''}>${bookTpl(p)}</p>`).join('') + bookEnd(n);
   const i = S.buch.pos[n] | 0, P = i > 0 && box.querySelector(`p[data-i="${i}"]`);
   sc.scrollTop = P ? P.offsetTop - 10 : 0;
-  BK.ready = true; bookProg();
+  BK.ready = true; BK.at = Date.now(); bookProg();
 }
 function bookTop() {
   const sc = $('bkScroll'), top = sc.scrollTop;
@@ -3965,11 +4035,13 @@ function bookTop() {
 }
 function bookMark(now) {
   if (!BK || !BK.ready || view !== 'buch') return;
+  const t = Date.now(); S.buch.tm[BK.n] = Math.round(((S.buch.tm[BK.n] || 0) + Math.min(20, Math.max(0, (t - (BK.at || t)) / 1000))) * 10) / 10; BK.at = t;
   const sc = $('bkScroll'), end = $('bkEnd');
   let pos = 0;
   if (end && sc.scrollTop + sc.clientHeight >= end.offsetTop + 30) pos = -1;
   else { const p = bookTop(); pos = p ? +p.dataset.i : 0; }
   S.buch.pos[BK.n] = pos; S.buch.k = BK.n;
+  if (pos === -1) bookPay(BK.n);
   clearTimeout(bkT);
   if (now) save(); else bkT = setTimeout(save, 1200);
 }
@@ -3992,7 +4064,7 @@ function bookFs(d) {
 }
 function openToc() {
   const c = bookCount(), cur = view === 'buch' && BK ? BK.n : 0;
-  let h = `<h3>Vevra</h3><p>Der Roman zur Chronik, ganz und ungekürzt. Jedes Kapitel wird frei, sobald du es in der Chronik geschafft hast.</p><p class="bnote">${c} von 49 Kapiteln frei. In deiner Fassung heißt die Hauptfigur ${esc(bookName())}.</p>`;
+  let h = `<h3>Vevra</h3><p>Der Roman zur Chronik, ganz und ungekürzt. Jedes Kapitel wird frei, sobald du es in der Chronik geschafft hast.</p><p class="bnote">${c} von 49 Kapiteln frei. In deiner Fassung heißt die Hauptfigur ${esc(bookName())}.</p><p class="bnote">${bookStaub() ? `Das Archiv gibt dir für jedes Kapitel, das du zum ersten Mal zu Ende liest, ${bookStaub()} Staub.` : 'Steht das Archiv im Lager, bringt jedes Kapitel, das du zum ersten Mal zu Ende liest, Staub.'}</p>`;
   for (const [ai, name, a, b] of AKTE) {
     h += `<h4>Akt ${ROMN[ai]} · ${esc(name)}</h4><div class="klist">`;
     for (let k = a; k <= b; k++) {
@@ -4015,16 +4087,51 @@ function kapBookHTML(n, done) {
     : `<p class="bnote kbn">${IC.bk} Schaffst du das Duell, wird das ganze Kapitel im Roman frei.</p>`;
 }
 
+
+/* ---------- 0.12.1: Schatten erst mit der Schattenhalle, 0.12.2: Banner erst mit der Heldenhalle ---------- */
+const shOK = () => (S.lager.b.d || 0) >= 1;
+const bannerOK = () => (S.lager.b.h || 0) >= 1;
+const bestBanner = () => Object.keys(S.deeds).sort((x, y) => S.deeds[y].g - S.deeds[x].g)[0] || null;
+function shCheck() {
+  const sh = !shOK() && S.deck.cards.some(id => DE.CARDS[id] && DE.CARDS[id].kind === 'schatten');
+  const ban = !bannerOK() && !!S.deck.banner;
+  if (ban) S.deck.banner = null;
+  if (sh) autoDeck(); else if (ban) save();
+  return sh || ban ? {sh, ban} : null;
+}
+
+
+/* ---------- 0.12.2: Einstieg mit Kapitel 1, Lesen im Archiv ---------- */
+const freshStart = () => !S.prof.name && !S.code.base && !Object.keys(S.cards).length && !S.chron.done[1] && !S.chron.opened[1];
+function introStart() { if (!S.chron.done[1] && kapState(1).s === 'open') openKap(1, false, true); }
+function introEnd() {
+  closeSheet(); if (KP) KP.intro = false;
+  show('lager');
+  if (!S.code.base) setGM(`Willkommen im Lager${S.prof.name ? ', ' + S.prof.name : ''}. Löse nach deinem nächsten Training in GYM.LOG den ersten Code ein, dann liegen drei Starter-Splitter im Tor.`);
+}
+function uebDeck() {
+  const d = [];
+  for (const id of ['k1-01', 'k1-02', 'k1-03', 'k1-04', 'k1-05', 'k1-06']) for (let k = 0; k < 3; k++) d.push(id);
+  for (const id of ['k1-07', 'k1-08', 'k1-09']) for (let k = 0; k < 2; k++) d.push(id);
+  return d;
+}
+const bookStaub = () => 5 * (S.lager.b.r || 0);
+function bookPay(n) {
+  if (!bookStaub() || S.buch.paid[n] || (S.buch.tm[n] || 0) < 60) return;
+  const st = addStaub(bookStaub()); S.buch.paid[n] = Date.now(); save(); renderRes();
+  toast('Archiv', `+${st} Staub`, `Kapitel ${n} zu Ende gelesen`, 'lv');
+}
+
 /* ---------- Start ---------- */
 buildScene();
 $('shardbox').addEventListener('click', tapShard);
 $('shardbox').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tapShard(); } });
-$('scene').addEventListener('click', e => { const b = e.target.closest('.bld'); if (b) openBuilding(b.dataset.b); });
+$('scene').addEventListener('click', e => { const b = e.target.closest('.bld'); if (b && !collectJob(b.dataset.b)) openBuilding(b.dataset.b); });
 $('tabs').addEventListener('click', e => { const b = e.target.closest('button[data-tab]'); if (b) { closeSheet(); show(b.dataset.tab); } });
 $('codeBtn').addEventListener('click', () => show('code'));
 $('chBody').addEventListener('click', e => { const b = e.target.closest('[data-k],[data-r],[data-a]'); if (!b) return; if (b.dataset.a && ACT[b.dataset.a]) return ACT[b.dataset.a](b); if (b.dataset.r) return openRegion(+b.dataset.r); if (b.dataset.k) openKap(+b.dataset.k); });
 $('kNext').addEventListener('click', kapNext); $('kBack').addEventListener('click', kapBack); $('kImg').addEventListener('click', kapNext);
-$('kLeave').addEventListener('click', () => show('chronik'));
+$('kLeave').addEventListener('click', () => KP && KP.intro ? introEnd() : show('chronik'));
 $('kTx').addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (b && ACT[b.dataset.a]) ACT[b.dataset.a](b); });
 $('bkLeave').addEventListener('click', bookLeave);
 $('bkTocB').addEventListener('click', openToc);
@@ -4072,6 +4179,7 @@ new ResizeObserver(() => { if (view === 'table') layout(); }).observe(stage);
 new ResizeObserver(() => { if (view === 'duel') renderDuel(); }).observe($('dStage'));
 const retroMsg = profRetro();
 const tkStart = creditTk(); checkJobs(true); if (tkStart) save();
+const shMoved = shCheck();
 if (restoreDuel()) resumeLoop(G);
 show('home');
 $('pfBtn').addEventListener('click', openProfile);
@@ -4081,13 +4189,15 @@ const TEST = /[?&]test\b/.test(location.search);
 function afterStart() {
   if (retroMsg) retroMsg();
   if (tkStart) toast('Aus dem Training', `+${tkStart} Tatkraft`, 'Damit baust du jetzt dein Lager aus', 'lv');
+  if (shMoved) toast('Dein Deck', shMoved.sh && shMoved.ban ? 'Schatten und Banner warten' : shMoved.sh ? 'Schatten warten in der Halle' : 'Banner warten in der Halle', shMoved.sh && shMoved.ban ? 'Sie dürfen mit, sobald Schattenhalle und Heldenhalle stehen' : shMoved.sh ? 'Sie dürfen mit, sobald die Schattenhalle steht' : 'Sie dürfen mit, sobald die Heldenhalle steht', 'lv');
   const news = S.seenVersion !== APP_VERSION; if (news) { S.seenVersion = APP_VERSION; save(); }
-  if (!S.prof.name && (!TEST || /[?&]name\b/.test(location.search))) { sheetNext = news ? showNews : null; profSetup(true); }
+  const fresh = freshStart();
+  if (!S.prof.name && (!TEST || /[?&]name\b/.test(location.search))) { sheetNext = fresh ? introStart : news ? showNews : null; profSetup(true); }
   else if (news) showNews();
 }
 if (TEST && !/[?&]splash\b/.test(location.search)) afterStart(); else splash(afterStart);
 if ('serviceWorker' in navigator && location.protocol === 'https:' && location.hostname.endsWith('github.io')) { try { navigator.serviceWorker.register('./sw.js').catch(() => {}); } catch (e) {} }
-if (TEST) window.__sg = {openBook, openToc, bookTpl, bookLoad, bookMark, bookFs, BOOK, humanDo: a => humanDo(a), endHuman: () => endHuman(), kapState, openKap, startStory, completeChapter, renderChronik, nextKap, curBack, startBuild, checkJobs, buildCheck, creditTk, openBuilding, renderScene, fitScreen, duelSnap, restoreDuel, resumeLoop, campLayout, show, get view() { return view; }, set G(v) { G = v; }, profTick, openProfile, lvlOf, ACH, closeCoach, coachOpen, DE, OPP, autoDeck, normDeck, startDuel, avail, save, setSP(v) { SP = v; }, get G() { return G; }, makePack, applyCode, decodeCode, encodeCode, dupCount, doTrade, canTrade, owned, doFrag, fragUnits, fragSurplus, fragCode, get S() { return S; }, reset() { S = def(); save(); }};
+if (TEST) window.__sg = {collectJob, isReady, introStart, introEnd, uebDeck, bookPay, openBook, openToc, bookTpl, bookLoad, bookMark, bookFs, BOOK, humanDo: a => humanDo(a), endHuman: () => endHuman(), kapState, openKap, startStory, completeChapter, renderChronik, nextKap, curBack, startBuild, checkJobs, buildCheck, creditTk, openBuilding, renderScene, fitScreen, duelSnap, restoreDuel, resumeLoop, campLayout, show, get view() { return view; }, set G(v) { G = v; }, profTick, openProfile, lvlOf, ACH, closeCoach, coachOpen, DE, OPP, autoDeck, normDeck, startDuel, avail, save, setSP(v) { SP = v; }, get G() { return G; }, makePack, applyCode, decodeCode, encodeCode, dupCount, doTrade, canTrade, owned, doFrag, fragUnits, fragSurplus, fragCode, get S() { return S; }, reset() { S = def(); save(); }};
 
 }
 </script>
