@@ -1,5 +1,5 @@
 // Splintergate Service Worker: Seiten zuerst aus dem Netz, Dateien zuerst aus dem Speicher
-const CACHE = 'splintergate-v0.10.0';
+const CACHE = 'splintergate-v0.12.0';
 const FILES = [
  "./",
  "./index.html",
@@ -17,6 +17,12 @@ const FILES = [
  "./ht-ruecken.jpg",
  "./ht-schultern.jpg",
  "./lager-hg.jpg",
+ "./ch-00.jpg",
+ "./ch-01.jpg",
+ "./ch-02.jpg",
+ "./ch-03.jpg",
+ "./ch-04.jpg",
+ "./ch-05.jpg",
  "./lg-t1.webp",
  "./lg-t2.webp",
  "./lg-t3.webp",
@@ -79,7 +85,10 @@ const FILES = [
  "./sh7.jpg",
  "./sh8.jpg",
  "./sh9.jpg",
- "./wirbel.jpg"
+ "./wirbel.jpg",
+ "./roman-1.json",
+ "./roman-2.json",
+ "./roman-3.json"
 ];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => Promise.all(FILES.map(f => c.add(f).catch(() => {})))).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });

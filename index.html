@@ -634,6 +634,107 @@ body.duel-on .resb{display:none}
 #pan .stg .ic{width:17px;height:17px;vertical-align:-3px}
 .b-d .lbl{left:auto;right:4%;transform:translate(0,30%)}
 .b-r .lbl{left:auto;right:12%;transform:translate(0,30%)}
+/* 0.11.0: Chronik */
+.kleave{display:none}
+body.kap-on .pfline,body.kap-on .resb,body.kap-on .codeb{display:none}
+body.kap-on .kleave{display:block}
+.vhead .csub{margin-left:auto;font-size:15px;color:var(--mute);font-weight:600}
+.chscroll{flex:1;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch;padding:0 2px 12px}
+.chmap{position:relative;border-radius:16px;overflow:hidden;border:1px solid rgba(79,214,255,.22);box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.chmap img{display:block;width:100%;height:auto}
+.chmap .reg{position:absolute;transform:translate(-50%,-50%);min-height:0;padding:3px 9px 2px;border-radius:8px;background:rgba(5,8,15,.82);border:1px solid rgba(79,214,255,.45);font-size:13.5px;font-weight:700;letter-spacing:.03em;white-space:nowrap}
+.chmap .fog{position:absolute;width:30%;aspect-ratio:1.3;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(4,6,12,.9),rgba(4,6,12,.7) 55%,rgba(4,6,12,0));display:grid;place-items:center;pointer-events:none}
+.chmap .fog i{font-style:normal;font-weight:700;font-size:20px;color:rgba(159,233,255,.55)}
+.knext{margin:0 0 12px;padding:14px;border-radius:14px;background:rgba(7,10,18,.9);border:1px solid rgba(79,214,255,.3);display:flex;flex-direction:column;gap:6px}
+.knext small{font-size:14px;color:var(--mute)}
+.knext b{font-size:21px;line-height:1.2}
+.knext.lock b{font-size:17px;color:#d3d9e3}
+.knext.lock .ic{width:16px;height:16px;vertical-align:-2px;color:#9aa6b8}
+.knext .xpbar{display:block;height:4px;border-radius:2px;background:rgba(255,210,122,.15);overflow:hidden}
+.knext .xpbar em{display:block;height:100%;background:#ffd27a}
+.knext button{margin-top:4px}
+h4.akt{margin:16px 2px 6px;font-size:15px;color:var(--cy);letter-spacing:.03em;text-shadow:0 1px 3px rgba(0,0,0,.9)}
+.klist{display:flex;flex-direction:column;gap:6px}
+.krow{display:flex;align-items:center;gap:10px;min-height:46px;padding:0 12px;border-radius:10px;background:rgba(7,10,18,.84);border:1px solid rgba(79,214,255,.16);text-align:left;font-size:16px}
+.krow b{width:24px;flex:none;color:var(--mute);font-weight:700}
+.krow span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.krow i{font-style:normal;font-size:14px;font-weight:700}
+.krow.done i{color:#8fe3b0}
+.krow.open{border-color:var(--cy)}
+.krow.open i{color:#03131c;background:var(--cy);padding:1px 8px;border-radius:6px}
+.krow.lock,.krow.later,.krow.soon{color:#5f6b80}
+.krow .ic{width:15px;height:15px;color:#5f6b80}
+.krow.soon i{color:#5f6b80}
+#pan .regimg{display:block;width:100%;border-radius:12px;margin:8px 0}
+#pan ul.rw{list-style:none;margin:6px 0 10px;gap:6px}
+#pan ul.rw li{padding:8px 10px;background:rgba(3,6,12,.72);border-left:3px solid var(--cy)}
+#pan ul.rw .ic{width:17px;height:17px;vertical-align:-3px}
+#pan button.on{border-color:var(--cy);background:rgba(79,214,255,.14)}
+#pan .backs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
+#pan .backs button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 6px;text-align:center;min-height:0}
+#pan .backs .bprev svg{display:block;width:100%;height:auto;border-radius:8px}
+#pan .backs b{font-size:14px}
+/* Kapitel lesen */
+#v-kap{gap:0}
+.kimg{position:relative;flex:1;min-height:150px;border-radius:16px;overflow:hidden;background:radial-gradient(120% 90% at 50% 30%,#13213a,#05070c);border:1px solid rgba(79,214,255,.2);cursor:pointer}
+.kimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.kimg.card img{object-position:50% 20%}
+.kimg.bld img{object-fit:contain;padding:8% 14%}
+.kimg::after{content:"";position:absolute;left:0;right:0;bottom:0;height:30%;background:linear-gradient(rgba(5,7,12,0),rgba(5,7,12,.75));pointer-events:none}
+.kimg.dim img{filter:brightness(.45) saturate(.7)}
+.kbox{position:relative;margin-top:-34px;padding:12px 16px 14px;border-radius:14px;background:rgba(7,10,18,.94);border:1px solid rgba(79,214,255,.25);min-height:150px}
+.kdots{display:flex;gap:5px;margin-bottom:8px}
+.kdots i{width:18px;height:3px;border-radius:2px;background:rgba(255,255,255,.14)}
+.kdots i.past{background:rgba(79,214,255,.5)}
+.kdots i.on{background:var(--cy)}
+#kSp{display:block;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#ffd27a;margin-bottom:4px}
+#kSp.nar{color:var(--cy)}
+#kSp.duel{color:var(--cy)}
+#kTx{font-size:18px;line-height:1.42;color:#e3e9f2}
+#kTx.nar{font-style:italic;color:#d3d9e3}
+#kTx .kopp{display:block;font-size:20px;margin-bottom:6px}
+#kTx ul.krules{margin:0 0 8px 18px;display:flex;flex-direction:column;gap:3px;font-size:16px;color:#c3cad6}
+#kTx .bnote{font-size:15px;color:var(--mute)}
+#kTx .stg{font-size:16px;color:#9fe9ff}
+#kTx .stg .ic{width:17px;height:17px;vertical-align:-3px}
+/* 0.12.0: Vevra lesen */
+.bkleave,.bkctl{display:none}
+body.buch-on .pfline,body.buch-on .resb,body.buch-on .codeb{display:none}
+body.buch-on .bkleave{display:block}
+body.buch-on .bkctl{display:flex;gap:6px;margin-left:auto}
+body.buch-on .gm{display:none}
+.bkctl .ib{min-width:46px;font-size:18px;font-weight:700}
+.bkctl .ib:disabled{opacity:.35}
+.bkctl svg{width:22px;height:22px}
+#v-buch{margin-top:6px}
+.bkprog{flex:none;height:2px;border-radius:1px;background:rgba(232,196,106,.14);overflow:hidden}
+.bkprog i{display:block;height:100%;width:0;background:#e8c46a}
+.bkscroll{position:relative;flex:1;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;margin:6px calc(-1 * max(16px,env(safe-area-inset-right))) calc(-1 * max(12px,env(safe-area-inset-bottom))) calc(-1 * max(16px,env(safe-area-inset-left)));padding:0 max(22px,env(safe-area-inset-right)) 0 max(22px,env(safe-area-inset-left));background:#0c0d11;border-top:1px solid rgba(232,196,106,.12)}
+.bktext{--bkfs:19px;max-width:33em;margin:0 auto;padding:22px 0 calc(30px + env(safe-area-inset-bottom));font:400 var(--bkfs)/1.56 "Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;color:#e6e0d3;-webkit-hyphens:auto;hyphens:auto;text-rendering:optimizeLegibility;-webkit-text-size-adjust:100%;overflow-wrap:break-word}
+.bktext p{margin:0;text-indent:1.3em}
+.bktext em{font-style:italic}
+.bkh{text-align:center;margin:8px 0 26px}
+.bkh small{display:block;font:700 14px/1 "Rajdhani",system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#e8c46a}
+.bkh h2{margin:10px 0 0;font-family:inherit;font-weight:400;font-size:calc(var(--bkfs) * 1.42);line-height:1.2;color:#f3eee3;-webkit-hyphens:manual;hyphens:manual}
+.bktext .bkh + p{text-indent:0}
+.bktext p.it{text-indent:0;padding-left:1.3em;color:#d2cbbb}
+.bktext p.akt{text-indent:0;text-align:center;margin-top:1.4em;color:#9a9384}
+.bkend{display:flex;flex-direction:column;align-items:stretch;gap:10px;margin:36px 0 0;font-family:"Rajdhani",system-ui,sans-serif}
+.bkend svg{width:84px;height:15px;align-self:center;margin-bottom:2px}
+.bktext .bkend p{text-indent:0;text-align:center;font-size:16px;line-height:1.35;color:#9aa3b2;-webkit-hyphens:manual;hyphens:manual}
+.bktext .bkend p:first-of-type{font-size:17px;color:#d8d2c4;letter-spacing:.04em}
+.bktext p.bkwait{text-indent:0;text-align:center;margin-top:28vh;font:600 17px/1.35 "Rajdhani",system-ui,sans-serif;color:#9aa3b2}
+.bkcard{display:flex;align-items:center;gap:12px;width:100%;margin:0 0 12px;padding:10px 14px;border-radius:14px;background:rgba(10,9,6,.9);border:1px solid rgba(232,196,106,.38);text-align:left;min-height:62px}
+.bkcard .bkic{width:32px;height:32px;flex:none}
+.bkcard span{flex:1;display:flex;flex-direction:column;gap:4px;min-width:0}
+.bkcard b{font-size:20px;line-height:1}
+.bkcard small{font-size:14px;line-height:1.1;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bkcard i{font-style:normal;font-weight:700;font-size:15px;color:#e8c46a}
+.kbook{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:10px;border-color:rgba(232,196,106,.45);color:#f0dfb2}
+.kbook .ic{width:19px;height:19px;color:#e8c46a}
+.kbn .ic{width:16px;height:16px;vertical-align:-3px;color:#e8c46a}
+.krow.cur{border-color:#e8c46a}
+#pan .krow{width:100%}
 </style>
 </head>
 <body>
@@ -647,17 +748,25 @@ body.duel-on .resb{display:none}
     <button class="resb" id="resBtn"></button>
     <button class="codeb" id="codeBtn" aria-label="Code aus GYM.LOG einlösen"><svg viewBox="0 0 26 26" fill="none" stroke="#4fd6ff" stroke-width="1.8" stroke-linejoin="round"><path d="M13 2l9.5 5.5v11L13 24l-9.5-5.5v-11z"/><path d="M13 8v9M9 13.5l4 4 4-4"/></svg><span>Code</span></button>
     <button class="back dleave" id="dLeave">‹ Lager</button>
+    <button class="back kleave" id="kLeave">‹ Chronik</button>
+    <button class="back bkleave" id="bkLeave">‹ Chronik</button>
+    <span class="bkctl"><button class="ib" id="bkTocB" aria-label="Alle Kapitel"><svg viewBox="0 0 24 24" fill="none" stroke="#e9eef7" stroke-width="1.9" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.2" fill="#e9eef7" stroke="none"/><circle cx="4.5" cy="12" r="1.2" fill="#e9eef7" stroke="none"/><circle cx="4.5" cy="18" r="1.2" fill="#e9eef7" stroke="none"/></svg></button><button class="ib" id="bkMinus" aria-label="Schrift kleiner">A−</button><button class="ib" id="bkPlus" aria-label="Schrift größer">A+</button></span>
     <button class="ib dmore" id="dMore" aria-label="Duell-Menü"><svg viewBox="0 0 24 24" fill="#e9eef7"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button>
   </header>
   <div class="gm" id="gm" aria-live="polite"></div>
   <main class="view lagerv" id="v-lager"></main>
   <main class="view" id="v-chronik" hidden>
-    <div class="vhead"><h2>Chronik</h2></div>
-    <div class="stage panel soon"><i class="bc tl"></i><i class="bc tr"></i><i class="bc bl"></i><i class="bc br"></i>
-      <svg viewBox="0 0 26 26" fill="none" stroke="#4fd6ff" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h6a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H3zM23 5h-6a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h7z"/></svg>
-      <b>Chronik des Tores</b>
-      <p>Hier beginnt bald die Geschichte des Tores, Kapitel für Kapitel, jedes mit einem eigenen Duell.</p>
-    </div>
+    <div class="vhead"><h2>Chronik</h2><span class="csub" id="chSub"></span></div>
+    <div class="chscroll" id="chBody"></div>
+  </main>
+  <main class="view" id="v-kap" hidden>
+    <div class="kimg" id="kImg"></div>
+    <div class="kbox"><div class="kdots" id="kDots"></div><small id="kSp"></small><div id="kTx"></div></div>
+    <div class="bar"><button id="kBack">Zurück</button><button class="main" id="kNext">Weiter</button></div>
+  </main>
+  <main class="view" id="v-buch" hidden>
+    <div class="bkprog"><i id="bkProg"></i></div>
+    <div class="bkscroll" id="bkScroll"><article class="bktext" id="bkText" lang="de"></article></div>
   </main>
   <main class="view" id="v-table" hidden>
     <div class="stage" id="stage">
@@ -749,7 +858,7 @@ body.duel-on .resb{display:none}
   </main>
   <nav class="tabs" id="tabs" aria-label="Bereiche">
     <button data-tab="lager"><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M2.5 22h21M5 22l8-16 8 16M13 6v16M10 22l3-6 3 6M10.5 3.5l2.5 2.5 2.5-2.5"/></svg><span>Lager</span><i class="tb" id="tabBadge" hidden></i></button>
-    <button data-tab="chronik"><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 5h6a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H3zM23 5h-6a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h7z"/></svg><span>Chronik</span></button>
+    <button data-tab="chronik"><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 5h6a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H3zM23 5h-6a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h7z"/></svg><span>Chronik</span><i class="tb dot" id="tabChron" hidden></i></button>
     <button data-tab="deck"><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="6" width="10" height="14" rx="1.5" transform="rotate(-10 8 13)"/><rect x="13" y="6" width="10" height="14" rx="1.5" transform="rotate(10 18 13)"/></svg><span>Duell</span><i class="tb dot" id="tabDuel" hidden></i></button>
     <button data-tab="album"><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="8" height="9" rx="1"/><rect x="15" y="3" width="8" height="9" rx="1"/><rect x="3" y="15" width="8" height="9" rx="1"/><rect x="15" y="15" width="8" height="9" rx="1"/></svg><span>Album</span></button>
     <button data-tab="prof"><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M13 2l9.5 5.5v11L13 24l-9.5-5.5v-11z"/><circle cx="13" cy="11" r="3.2"/><path d="M7.6 19c1.3-2.4 3.1-3.4 5.4-3.4s4.1 1 5.4 3.4"/></svg><span>Profil</span></button>
@@ -766,9 +875,22 @@ body.duel-on .resb{display:none}
 <script>
 {
 'use strict';
-const APP_VERSION = '0.10.0';
+const APP_VERSION = '0.12.0';
 const PREVIEW = true; // Vorabversion: Test-Code im Menü, fällt mit 1.0.0 weg
 const NEWS = [
+  {v: '0.12.0', d: '20. Dezember 2026', t: 'Testversion', items: [
+    'Neu: Vevra, der Roman zur Chronik. Jedes geschaffte Kapitel schaltet das ganze Romankapitel frei, ungekürzt und kostenlos.',
+    'Die Hauptfigur trägt deinen Namen aus dem Profil. Hast du dort die weibliche Form gewählt, erzählt der Roman von einer Frau.',
+    'Lesen mit Buchschrift und einstellbarer Größe. Die App merkt sich, wo du warst, und einmal geladene Kapitel gehen auch offline.',
+    'Du findest den Roman in der Chronik, im Archiv und am Ende jedes geschafften Kapitels unter Ganzes Kapitel lesen.']},
+  {v: '0.11.0', d: '20. Dezember 2026', t: 'Testversion', items: [
+    'Die Chronik des Tores beginnt: Akt I bis III mit den Kapiteln 1 bis 19, jedes mit kurzen Szenen und einem eigenen Story-Duell.',
+    'Ein Kapitel öffnet sich, wenn das vorige geschafft ist, das Tor hoch genug steht und du genug trainiert hast. Pro Tag kommt höchstens ein neues Kapitel dazu.',
+    'Story-Duelle haben eigene Regeln, zum Beispiel nur sechs Züge oder durchhalten statt gewinnen. Verloren ist nichts, du kannst sie beliebig oft wiederholen.',
+    'Belohnungen: Staub für jedes Kapitel, dazu ein Titel und zwei Kartenrücken. Titel und Kartenrücken wählst du im Profil.',
+    'Auf der Weltkarte entdeckst du mit der Geschichte nach und nach die Gebiete drüben.']},
+  {v: '0.10.1', d: '19. Dezember 2026', t: 'Testversion', items: [
+    'Zweiter Versuch für den unteren Rand auf dem iPhone: Die App misst jetzt selbst, wie hoch der Bildschirm ist.']},
   {v: '0.10.0', d: '19. Dezember 2026', t: 'Testversion', items: [
     'Splitterstaub und Tatkraft stehen jetzt oben rechts. Staub gibt es für Duelle, Tatkraft nur aus dem Training in GYM.LOG: 1 Tatkraft je 10 Erfahrungspunkte. Was du seit dem Startwert trainiert hast, wird nachgetragen.',
     'Das Lager wird ausgebaut: das Tor und fünf Gebäude mit je 10 Stufen. Jeder Ausbau kostet Staub und Tatkraft und braucht etwas Zeit.',
@@ -1226,9 +1348,7 @@ function back() {
     <rect width="300" height="420" fill="url(#hx${u})"/>
     <path d="${notch(6,6,288,408,12)}" fill="none" stroke="#4fd6ff" stroke-opacity=".55"/>
     <path d="${notch(12,12,276,396,9)}" fill="none" stroke="#4fd6ff" stroke-opacity=".18" stroke-width=".8"/>
-    <g filter="url(#gc${u})"><path d="${hexp(150,205,74)}" fill="#06101a" stroke="#4fd6ff" stroke-width="1.6"/><path d="${hexp(150,205,63)}" fill="none" stroke="#4fd6ff" stroke-opacity=".4" stroke-width=".8"/>
-    <path d="M118,251 V201 Q118,165 150,153 Q182,165 182,201 V251" fill="#071624" stroke="#4fd6ff" stroke-width="1.5"/></g>
-    <ellipse cx="150" cy="215" rx="26" ry="34" fill="url(#po${u})" opacity=".95"/></svg><div class="hint"></div></div>`;
+    ${backMotif(curBack(), u)}</svg><div class="hint"></div></div>`;
 }
 
 
@@ -1611,7 +1731,7 @@ function shwSpec(sh, rk) {
 /* Vorgerenderte Bilder für die gebogene Karte, je Seite einmal */
 const MC = new Map();
 const scaleNow = () => geo.cw / 300 * Math.min(2, devicePixelRatio || 1);
-function masterOf(c, S) { const k = (c ? c.id + c.kind + c.rk : 'back') + '|' + S.toFixed(3); if (!MC.has(k)) MC.set(k, c ? renderFront(c, S, false) : renderBack(S)); return MC.get(k); }
+function masterOf(c, S) { const k = (c ? c.id + c.kind + c.rk : 'back' + curBack()) + '|' + S.toFixed(3); if (!MC.has(k)) MC.set(k, c ? renderFront(c, S, false) : renderBack(S)); return MC.get(k); }
 /* Eine Seite auf die nächste drehen: was gerade oben liegt, wird zur Rückseite */
 async function turnTo(s, from, to, o) {
   const S = scaleNow(); let mb = null, mf = null;
@@ -1743,6 +1863,8 @@ function def() {
     packs: {unopened: 0, opened: 0, sinceA: 0, sinceS: 0},
     cards: {}, variants: {}, shadows: {}, deeds: {}, log: [],
     deck: {cards: [], banner: null}, duel: {tutorial: false, stats: {}}, frag: {total: 0},
+    chron: {done: {}, opened: {}, lastNew: '', titles: {}, backs: {}, back: 'tor'},
+    buch: {k: 0, pos: {}, fs: 2},
     lager: {v: 1, staub: 150, tk: 0, tkSum: 0, stSum: 0, tor: 1, b: {s: 0, a: 0, d: 0, r: 0, h: 0}, jobs: [], msg: ''},
     prof: {v: 0, name: '', form: 'm', xp: 0, lv: 1, ach: {}, f: {}, n: {trade: 0}, streak: 0, best: 0}};
 }
@@ -1752,7 +1874,7 @@ function migrate(s) {
   for (const k in d) if (s[k] === undefined) s[k] = d[k];
   /* Ältere Stände: S-Zähler aus den bisher geöffneten Splittern ableiten */
   if (s.packs && s.packs.sinceS === undefined) s.packs.sinceS = Object.keys(s.cards || {}).some(id => CARD[id] && CARD[id].rk === 'S' && s.cards[id].n > 0) ? 0 : (s.packs.opened || 0);
-  for (const k of ['code', 'packs', 'deck', 'duel', 'prof', 'lager']) for (const j in d[k]) if (s[k][j] === undefined) s[k][j] = d[k][j];
+  for (const k of ['code', 'packs', 'deck', 'duel', 'prof', 'lager', 'chron', 'buch']) for (const j in d[k]) if (s[k][j] === undefined) s[k][j] = d[k][j];
   for (const b in d.lager.b) if (!(s.lager.b[b] >= 0)) s.lager.b[b] = 0;
   if (!s.code.max || typeof s.code.max !== 'object') s.code.max = {w: 0, l: 0, h: 0};
   s.schema = 1; return s;
@@ -1863,12 +1985,13 @@ function applyCode(st) {
 const TABS = ['lager', 'chronik', 'deck', 'album', 'prof'];
 let lastTab = 'lager';
 function show(v) {
+  if (view === 'buch' && v !== 'buch') bookMark(true);
   if (v === 'home') v = 'lager';
   if (v === 'back') v = lastTab;
   for (const e of document.querySelectorAll('main.view')) e.hidden = e.id !== 'v-' + v;
   view = v; if (TABS.includes(v)) lastTab = v;
   const B = document.body.classList;
-  B.toggle('duel-on', v === 'duel'); B.toggle('lager-on', v === 'lager'); B.toggle('notabs', v === 'duel' || v === 'table');
+  B.toggle('duel-on', v === 'duel'); B.toggle('lager-on', v === 'lager'); B.toggle('notabs', v === 'duel' || v === 'table' || v === 'kap' || v === 'buch'); B.toggle('kap-on', v === 'kap'); B.toggle('buch-on', v === 'buch');
   $('camp').hidden = v !== 'lager';
   for (const b of document.querySelectorAll('#tabs button')) { if (b.dataset.tab === v) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); }
   if (v !== 'table') { stopFx(); }
@@ -1879,8 +2002,9 @@ function show(v) {
   if (v === 'deck') renderDeck();
   if (v === 'duel') renderDuel();
   if (v === 'prof') renderProf();
+  if (v === 'chronik') renderChronik();
   renderTabs();
-  if (v !== 'table' && v !== 'duel') profTick(); else renderProfLine();
+  if (v !== 'table' && v !== 'duel' && v !== 'kap' && v !== 'buch') profTick(); else renderProfLine();
 }
 function stackSVG() {
   const F = ['url(#hs1)', 'url(#hs2)', '#145a7a', '#0e3a52', '#1f86a8', '#5fdcff'];
@@ -2449,7 +2573,7 @@ function profDuel(r) {
 function renderProfLine() {
   const b = $('pfBtn'); if (!b) return;
   const L = lvlOf(S.prof.xp);
-  b.innerHTML = `${hexBadge('#4fd6ff', L.n)}<span><b>${esc(pName())}</b><small>${esc(titleAt(L.n))} · Level ${L.n}</small><i><em style="width:${Math.round(L.cur / L.need * 100)}%"></em></i></span>`;
+  b.innerHTML = `${hexBadge('#4fd6ff', L.n)}<span><b>${esc(pName())}</b><small>${esc(dispTitle(L.n))} · Level ${L.n}</small><i><em style="width:${Math.round(L.cur / L.need * 100)}%"></em></i></span>`;
   b.setAttribute('aria-label', `Profil: ${pName()}, ${titleAt(L.n)}, Level ${L.n}`);
   if (view === 'prof') renderProf();
   renderRes();
@@ -2654,19 +2778,19 @@ function duelMenu(keep) {
 let UID = 0;
 const inst = c => { const o = Object.create(c); o.u = ++UID; return o; };
 const nap = ms => new Promise(r => setTimeout(r, ms * SP));
-const T6 = () => DE.CFG.turns;
+const T6 = () => (G && G.turns) || DE.CFG.turns;
 const NP = () => G.p.length;
 const opLvl = pi => G.op[pi].lvl;
-async function startDuel(opps, lvl, tut) {
+async function startDuel(opps, lvl, tut, story) {
   closeSheet(); closeCoach(); dropRun();
   const R = DE.rng((Math.random() * 4294967295) >>> 0);
-  const op = [null].concat(opps.map(o => ({o, lvl: tut ? 'leicht' : effLvl(o, lvl)})));
-  const p = [DE.newPlayer(S.deck.cards, S.deck.banner, R, 'Du')].concat(op.slice(1).map(({o, lvl: l}) => DE.newPlayer(tut ? TUT : l === 'gnadenlos' && o.deckG || o.deck, tut ? null : o.banner, R, o.name)));
+  const op = [null].concat(opps.map(o => ({o, lvl: tut ? 'leicht' : story ? story.lvl : effLvl(o, lvl)})));
+  const p = [DE.newPlayer(story ? storyDeck(S.deck.cards, story) : S.deck.cards, story && story.noBanner ? null : S.deck.banner, R, 'Du')].concat(op.slice(1).map(({o, lvl: l}) => DE.newPlayer(tut ? TUT : l === 'gnadenlos' && o.deckG || o.deck, tut ? null : o.banner, R, o.name)));
   p.forEach(P => { P.deck = P.deck.map(inst); });
   const n = p.length;
   op.forEach((x, i) => { if (x && x.lvl === 'gnadenlos') Object.assign(p[i], {luck: DE.CFG.luck, see: true, hunt: true, dx: DE.CFG.gnDraw}); });
   G = {gid: ++UID, R, o: opps[0], opps, op, lvl: op[1].lvl, lvlSel: lvl, tut, multi: n > 2, foc: 1, sid: 0, ev: [], preview: false, k: 0, cur: -1, over: false, busy: true, hints: {}, discard: 0, flying: new Set(),
-    first: tut ? 0 : Math.floor(R() * n), p};
+    first: tut ? 0 : story && story.oppSet ? 0 : story && story.first ? 1 : Math.floor(R() * n), p, story: story || null, turns: story && story.turns || 0, laid: {}};
   if (tut) stackPair(p[0].deck);
   const g = G; sel = []; pending = null;
   $('dFx').innerHTML = ''; $('dEnd').hidden = true; $('mHand').innerHTML = ''; hideMsg();
@@ -2683,11 +2807,12 @@ async function startDuel(opps, lvl, tut) {
     await nap(1800);
   } else {
     setStatus(`${opps[0].name} fordert dich heraus`);
-    say([`${opps[0].name} fordert dich heraus.`, G.first === 0 ? 'Du beginnst.' : 'Der Gegner beginnt.']);
+    say([story ? `Kapitel ${story.n} · ${opps[0].name}` : `${opps[0].name} fordert dich heraus.`, ...(story ? storyRules(story).slice(-1) : []), G.first === 0 ? 'Du beginnst.' : 'Der Gegner beginnt.'], story ? 3600 : undefined);
     await nap(1300);
   }
   if (G !== g) return;
-  await withAnim(() => p.forEach((P, i) => DE.drawCards(G, P, DE.CFG.startHand + (i ? DE.CFG.extra[op[i].lvl] || 0 : 0))));
+  await withAnim(() => p.forEach((P, i) => DE.drawCards(G, P, DE.CFG.startHand + (i ? DE.CFG.extra[op[i].lvl] || 0 : -(story && story.handMinus || 0)))));
+  if (G === g && story && story.oppSet) { await withAnim(() => oppReadySet(1)); await nap(600); }
   if (G === g) duelLoop(g);
 }
 function stackPair(d) {
@@ -2747,6 +2872,7 @@ async function aiTurn(g, pi) {
 async function humanDo(a) {
   const g = G, P = G.p[0]; G.busy = true; sel = []; pending = null; renderDuel();
   const S1 = await withAnim(() => DE.doAction(G, 0, a)); if (G !== g) return;
+  if (S1 && G.laid) G.laid[S1.typ] = 1;
   const ev = flushEv();
   const L = a.t === 'pass' ? ['Du passt.'] : a.t === 'lay' ? [`${DE.TYP[S1.typ]} gelegt`, `${S1.base} Punkte`] : ['Angelegt', `jetzt ${DE.TYP[S1.typ]}, ${S1.base} Punkte`];
   if (S1) impulseSet(0, S1);
@@ -2897,9 +3023,9 @@ function renderDuel() {
   $('oHead').hidden = G.multi; $('oRows').hidden = !G.multi; $('dStage').classList.toggle('multi', G.multi);
   if (G.multi) $('oRows').innerHTML = rowsHTML();
   else {
-    $('oPor').style.setProperty('--rc', RANK[G.o.rk][0]); $('oPor').innerHTML = `<img src="${G.o.img}.jpg" alt="">`;
+    $('oPor').style.setProperty('--rc', RANK[G.o.rk][0]); $('oPor').innerHTML = G.o.por || `<img src="${G.o.img}.jpg" alt="">`;
     $('oName').textContent = G.o.name;
-    $('oInfo').textContent = `${LVL[G.lvl]}${G.tut ? ' · Lernduell' : ''}`;
+    $('oInfo').textContent = `${LVL[G.lvl]}${G.tut ? ' · Lernduell' : ''}${G.story ? ` · Kapitel ${G.story.n}` : ''}`;
     $('oPts').textContent = DE.score(G.p[1]);
   }
   $('mPts').textContent = DE.score(M);
@@ -3073,6 +3199,7 @@ function placing() {
 }
 function endDuel() {
   delete S.run;
+  if (G.story) return endStory();
   G.over = true; G.cur = -1; G.busy = true; closeCoach();
   const ord = placing();
   if (G.multi) {
@@ -3112,6 +3239,7 @@ function endDuel() {
 }
 function showResult() {
   setTimeout(profTick, 450);
+  if (G.result && G.result.story) return storyResult();
   const R = G.result, btns = `<button class="main" data-a="again">Nochmal</button><button data-a="duelMenu">${G.multi ? 'Andere Gegner' : 'Anderer Gegner'}</button><button data-a="toDeck">Deck ändern</button><button data-a="home">Zum Lager</button>`;
   if (R.multi) {
     const n = NP();
@@ -3124,9 +3252,9 @@ function showResult() {
 function giveUp() {
   if (!G || G.over) return;
   if (G.multi) { const n = NP(); S.duel.ffa = S.duel.ffa || {}; const fs = S.duel.ffa[n] || (S.duel.ffa[n] = Array(n).fill(0)); fs[n - 1]++; }
-  else { const st = S.duel.stats[G.o.id] || (S.duel.stats[G.o.id] = {w: 0, l: 0, d: 0}); st.l++; }
+  else if (!G.story) { const st = S.duel.stats[G.o.id] || (S.duel.stats[G.o.id] = {w: 0, l: 0, d: 0}); st.l++; }
   S.prof.streak = 0; delete S.run; save();
-  G.over = true; G.cur = -1; closeSheet(); closeCoach(); hideMsg(); show('home'); setGM(G.multi ? 'Spiel aufgegeben.' : 'Duell aufgegeben.');
+  G.over = true; G.cur = -1; closeSheet(); closeCoach(); hideMsg(); show(G.story ? 'chronik' : 'home'); setGM(G.multi ? 'Spiel aufgegeben.' : 'Duell aufgegeben.');
 }
 
 /* ---------- Spielregeln ---------- */
@@ -3179,6 +3307,18 @@ Object.assign(ACT, {
   bShw: () => { closeSheet(); albumTab = 'shw'; show('album'); },
   bDeed: () => { closeSheet(); albumTab = 'deed'; show('album'); },
   build: b => startBuild(b.dataset.b),
+  toChron: () => { closeSheet(); show('chronik'); },
+  kapAgain: () => { closeSheet(); startStory(G.story.n); },
+  kapForce: b => openKap(+b.dataset.k, true),
+  titles: openTitles, backs: openBacks,
+  bkOpen: () => { closeSheet(); openBook(0); },
+  bkRead: b => { closeSheet(); openBook(+b.dataset.k); },
+  bkGo: b => { closeSheet(); bookMark(true); openBook(+b.dataset.k); },
+  bkToc: () => openToc(), bkRetry: () => renderBook(),
+  bkChron: () => { closeSheet(); show('chronik'); },
+  stTest: b => { if (!PREVIEW) return; S.lager.staub += +b.dataset.n; save(); renderRes(); showRes(); toast('Vorabversion', `+${fmtN(+b.dataset.n)} Staub`, 'Nur zum Testen', 'lv'); },
+  ctSet: b => { S.prof.ct = b.dataset.k || ''; save(); renderProfLine(); openTitles(); },
+  backSet: b => { S.chron.back = b.dataset.k; save(); MC.clear(); openBacks(); },
   rush: b => { const j = jobOf(b.dataset.b); if (j) j.end = Date.now() - 1; checkJobs(); openBuilding(b.dataset.b); }
 });
 
@@ -3202,8 +3342,11 @@ addEventListener('keydown', e => { if (e.key === 'Escape') closeDetail(); });
    Dann bleibt unten ein leerer Streifen. Nur in diesem Fall wird die volle Bildschirmhöhe gesetzt. */
 function fitScreen() {
   const r = document.documentElement.style, st = navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
-  const sh = Math.max(screen.width, screen.height), d = sh - innerHeight;
-  if (st && innerHeight > innerWidth && d >= 40 && d <= 70) r.setProperty('--appH', sh + 'px'); else r.removeProperty('--appH');
+  r.removeProperty('--appH');
+  if (!st || innerHeight <= innerWidth) return;
+  const sh = Math.max(screen.width, screen.height), ch = document.documentElement.clientHeight;
+  const target = Math.max(innerHeight, Math.abs(sh - innerHeight) <= 80 ? sh : 0);
+  if (ch < target - 2) r.setProperty('--appH', target + 'px');
 }
 
 /* ---------- Lager: gemalte Ansicht, Ausbau mit Staub und Tatkraft ---------- */
@@ -3353,6 +3496,7 @@ function renderTabs() {
   const n = S.packs.unopened, b = $('tabBadge');
   b.textContent = n; b.hidden = !n || view === 'lager';
   $('tabDuel').hidden = !(G && !G.over) || view === 'deck';
+  const kn = nextKap(), ks = kapState(kn); $('tabChron').hidden = view === 'chronik' || view === 'kap' || !(ks.s === 'open' && !S.chron.opened[kn]);
 }
 function renderRes() {
   const r = $('resBtn'); if (!r) return;
@@ -3364,7 +3508,7 @@ function showRes() {
   const x = S.code.xp;
   sheet(`<h3>Rohstoffe</h3>
     <h4>${IC.st} Splitterstaub · ${fmtN(S.lager.staub)}</h4>
-    <p>Bekommst du für Duelle: ein Sieg bringt je nach Stufe 10 bis 40, ein Unentschieden 5, eine Niederlage 3. Die Arena legt je Stufe 10 % drauf${S.lager.b.a ? `, zurzeit ${Math.round((arenaBonus() - 1) * 100)} %` : ''}. Bald gibt es Staub auch für Kapitel und Expeditionen.</p>
+    <p>Bekommst du für Duelle: ein Sieg bringt je nach Stufe 10 bis 40, ein Unentschieden 5, eine Niederlage 3. Die Arena legt je Stufe 10 % drauf${S.lager.b.a ? `, zurzeit ${Math.round((arenaBonus() - 1) * 100)} %` : ''}. Dazu gibt es Staub für jedes geschaffte Kapitel der Chronik, bald auch für Expeditionen.</p>${PREVIEW ? '<button data-a="stTest" data-n="500">Vorabversion: +500 Staub</button><button data-a="stTest" data-n="5000">Vorabversion: +5.000 Staub</button>' : ''}
     <h4>${IC.tk} Tatkraft · ${fmtN(S.lager.tk)}</h4>
     <p>Kommt nur aus dem Training: 1 Tatkraft je 10 Erfahrungspunkte in GYM.LOG. Löse nach dem Training deinen Code ein.</p>
     <p>${x ? `Seit ${new Date(x.at).toLocaleDateString('de-DE', {day: 'numeric', month: 'long'})} hast du ${fmtN(S.lager.tkSum || 0)} Tatkraft verdient.` : 'Dein nächster Code aus GYM.LOG legt den Startpunkt fest. Ab dann zählt jedes Training.'}</p>`);
@@ -3376,10 +3520,10 @@ const BTXT = {
   s: 'Das alte Stellwerk. Von oben siehst du weit über die Gleise. Bald schickst du von hier Expeditionen los, mit jeder Stufe mehr und längere.',
   a: 'Ein Ring aus alten Schwellen auf der Brache. Jede Stufe bringt 10 % mehr Staub aus Duellen.',
   d: 'Im alten Lokschuppen wohnen deine Schatten aus GYM.LOG. Bald gehen sie von hier mit auf Expedition.',
-  r: 'Ein Güterwagen auf dem Abstellgleis. Bald liest du hier, woher deine Karten und Schatten kommen.',
+  r: 'Ein Güterwagen auf dem Abstellgleis, innen voller Regale. Hier steht Vevra, der Roman zur Chronik. Bald liest du hier auch, woher deine Karten und Schatten kommen.',
   h: 'In der großen Halle hängen deine Heldentaten aus GYM.LOG. Bald geben sie dem Lager Boni.'
 };
-const BUSE = {a: ['Zum Duell', 'bDuel'], d: ['Schatten ansehen', 'bShw'], h: ['Heldentaten ansehen', 'bDeed']};
+const BUSE = {r: ['Vevra lesen', 'bkOpen'], a: ['Zum Duell', 'bDuel'], d: ['Schatten ansehen', 'bShw'], h: ['Heldentaten ansehen', 'bDeed']};
 function costHTML(c, r) {
   return `<div class="cost"><span class="${S.lager.staub < c.st ? 'no' : ''}">${IC.st}${fmtN(c.st)}</span><span class="${S.lager.tk < c.tk ? 'no' : ''}">${IC.tk}${fmtN(c.tk)}</span><span>${IC.t}${fmtMin(c.min)}</span></div>`;
 }
@@ -3425,10 +3569,12 @@ function renderProf() {
     return `<div class="ach${has ? ' got' : ''}${a.big ? ' big' : ''}">${hexBadge(col, hide ? '?' : has ? '✦' : '·')}<b>${hide ? '???' : esc(a.n)}</b><small>${esc(sub)}</small></div>`;
   };
   const st = $('profBody').scrollTop;
-  $('profBody').innerHTML = `<div class="pf-head">${hexBadge('#4fd6ff', L.n)}<div><b>${esc(S.prof.name || 'Ohne Namen')}</b><span>${esc(titleAt(L.n))}</span><i class="xpbar"><em style="width:${Math.round(L.cur / L.need * 100)}%"></em></i><small>${L.cur} von ${L.need} EP bis Level ${L.n + 1}</small></div></div>
+  $('profBody').innerHTML = `<div class="pf-head">${hexBadge('#4fd6ff', L.n)}<div><b>${esc(S.prof.name || 'Ohne Namen')}</b><span>${esc(dispTitle(L.n))}</span><i class="xpbar"><em style="width:${Math.round(L.cur / L.need * 100)}%"></em></i><small>${L.cur} von ${L.need} EP bis Level ${L.n + 1}</small></div></div>
     <p class="pf-stats">${S.packs.opened} Splitter geöffnet · ${ownCount()} von ${ALL.length} Karten · ${winsAll()} ${winsAll() === 1 ? 'Sieg' : 'Siege'}</p>
     <div class="plist">
       <button data-a="pfEdit">Name und Titelform ändern</button>
+      ${Object.keys(S.chron.titles).length ? '<button data-a="titles">Titel wählen</button>' : ''}
+      ${Object.keys(S.chron.backs).length ? '<button data-a="backs">Kartenrücken wählen</button>' : ''}
       <button data-a="news">Neuigkeiten</button>
       <button data-a="rules">Spielregeln</button>
       <button data-a="odds">Wahrscheinlichkeiten</button>
@@ -3438,7 +3584,7 @@ function renderProf() {
     </div>
     <h4>Errungenschaften · ${got} von ${ACH.length}</h4>
     <div class="achs">${ACH.map(tile).join('')}</div>
-    <p class="ver">Splintergate ${APP_VERSION}</p>`;
+    <p class="ver">Splintergate ${APP_VERSION}</p>${PREVIEW ? `<p class="ver">Anzeige ${innerWidth} × ${innerHeight} · Seite ${document.documentElement.clientHeight} · Bildschirm ${screen.width} × ${screen.height} · ${navigator.standalone ? 'Home-Bildschirm' : 'Browser'} · ${getComputedStyle(document.documentElement).getPropertyValue('--appH') || 'ohne Korrektur'}</p>` : ''}`;
   $('profBody').scrollTop = st;
 }
 
@@ -3450,7 +3596,7 @@ function duelSnap(phase) {
     sets: P.sets.map(X => Object.assign({}, X, {cards: X.cards.map(cardKey)})), freeze: P.freeze.slice(),
     banner: P.banner || null, bannerUsed: !!P.bannerUsed, ward: !!P.ward, extra: !!P.extra, luck: P.luck, see: P.see, hunt: P.hunt, dx: P.dx});
   S.run = {v: 1, ver: APP_VERSION, phase, at: Date.now(), opps: G.opps.map(o => o.id), lvls: G.op.map(x => x && x.lvl), lvlSel: G.lvlSel || null,
-    foc: G.foc, sid: G.sid, k: G.k, first: G.first, hints: G.hints || {}, discard: G.discard || 0, extraNow: !!G.extraNow, p: G.p.map(P2)};
+    foc: G.foc, sid: G.sid, k: G.k, first: G.first, story: G.story || null, turns: G.turns || 0, laid: G.laid || {}, hints: G.hints || {}, discard: G.discard || 0, extraNow: !!G.extraNow, p: G.p.map(P2)};
   save();
 }
 function dropRun() { if (S.run) { delete S.run; save(); } }
@@ -3458,7 +3604,7 @@ function restoreDuel() {
   const r = S.run; if (!r) return false;
   try {
     if (r.v !== 1 || !Array.isArray(r.p) || !Array.isArray(r.opps)) throw new Error('run');
-    const opps = r.opps.map(id => OBY[id]); if (!opps.length || opps.some(o => !o) || r.p.length !== opps.length + 1) throw new Error('opps');
+    const opps = r.opps.map(id => anyOpp(id)); if (!opps.length || opps.some(o => !o) || r.p.length !== opps.length + 1) throw new Error('opps');
     let maxU = 0;
     const mk = key => { const i = String(key).lastIndexOf('#'), c = DE.CARDS[key.slice(0, i)], u = +key.slice(i + 1); if (!c || !(u > 0)) throw new Error('card'); const o = Object.create(c); o.u = u; maxU = Math.max(maxU, u); return o; };
     const p = r.p.map(q => {
@@ -3469,7 +3615,7 @@ function restoreDuel() {
     UID = Math.max(UID, maxU);
     const op = [null].concat(opps.map((o, i) => ({o, lvl: r.lvls[i + 1] || o.lvl})));
     G = {gid: ++UID, R: DE.rng((Math.random() * 4294967295) >>> 0), o: opps[0], opps, op, lvl: op[1].lvl, lvlSel: r.lvlSel, tut: false, multi: p.length > 2, foc: r.foc || 1, sid: r.sid || 0, ev: [], preview: false,
-      k: r.k | 0, cur: -1, over: false, busy: true, hints: r.hints || {}, discard: r.discard | 0, extraNow: !!r.extraNow, flying: new Set(), first: r.first | 0, p, restored: r.phase === 'human' ? 'human' : 'turn'};
+      story: r.story || null, turns: r.turns | 0, laid: r.laid || {}, k: r.k | 0, cur: -1, over: false, busy: true, hints: r.hints || {}, discard: r.discard | 0, extraNow: !!r.extraNow, flying: new Set(), first: r.first | 0, p, restored: r.phase === 'human' ? 'human' : 'turn'};
     return true;
   } catch (e) { delete S.run; save(); G = null; return false; }
 }
@@ -3494,6 +3640,381 @@ function duelMore() {
   sheet(`<h3>${G && G.multi ? 'Spiel' : 'Duell'}</h3><button data-a="rules">Spielregeln</button>${G && !G.over ? `<button data-a="giveup">${G.multi ? 'Spiel aufgeben' : 'Duell aufgeben'}</button>` : ''}`);
 }
 
+/* ---------- Chronik des Tores: Kapitel, Szenen, Story-Duelle ---------- */
+const KTXT = {"1": {"t": "Spätschicht", "o": "Halle 9, der Parkplatz dahinter", "s": [["Spielleiter", "Lager", "Kurz vor Mitternacht gehört Halle 9 dir allein. Hundertzwanzig Kilo, die fünfte Wiederholung kommt nicht, die Stange sinkt auf deine Brust. Dann liegen zwei fremde Finger darunter, und sie steigt wieder."], ["Vela", "", "„Eine ging noch.“"], ["Spielleiter", "Lager", "Draußen auf dem Parkplatz wird es still, viel zu still. Über der dritten Laterne hängt ein Riss in der Luft, sein Licht kalt wie Mondlicht unter Eis. Ein alter Kombi fährt mitten hindurch, als wäre nichts da."], ["Vela", "", "„Du siehst ihn also auch. Komm morgen zur alten Brache hinter den Gleisen, da, wo das Stellwerk steht.“"]], "d": "Lernduell gegen die Kerzenkobold-Bande, der Spielleiter erklärt Paar, Folge und Drilling."}, "2": {"t": "Die Brache", "o": "die Brache, das Stellwerk", "s": [["Spielleiter", "Lager", "Um fünf Uhr früh sitzt sie auf der Treppe des Stellwerks, einen Pappbecher Kaffee in der Hand. Sie lässt dich drei Meter Schiene stemmen. Erst danach merkst du, dass das eigentlich niemand kann."], ["Vela", "", "„Du bist veranlagt. Hinter dem Riss liegt die Kehrseite, und was dort lebt, will herüber.“"], ["Spielleiter", "Lager", "Wochen vergehen mit Training vor Sonnenaufgang. Der Riss wächst, erst so breit wie ein Finger, dann wie eine Hand, bis er höher steht als die Laternen. Raureif kriecht über den Asphalt."], ["Spielleiter", "k1-01", "In der Nacht, in der er ganz offen ist, fehlt Vela. Auf der Schwelle steht etwas Kleines mit einer Kerze auf dem Kopf und betrachtet den Parkplatz."]], "d": "Kerzenkobold-Bande, nur 6 Züge."}, "3": {"t": "Kerzenlicht", "o": "der Parkplatz", "s": [["Spielleiter", "k1-01", "Der Kerzenkobold reicht dir kaum bis zum Knie, ist aber schneller als alles, was du kennst. Erst weichst du nur aus, dann findest du einen Rhythmus und schlägst in die Lücke."], ["Spielleiter", "Lager", "Er fliegt gegen die Laterne, deren Mast sich biegt wie ein Strohhalm. Am Morgen heißt es in den Nachrichten, ein Auto sei hineingefahren."], ["Spielleiter", "Lager", "Seit dieser Nacht zieht das Tor an dir wie eine Leine. Solange alles ruhig ist, wird der Zug leiser. Sobald etwas kommt, wird er lauter."]], "d": "Kerzenkobold-Bande, ohne Heldentat."}, "4": {"t": "Zu viele", "o": "der Parkplatz", "s": [["Spielleiter", "k1-10", "Diesmal kommen neun Kleine und ein Großes, das eine Tür als Keule schwingt. Du gehst auf das Große los, weil du glaubst, die Kleinen laufen dann weg."], ["Spielleiter", "k1-04", "Sie laufen nicht. Ein Löffel trifft dich an der Wange, die Keule an den Rippen, und du liegst auf dem nassen Asphalt neben einem Auto, dessen Alarmanlage heult."], ["Spielleiter", "sh1", "Dann steigt aus dem Dunkel eine Säule aus Rauch, höher als das Große, rote Klingen kreisen um sie. Ein einziges Mal drehen sie sich, und alles ist fort, das Auto liegt in zwei Hälften. Ganz zum Schluss sieht dich das Ding aus zwei roten Schlitzen an, als würdest du es kennen."]], "d": "Kerzenkobold-Bande mit dem Torbrecher. Überstehe 6 Züge mit mindestens halb so vielen Punkten."}, "5": {"t": "Zwölf Tage", "o": "Velas Wohnung", "s": [["Spielleiter", "Lager", "Du wachst auf einem zu kurzen Sofa auf, die Rippen verbunden, es riecht nach Kaffee. Die Wohnung sieht aus wie aus einer einzigen Lieferung, an den Wänden hängt kein einziges Foto."], ["Vela", "", "„Vierzehn Stunden. Falls du fragen wolltest, wie lange.“"], ["Spielleiter", "sh1", "Du erzählst von der Säule mit den roten Klingen. Sie fragt nur, ob sie dich angesehen hat, ihre Finger liegen dabei viel zu still um den Becher. Wo sie die zwölf Tage war, sagt sie nicht."], ["Spielleiter", "Lager", "Zum Abschied gibt sie dir deinen Zettel zurück, auf dem *Wo bist du?* steht. Auf der Rückseite hat sie ihre Nummer geschrieben."]], "d": "Training mit Vela, ohne Heldentat, weil deine Rippen noch heilen."}, "6": {"t": "Wer bleibt", "o": "das Stellwerk", "s": [["Spielleiter", "lg-s1", "Du machst das alte Stellwerk zu deinem Posten: ein Campingstuhl, eine Lampe, ein Fernglas, ein geputztes Fenster. Von der Treppe aus siehst du über die Gleise bis zum Tor."], ["Spielleiter", "k1-04", "Zwei Rattenreiter kommen durch, und zum ersten Mal ist der Kampf sauber, ohne einen Kratzer. Danach hört das Tor auf zu wachsen, als hätte es eine Antwort bekommen."], ["Vela", "", "„Ein Wächter ist keiner, der kämpft. Ein Wächter ist einer, der bleibt.“"], ["Spielleiter", "Lager", "Kurz vor Morgen hebt Vela den Kopf, als hätte sie jemand gerufen. „Im Osten“, sagt sie nur, dann ist sie fort."]], "d": "Kerzenkobold-Bande, Stufe Mittel, nur 3 Kartenfamilien erlaubt."}, "7": {"t": "Die leere Hand", "o": "der Parkplatz, die Kleingärten", "s": [["Spielleiter", "sh1", "Drei Wochen lang versuchst du, die Säule aus Rauch zu rufen, und nichts geschieht. Vela ist oft im Osten, wo ein neues Tor aufgegangen ist."], ["Spielleiter", "k1-05", "Dein Tor riecht jetzt nach Wald. Ein Nebelfuchs lockt dich bis in die Kleingärten, während hinter deinem Rücken Dornhasen durchkommen."], ["Spielleiter", "k1-02", "Die ganze Nacht jagst du sie, sieben Stück. Ob das alle waren, weißt du nicht."], ["Vela", "", "„Ein Wächter lässt sich nicht weglocken.“"]], "d": "Hüter des Wildwalds, der Gegner beginnt."}, "8": {"t": "Rot", "o": "der Parkplatz", "s": [["Spielleiter", "k1-08", "Ein Rindendachs gräbt sich durch den Asphalt, ein Dutzend Dornhasen hinterher. Ausgerechnet jetzt kommt der Nachbar aus dem zweiten Stock mit seinem alten Dackel Bruno heraus."], ["Spielleiter", "k1-02", "Bruno bellt die Wesen an, die sein Herrchen nicht sieht, und sie drehen sich zu ihm um. Du denkst nicht an dich, nur daran, dass jemand zwischen ihnen und dem Hund stehen muss."], ["Spielleiter", "sh1", "Aus deinem Schatten steigt die Säule aus Rauch, kleiner als damals, mit sieben roten Klingen, und diesmal gehorcht sie dir. Den Namen findest du selbst: Erythor, nach dem Rot im Blut."], ["Vela", "", "„Er kommt, wenn jemand dich braucht.“"]], "d": "Hüter des Wildwalds, Stufe Mittel."}, "9": {"t": "Was der Wald sagt", "o": "der Parkplatz", "s": [["Spielleiter", "sh1", "Jede Nacht übst du mit Erythor, dabei isst du doppelt so viel wie früher. Eines Morgens sind es acht Klingen, ein Waldwisent ist kein Problem mehr."], ["Spielleiter", "k1-14", "Dann kommt ein Bär durchs Tor, groß wie ein Lieferwagen, mit einem kleinen Wald auf dem Rücken. Statt anzugreifen, setzt er sich hin. Seine Worte kommen durch das Ziehen."], ["Vetrlidi", "k1-14", "„Schatten. Lange her. Manche kommen, um zu sehen, ob es stimmt. Man sucht dich, drüben.“"], ["Spielleiter", "k1-02", "Er bringt den achten Dornhasen zurück und geht wieder durchs Tor. Vela kennt seinen Namen, und an diesem Abend geht sie früher als sonst."]], "d": "Vetrlidi prüft dich mit dem Deck des Wildwalds. Lege mindestens eine Folge."}, "10": {"t": "Das Tor im Osten", "o": "das Tor hinter dem Heizkraftwerk", "s": [["Spielleiter", "Lager", "Am Samstag fahrt ihr mit dem Zug in den Osten, der Schaffner übersieht Vela. Hinter einem Heizkraftwerk steht ein Tor mit einem Rand halb aus Raureif, halb aus Glut. Sein Wächter heißt Léon, zur Begrüßung friert er seinen Tee ein und zündet mit derselben Hand ein Blatt an."], ["Léon", "", "„Erster Hauptsatz. Energie geht nicht verloren, sie wechselt nur den Platz.“"], ["Spielleiter", "k2-07", "Dann greift ein Rudel Reifwölfe an, lautlos, von allen Seiten, und alle wollen zu Léon. Als der größte springt, steigt aus deinem Schatten ein Luchs aus Rauch mit Krallen aus Eis."], ["Spielleiter", "sh2", "Den Namen findet Léon: Hrimar, nach dem alten Wort für Raureif. Nachts schreibt er dir zum ersten Mal: *Bist du wach?* Du antwortest: *Immer.*"]], "d": "Reifwolf-Rudel, Stufe Mittel, der Gegner beginnt."}, "11": {"t": "Steinerne Wache", "o": "der Parkplatz, die Güterzuggleise", "s": [["Spielleiter", "k1-15", "Erst kommen Kieselwichte und ein Quarzigel. Dann stehen ein Felsgolem und eine Schildkröte mit einem Tempel auf dem Rücken drei Nächte lang vor dem Tor wie Türsteher."], ["Spielleiter", "sh3", "Ein Stoß von hinten wirft die Schildkröte auf die Gleise, ein Güterzug kommt. Aus deinem Schatten steigt ein Golem aus Eisen mit einem Schild und schiebt sie von den Schienen, der Felsgolem zerbricht am Kreuzungspunkt seiner Zeichen."], ["Léon", "", "„Ferron, von Ferrum. Den Golem hast du dir also genommen? Und Erythor? Wen hattest du da besiegt?“"], ["Spielleiter", "Lager", "Du fragst Vela, ob man durch das Tor kommt. Ihr Nein kommt zu schnell, und auf die Frage, wen sie sterben sah, sagt sie: „Jemanden, der auch dachte, er wäre der Erste, der es schafft.“"]], "d": "Tempelwache, der Gegner beginnt mit einem fertigen Satz."}, "12": {"t": "Der Torherr", "o": "der Parkplatz", "s": [["Spielleiter", "k1-16", "Das Tor bekommt einen Bogen aus Stein mit blauen Zeichen. Vier Nächte lang steht dahinter ein Riese, das Tor in seiner eigenen Brust, Kobolde zu seinen Füßen."], ["Léon", "", "„Nimm den Schlussstein raus, und der ganze Bogen fällt.“"], ["Spielleiter", "k1-16", "Portarius tritt heraus, das Tor trägt er mit sich. Durch seine Brust siehst du zum ersten Mal die Kehrseite. Mit Ferron und Erythor zugleich bringst du ihn ins Wanken, dein Schlag trifft den Schlussstein."], ["Spielleiter", "k1-16", "Er verneigt sich vor deinem Schatten und wird wieder zum Tor. Vela ist blass. „Jetzt wissen sie es“, sagt sie. „Alle, die es wissen wollten.“"]], "d": "Portarius am Tor. Überstehe 8 Züge mit mindestens halb so vielen Punkten."}, "13": {"t": "Die Dunkelheit läuft mit", "o": "im Osten, die Gleise, der Parkplatz", "s": [["Spielleiter", "k2-03", "Wochen Ruhe am eigenen Tor. Du und Léon lernt, zu zweit zu kämpfen, bis ein Schwarm Nadelmücken zeigt, wo er nicht mithalten kann: bei Gift."], ["Spielleiter", "Lager", "Im Café bringt die Kellnerin die dritte Tasse nur mit einem Stirnrunzeln. Später fragt Léon, ob du je gesehen hast, dass jemand anders mit Vela redet."], ["Spielleiter", "k2-10", "Nach einem Gletschertroll im Osten fällt der letzte Zug aus, Störung am Stellwerk. Dein Tor reißt an dir, also rennst du in die Dunkelheit neben den Gleisen."], ["Spielleiter", "Lager", "Minuten später trittst du auf deinem Parkplatz heraus, hundertzwanzig Kilometer weiter, dein Schatten einen Moment nach dir. Vela steht oben im Fenster des Stellwerks und kommt nicht herunter. Léon schreibt nur: *Wie?*"]], "d": "Furax’ Schatzkammer, du beginnst erschöpft mit einer Karte weniger."}, "14": {"t": "Dreizehn Minuten", "o": "im Osten, die Brache", "s": [["Spielleiter", "Lager", "Die Schulter wird eingerenkt, Vela bleibt eine Woche weg. Léon rechnet die Strecke nach und findet nur ein Bild dafür: so schnell wie Licht, das ausgeht."], ["Spielleiter", "Lager", "Im Osten lernst du die Regeln. Nicht denken, einfach treten; Licht ist eine Wand, nur zusammenhängende Dunkelheit trägt dich, ins Leuchten eines Tors kommst du nicht."], ["Léon", "", "„Dein Schatten kommt eine halbe Sekunde nach dir. Ich hab mitgezählt.“"], ["Spielleiter", "Lager", "Da tritt Vela aus dem Schatten des Schornsteins. „Du kannst das auch“, sagst du. „Länger als du“, sagt sie. Auf dem Heimweg durch die Felder fühlt sich das Ziehen zum ersten Mal an wie ein Weg nach Hause."]], "d": "Training mit Vela, ohne Schatten."}, "15": {"t": "Ein leerer Stuhl", "o": "ein Café im Osten, die Treppe des Stellwerks", "s": [["Spielleiter", "Lager", "Inzwischen liest du die Dunkelheit wie eine Karte, nachts bist du in Minuten im Osten. Im Café fragt Léon die Kellnerin, was deine Freundin trinken möchte. Sie sieht auf einen leeren Stuhl."], ["Vela", "", "„Die meisten sehen mich nicht. Das war schon immer so. Nur ihr beide.“"], ["Léon", "", "„Eine Gabe hat einen Anfang. Ihre war schon immer.“"], ["Vela", "", "„Du siehst mich. Das reicht meistens.“"]], "d": "Training mit Léon, sein Deck aus Frostbrut und Glutbrut."}, "16": {"t": "Das stille Tor", "o": "ein Steinbruch im Süden", "s": [["Spielleiter", "ch-05", "Vela führt dich durch die Dunkelheit in einen Steinbruch im Süden. Dort liegt im Mai Schnee, das Tor ist kaum mehr als eine Narbe in der Luft, ohne Wächter und ohne Zug."], ["Vela", "", "„Sein Wächter ist hindurchgegangen und nicht zurückgekommen. Seitdem halte ich es.“"], ["Spielleiter", "k2-13", "Kaldrek hat es mit der Nase gefunden, ein Wolf mit einer Mähne aus Eis, der sein Rudel mit Stille lenkt. Vela muss das Tor zuhalten, und das Rudel drängt dich an die Felswand."], ["Spielleiter", "sh4", "Du denkst an deinen Vater: Wildschweine rennen nur geradeaus. Aus deinem Schatten bricht ein Keiler mit glühenden Hauern, du ziehst Kaldrek in seine Bahn, und der Wolf flieht schwer verletzt durchs Tor. Léon nennt den Keiler später Glodar."]], "d": "Reifwolf-Rudel mit Kaldrek, Stufe Schwer, nur 6 Züge."}, "17": {"t": "Drei Gesichter", "o": "das Tor hinter dem Heizkraftwerk", "s": [["Spielleiter", "k2-16", "An Léons Tor erscheint ein dritter Rand, grün wie Gift. Dann steht sie darin, hoch, schmal, mit drei Gesichtern aus Eis, Glut und Gift, in den Händen drei Laternen."], ["Spielleiter", "sh4", "Ihr Giftatem bringt Léon fast um, blind trägst du ihn aus dem Nebel. Als Glodar die grüne Laterne zerschlägt, erlischt das Giftgesicht."], ["Spielleiter", "k2-16", "Léon sieht die Naht an ihrem Hals, die Eis und Glut auseinanderhält. Du hältst ihren Kopf fest, ein Arm erfriert, der andere verbrennt, bis Léon die Glut ins Eis leitet und die Naht reißt."], ["Trimorpha", "", "„Ihr sucht den Schlüssel am falschen Ende.“"]], "d": "Trimorpha am Tor. Überstehe 8 Züge mit mindestens halb so vielen Punkten."}, "18": {"t": "Was der Wald weiß", "o": "die Brache, der Parkplatz", "s": [["Spielleiter", "sh4", "Auf der Brache übst du, Glodar zu zielen, Palette um Palette. Léon hat im Krankenhaus etwas ausgerechnet: Ein Tor hat zwei Enden."], ["Spielleiter", "k1-14", "Vetrlidi kommt ein zweites Mal und bestätigt es. Drüben steht einer, der das Tor bewacht, und bei ihm liegt der Schlüssel."], ["Vetrlidi", "k1-14", "„Wer schließen will, muss hindurch. Die Kälte drüben frisst, was nicht von dort ist. Dich nicht.“"], ["Spielleiter", "Lager", "Auf dein Warum sieht er lange zu Vela, sie sieht zuerst weg. „Man sucht dich noch“, sagt er. „Lauter jetzt. Einer, der viele Schatten hat.“ In dieser Nacht schreibst du zum ersten Mal eine Liste über Vela."]], "d": "Hüter des Wildwalds, Stufe Schwer. Lege mindestens einen Drilling."}, "19": {"t": "Die Narbe", "o": "das Stellwerk, der Steinbruch im Süden", "s": [["Spielleiter", "lg-s1", "Im Stellwerk liest du Vela deine Liste vor. Sie schiebt den Ärmel hoch: Um ihr Handgelenk läuft eine Narbe, geformt wie der Frostrand eines Tors."], ["Vela", "", "„Man kommt hindurch. Die zwölf Tage war ich drüben. Warum ich gelogen habe? Nicht heute.“"], ["Spielleiter", "ch-05", "Am stillen Tor greift die Kälte nach Léons Hand. Du packst sie, und dein Schatten legt sich darum wie ein Handschuh, dann wie ein Mantel um seinen ganzen Körper."], ["Spielleiter", "Lager", "„So geht es“, sagt Vela. Léon will mit, sein Tor hat schließlich auch zwei Enden. Beim nächsten Neumond brecht ihr auf."]], "d": "Training mit Vela. Du hältst den Mantel und spielst mit einer Karte weniger."}};
+const KSHIP = 19;
+const CHTOR = [0, 1, 2, 2, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4, 5, 5, 5, 5, 5, 5, 5, 5, 6, 6, 6, 6, 6, 6, 6, 6, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 8, 8, 8, 8, 8, 9, 9, 9, 9, 10];
+const AKTE = [[1, 'Das erste Tor', 1, 6], [2, 'Die Handvoll', 7, 13], [3, 'Hindurch', 14, 20]];
+const ROMN = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII'];
+const KSTAUB = n => n <= 6 ? 30 : n <= 13 ? 40 : n <= 20 ? 50 : n <= 27 ? 60 : n <= 34 ? 70 : n <= 41 ? 80 : 100;
+const KCFG = {
+  1: {opp: 'kerzen', lvl: 'leicht', tut: 1}, 2: {opp: 'kerzen', lvl: 'leicht', turns: 6}, 3: {opp: 'kerzen', lvl: 'leicht', noBanner: 1},
+  4: {opp: 'torbrecher', lvl: 'leicht', turns: 6, survive: 1}, 5: {opp: 'vela', lvl: 'leicht', noBanner: 1},
+  6: {opp: 'kerzen', lvl: 'mittel', fam3: 1, title: 'waechter', back: 'laterne'},
+  7: {opp: 'wildwald', lvl: 'leicht', first: 1}, 8: {opp: 'wildwald', lvl: 'mittel'}, 9: {opp: 'vetrlidi', lvl: 'mittel', need: 'folge'},
+  10: {opp: 'reifwolf', lvl: 'mittel', first: 1}, 11: {opp: 'tempel', lvl: 'mittel', oppSet: 1}, 12: {opp: 'portarius', lvl: 'schwer', survive: 1},
+  13: {opp: 'furax', lvl: 'mittel', handMinus: 1, back: 'stellwerk'},
+  14: {opp: 'vela', lvl: 'mittel', noShadow: 1}, 15: {opp: 'leon', lvl: 'mittel'}, 16: {opp: 'kaldrek', lvl: 'schwer', turns: 6},
+  17: {opp: 'trimorpha', lvl: 'schwer', survive: 1}, 18: {opp: 'wildwald', lvl: 'schwer', need: 'drilling'}, 19: {opp: 'vela', lvl: 'mittel', handMinus: 1}
+};
+const CTITLE = {waechter: ['Wächter', 'Wächterin']};
+const ctName = k => CTITLE[k] ? CTITLE[k][S.prof.form === 'w' ? 1 : 0] : '';
+const dispTitle = n => S.prof.ct && S.chron.titles[S.prof.ct] ? ctName(S.prof.ct) : titleAt(n);
+const BACKS = {tor: 'Tor', laterne: 'Laterne', stellwerk: 'Stellwerk'};
+const curBack = () => S.chron && BACKS[S.chron.back] && (S.chron.back === 'tor' || S.chron.backs[S.chron.back]) ? S.chron.back : 'tor';
+const REG = [
+  {i: 1, n: 'Kobold-Tiefen', x: 23, y: 88, ch: 1, d: 'Höhlen voller Kerzen, Stege und Seile über der Tiefe. Hier wohnen die Kobolde der Tiefe.'},
+  {i: 2, n: 'Wildwald', x: 76, y: 79, ch: 7, d: 'Ein Wald aus uralten Bäumen, in dem nachts die Pilze leuchten.'},
+  {i: 3, n: 'Steinbruch', x: 24, y: 66, ch: 11, d: 'Ein alter Steinbruch mit einem Tempel im Fels, bewacht von Wesen aus Stein.'},
+  {i: 4, n: 'Torhalle', x: 75, y: 49, ch: 12, d: 'Eine Halle aus Säulen mit einem leuchtenden Bogen am Ende. Hier stehen die Torherren.'},
+  {i: 5, n: 'Frostgrat', x: 20, y: 34, ch: 20}, {i: 6, n: 'Giftmoor', x: 79, y: 33, ch: 31},
+  {i: 7, n: 'Dreifaches Tor', x: 33, y: 6, ch: 33}, {i: 8, n: 'Glutschlund', x: 61, y: 19, ch: 36}
+];
+const regOpen = r => r.ch <= KSHIP && !!(S.chron.opened[r.ch] || S.chron.done[r.ch]);
+
+/* Gegner, die es nur in der Chronik gibt */
+const PORV = '<svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" fill="#071624"/><path d="M20 7v4M14 13h12l-2-2h-8zM14 13h12v16a2 2 0 0 1-2 2h-8a2 2 0 0 1-2-2z" fill="none" stroke="#9fe9ff" stroke-width="1.6" stroke-linejoin="round"/><ellipse cx="20" cy="21" rx="3.2" ry="5" fill="#ffd27a"/><path d="M12 34h16" stroke="#9fe9ff" stroke-width="1.6"/></svg>';
+const PORL = '<svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" fill="#0b1220"/><path d="M20 6v28M8 13l24 14M8 27l24-14" stroke="#9fe9ff" stroke-width="1.6" stroke-linecap="round"/><path d="M20 6c4 5 6 8 0 14c-6-6-4-9 0-14z" fill="#ff8a4c" opacity=".85"/></svg>';
+const STOPP = [
+  {id: 'torbrecher', name: 'Kerzenkobold-Bande', img: 'k1-10', banner: null,
+    deck: [...rep('k1-01', 3), ...rep('k1-04', 3), ...rep('k1-07', 3), ...rep('k1-10', 2), ...rep('k1-02', 2), ...rep('k1-05', 2), 'k1-06', ...rep('r3', 3), ...rep('r2', 3), ...rep('k1-03', 2)]},
+  {id: 'vela', name: 'Vela', por: PORV, rk: 'B', banner: null,
+    deck: [...rep('k1-02', 2), ...rep('k1-05', 2), 'k1-08', ...rep('k1-03', 2), ...rep('k1-06', 2), 'k1-09', ...rep('k2-01', 2), ...rep('k2-04', 2), 'k2-07', ...rep('k2-02', 2), ...rep('k2-05', 2), 'k2-08', ...rep('r2', 2), ...rep('r3', 2)]},
+  {id: 'leon', name: 'Léon', por: PORL, rk: 'B', banner: null,
+    deck: [...rep('k2-01', 3), ...rep('k2-04', 3), ...rep('k2-07', 2), 'k2-10', ...rep('k2-02', 3), ...rep('k2-05', 3), ...rep('k2-08', 2), 'k2-11', ...rep('r2', 3), ...rep('r3', 3)]},
+  {id: 'vetrlidi', name: 'Vetrlidi', img: 'k1-14', banner: 'beine', deck: OBY.wildwald.deck.slice()},
+  {id: 'kaldrek', name: 'Kaldrek und das Rudel', img: 'k2-13', banner: null, deck: OBY.reifwolf.deck.map(id => id === 'k1-02' ? 'k2-10' : id)}
+];
+STOPP.forEach(o => { o.rk = o.rk || CARD[o.img].rk; o.lvl = 'mittel'; });
+const SOBY = Object.fromEntries(STOPP.map(o => [o.id, o]));
+const anyOpp = id => OBY[id] || SOBY[id];
+
+/* Freischaltung nach Variante B */
+function kapState(n) {
+  if (S.chron.done[n]) return {s: 'done'};
+  if (n > 1 && !S.chron.done[n - 1]) return {s: 'later'};
+  if (n > KSHIP) return {s: 'soon', why: 'Die Chronik geht bald weiter.'};
+  if (S.lager.tor < CHTOR[n]) return {s: 'lock', why: `Baue das Tor auf Stufe ${CHTOR[n]} aus.`, k: 'tor'};
+  const need = 55 * (n - 1) - (S.lager.tkSum || 0);
+  if (need > 0) return {s: 'lock', why: `Noch ${fmtN(need)} Tatkraft aus dem Training.`, k: 'tk', need, of: 55 * (n - 1)};
+  if (!S.chron.opened[n] && S.chron.lastNew === today()) return {s: 'lock', why: 'Ein neues Kapitel pro Tag. Morgen geht es weiter.', k: 'day'};
+  return {s: 'open'};
+}
+const nextKap = () => { let n = 1; while (S.chron.done[n] && n < 49) n++; return n; };
+function tpl(s) {
+  const nm = esc(S.prof.name || 'du'), w = S.prof.form === 'w';
+  return esc(s).replace(/\{Name\}/g, nm).replace(/\\?\[([^\]|]*)\|([^\]]*?)\\?\]/g, (m, a, b) => w ? b : a).replace(/\*([^*]+)\*/g, '<em>$1</em>');
+}
+function storyRules(c) {
+  const L = [];
+  if (c.tut && !S.duel.tutorial) L.push('Der Spielleiter erklärt dir Paar, Folge und Drilling.');
+  if (c.first) L.push('Der Gegner beginnt.');
+  if (c.oppSet) L.push('Der Gegner beginnt mit einem fertigen Satz.');
+  if (c.turns) L.push(`Nur ${c.turns} Züge.`);
+  if (c.handMinus) L.push('Du beginnst mit einer Karte weniger.');
+  if (c.noBanner) L.push('Ohne Banner aus deinen Heldentaten.');
+  if (c.noShadow) L.push('Ohne Schatten: Sie werden für dieses Duell zu Runen.');
+  if (c.fam3) L.push('Nur drei Kartenfamilien: Karten aus weiteren Familien werden zu Runen.');
+  L.push(c.survive ? 'Ziel: Halte mindestens halb so viele Punkte wie der Gegner.' : c.need ? `Ziel: Gewinne und lege mindestens ${c.need === 'folge' ? 'eine Folge' : 'einen Drilling'}.` : 'Ziel: Gewinne das Duell.');
+  return L;
+}
+function storyDeck(ids, c) {
+  let d = ids.slice();
+  if (c.noShadow) d = d.map(id => DE.CARDS[id] && DE.CARDS[id].kind === 'schatten' ? 'r1' : id);
+  if (c.fam3) {
+    const cnt = {}; d.forEach(id => { const f = DE.CARDS[id] && DE.CARDS[id].fam; if (f) cnt[f] = (cnt[f] || 0) + 1; });
+    const keep = Object.keys(cnt).sort((a, b) => cnt[b] - cnt[a]).slice(0, 3);
+    d = d.map(id => { const f = DE.CARDS[id] && DE.CARDS[id].fam; return f && !keep.includes(f) ? 'r2' : id; });
+  }
+  return d;
+}
+function oppReadySet(pi) {
+  const acts = DE.legalActions(G, pi).filter(a => a.t === 'lay');
+  if (!acts.length) return;
+  acts.sort((a, b) => b.rd.base - a.rd.base);
+  DE.doAction(G, pi, acts[0]); flushEv();
+}
+function startStory(n) {
+  const c = KCFG[n]; if (!c) return;
+  const story = Object.assign({n}, c), o = anyOpp(c.opp);
+  if (!normDeck().cards.length) autoDeck();
+  const ck = DE.checkDeck(S.deck.cards);
+  if (!ck.ok) { const nc = Object.values(avail()).reduce((a, b) => a + b, 0); show('deck'); setGM(nc < DE.CFG.deckSize ? `Für das Story-Duell brauchst du ${DE.CFG.deckSize} Karten. Löse einen Code ein und öffne Splitter.` : `Für das Story-Duell brauchst du ein fertiges Deck: ${ck.errs[0]}.`); return; }
+  if (c.tut && !S.duel.tutorial) return startDuel([OPP[0]], 'leicht', true, story);
+  startDuel([o], c.lvl, false, story);
+}
+function completeChapter(n) {
+  if (S.chron.done[n]) return null;
+  S.chron.done[n] = Date.now(); const c = KCFG[n] || {};
+  const rw = {st: addStaub(KSTAUB(n))};
+  if (c.title && !S.chron.titles[c.title]) { S.chron.titles[c.title] = Date.now(); rw.title = c.title; S.prof.ct = c.title; }
+  if (c.back && !S.chron.backs[c.back]) { S.chron.backs[c.back] = Date.now(); rw.back = c.back; }
+  gainXP(20); save(); return rw;
+}
+function endStory() {
+  G.over = true; G.cur = -1; G.busy = true; closeCoach();
+  const st = G.story, a = DE.score(G.p[0]), b = DE.score(G.p[1]);
+  let res = a > b ? 'w' : a < b ? 'l' : 'd';
+  if (res === 'd') { const x = bestSet(G.p[0]), y = bestSet(G.p[1]); if (x !== y) res = x > y ? 'w' : 'l'; }
+  let ok = st.survive ? a * 2 >= b : res === 'w', why = '';
+  if (st.survive && !ok) why = `Dir fehlen ${Math.ceil(b / 2) - a} Punkte bis zur Hälfte.`;
+  if (!st.survive && !ok) why = res === 'd' ? 'Unentschieden reicht hier nicht.' : `${G.o.name} war diesmal stärker.`;
+  if (ok && st.need) { const has = st.need === 'folge' ? G.laid.folge || G.laid.reineFolge : G.laid.drilling || G.laid.reinerDrilling; if (!has) { ok = false; why = `Gewonnen, aber ohne ${st.need === 'folge' ? 'Folge' : 'Drilling'}.`; } }
+  if (G.tut) { G.firstTut = !S.duel.tutorial; S.duel.tutorial = true; }
+  profDuel({win: ok, draw: false, lvl: G.lvl, margin: a - b, gn: false});
+  const rw = ok ? completeChapter(st.n) : null;
+  logAdd('kapitel', {n: st.n, a, b, ok}); save();
+  G.result = {story: true, a, b, ok, why, rw};
+  renderDuel(); hideMsg(); setStatus(ok ? `Kapitel ${st.n} geschafft` : 'Noch nicht geschafft');
+  const E = $('dEnd'); E.className = 'dend ' + (ok ? 'w' : 'l');
+  E.innerHTML = `<div><b>${ok ? 'Geschafft' : 'Noch nicht'}</b><span>${a} : ${b}</span><small>${esc(ok ? (st.survive ? 'Du hast durchgehalten.' : 'gegen ' + G.o.name) : why)}</small>${rw ? `<small class="stg">+${rw.st} Staub</small>` : ''}<em>Tippen zum Weiter</em></div>`;
+  E.hidden = false;
+}
+function storyResult() {
+  const R = G.result, n = G.story.n;
+  if (!R.ok) return sheet(`<h3>Noch nicht geschafft</h3><p>${esc(R.why)}</p><p class="bnote">${storyRules(G.story).slice(-1)[0]}</p><button class="main" data-a="kapAgain">Nochmal</button><button data-a="toChron">Zur Chronik</button>`);
+  const L = [];
+  if (R.rw) {
+    L.push(`<li>${IC.st} <b>+${R.rw.st} Staub</b></li>`);
+    if (R.rw.title) L.push(`<li><b>Neuer Titel: ${ctName(R.rw.title)}</b>. Du trägst ihn jetzt, ändern kannst du ihn im Profil.</li>`);
+    if (R.rw.back) L.push(`<li><b>Neuer Kartenrücken: ${BACKS[R.rw.back]}</b>. Auswählen kannst du ihn im Profil.</li>`);
+    if (n <= KSHIP) L.push(`<li>${IC.bk} <b>Neu im Roman: Kapitel ${n}</b>, ganz und ungekürzt</li>`);
+    const nx = n + 1, ks = kapState(nx);
+    L.push(`<li>${nx > KSHIP ? 'Die Chronik geht bald weiter.' : ks.s === 'open' ? `Kapitel ${nx} ist schon frei.` : `Kapitel ${nx}: ${ks.why || ''}`}</li>`);
+  }
+  sheet(`<h3>Kapitel ${n} geschafft</h3>${R.rw ? `<ul class="rw">${L.join('')}</ul>` : '<p>Die Belohnung hast du schon beim ersten Mal bekommen.</p>'}<button class="main" data-a="toChron">Zur Chronik</button>${n <= KSHIP ? `<button data-a="bkRead" data-k="${n}">Ganzes Kapitel lesen</button>` : ''}`);
+  renderRes();
+}
+
+/* Reiter Chronik */
+function mapHTML() {
+  return `<div class="chmap"><img src="ch-00.jpg" alt="Weltkarte">${REG.map(r => regOpen(r)
+    ? `<button class="reg" data-r="${r.i}" style="left:${r.x}%;top:${r.y}%">${esc(r.n)}</button>`
+    : `<span class="fog" style="left:${r.x}%;top:${r.y}%"><i>?</i></span>`).join('')}</div>`;
+}
+function kapRow(n) {
+  const s = kapState(n), T = KTXT[n];
+  if (s.s === 'done') return `<button class="krow done" data-k="${n}"><b>${n}</b><span>${esc(T.t)}</span><i>✓</i></button>`;
+  if (s.s === 'open') return `<button class="krow open" data-k="${n}"><b>${n}</b><span>${esc(T.t)}</span><i>${S.chron.opened[n] ? 'Weiter' : 'Neu'}</i></button>`;
+  return `<div class="krow ${s.s}"><b>${n}</b><span>Kapitel ${n}</span>${s.s === 'lock' ? IC.lock : s.s === 'soon' ? '<i>bald</i>' : ''}</div>`;
+}
+function renderChronik() {
+  const done = Object.keys(S.chron.done).length, n = nextKap(), s = kapState(n);
+  $('chSub').textContent = `${done} von 49 Kapiteln`;
+  let h = '';
+  if (s.s === 'open') h += `<div class="knext"><small>Kapitel ${n} · ${esc(KTXT[n].o)}</small><b>${esc(KTXT[n].t)}</b><button class="main" data-k="${n}">${S.chron.opened[n] ? 'Weiterlesen' : 'Lesen'}</button></div>`;
+  else if (s.s === 'lock') h += `<div class="knext lock"><small>Kapitel ${n}</small><b>${IC.lock} ${esc(s.why)}</b>${s.k === 'tk' ? `<i class="xpbar"><em style="width:${Math.round((1 - s.need / s.of) * 100)}%"></em></i>` : ''}${s.k === 'tor' ? '<button data-go="lager">Zum Lager</button>' : ''}${s.k === 'day' && PREVIEW ? `<button data-a="kapForce" data-k="${n}">Vorabversion: trotzdem öffnen</button>` : ''}</div>`;
+  else if (s.s === 'soon') h += '<div class="knext"><small>Fortsetzung folgt</small><b>Die Chronik geht bald weiter.</b></div>';
+  h += bookCard() + mapHTML();
+  for (const [ai, name, a, b] of AKTE) {
+    if (a > n + 6 && !S.chron.done[a - 1]) break;
+    h += `<h4 class="akt">Akt ${ROMN[ai]} · ${name}</h4><div class="klist">`;
+    for (let k = a; k <= b; k++) h += kapRow(k);
+    h += '</div>';
+  }
+  $('chBody').innerHTML = h;
+  $('chBody').querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => show(b.dataset.go)));
+  if (s.s === 'open') setGM(S.chron.opened[n] ? `Kapitel ${n} wartet auf dich.` : `Ein neues Kapitel ist frei: ${KTXT[n].t}.`);
+  else if (s.s === 'lock') setGM(s.why);
+  else setGM('Die Chronik geht bald weiter.');
+}
+function openRegion(i) {
+  const r = REG.find(x => x.i === i); if (!r || !regOpen(r)) return;
+  sheet(`<h3>${esc(r.n)}</h3><img class="regimg" src="ch-0${r.i}.jpg" alt=""><p>${esc(r.d)}</p><p class="bnote">Bald schickst du vom Späherposten aus Expeditionen hierher.</p>`);
+}
+
+/* Kapitel lesen */
+let KP = null;
+function openKap(n, force) {
+  const s = kapState(n);
+  if (s.s !== 'open' && s.s !== 'done' && !(force && s.k === 'day')) return;
+  if (!S.chron.opened[n]) { S.chron.opened[n] = today(); S.chron.lastNew = today(); save(); }
+  KP = {n, i: 0, last: ''}; show('kap'); renderKap();
+}
+function kapImg(id) {
+  if (!id) return null;
+  if (id === 'Lager') return ['lager-hg.jpg', 'lg'];
+  if (/^lg-/.test(id)) return [id + '.webp', 'bld'];
+  if (/^ch-/.test(id)) return [id + '.jpg', 'reg'];
+  return [id + '.jpg', 'card'];
+}
+function renderKap() {
+  const T = KTXT[KP.n], N = T.s.length, end = KP.i >= N;
+  setGM(`Kapitel ${KP.n} · ${T.t}`);
+  let img = null;
+  for (let j = Math.min(KP.i, N - 1); j >= 0 && !img; j--) img = kapImg(T.s[j][1]);
+  img = img || ['lager-hg.jpg', 'lg'];
+  const box = $('kImg');
+  if (box.dataset.src !== img[0]) { box.dataset.src = img[0]; box.className = 'kimg ' + img[1]; box.innerHTML = `<img src="${img[0]}" alt="">`; box.firstChild.animate([{opacity: 0}, {opacity: 1}], {duration: 380 * SP}); }
+  box.classList.toggle('dim', end);
+  $('kDots').innerHTML = Array.from({length: N + 1}, (_, j) => `<i class="${j === KP.i ? 'on' : j < KP.i ? 'past' : ''}"></i>`).join('');
+  if (!end) {
+    const [sp, , tx] = T.s[KP.i], nar = sp === 'Spielleiter';
+    $('kSp').textContent = sp; $('kSp').className = nar ? 'nar' : '';
+    $('kTx').className = nar ? 'nar' : ''; $('kTx').innerHTML = tpl(tx);
+    $('kNext').textContent = KP.i === N - 1 ? 'Zum Story-Duell' : 'Weiter';
+  } else {
+    const c = KCFG[KP.n], o = anyOpp(c.opp), done = !!S.chron.done[KP.n];
+    $('kSp').textContent = 'Story-Duell'; $('kSp').className = 'duel';
+    $('kTx').className = '';
+    $('kTx').innerHTML = `<b class="kopp">${esc(c.tut && !S.duel.tutorial ? 'Lernduell: ' : '')}${esc(o.name)} · ${LVL[c.lvl]}</b><ul class="krules">${storyRules(c).map(x => `<li>${esc(x)}</li>`).join('')}</ul>${done ? '<p class="bnote">Schon geschafft. Nochmal spielen bringt keine Belohnung.</p>' : `<p class="stg">${IC.st} Belohnung: ${KSTAUB(KP.n)} Staub${c.title ? `, Titel ${ctName(c.title)}` : ''}${c.back ? `, Kartenrücken ${BACKS[c.back]}` : ''}</p>`}${kapBookHTML(KP.n, done)}`;
+    $('kNext').textContent = done ? 'Duell nochmal' : 'Duell starten';
+  }
+  $('kBack').textContent = KP.i ? 'Zurück' : 'Zur Chronik';
+  for (const e of [$('kSp'), $('kTx')]) e.animate([{opacity: 0, transform: 'translateY(6px)'}, {opacity: 1, transform: 'none'}], {duration: 260 * SP, easing: 'ease-out'});
+}
+function kapNext() { if (!KP) return; const N = KTXT[KP.n].s.length; if (KP.i >= N) return startStory(KP.n); KP.i++; renderKap(); }
+function kapBack() { if (!KP) return; if (!KP.i) return show('chronik'); KP.i--; renderKap(); }
+
+/* Titel und Kartenrücken im Profil */
+function openTitles() {
+  const L = lvlOf(S.prof.xp).n, own = Object.keys(S.chron.titles);
+  sheet(`<h3>Titel</h3><p>Welcher Titel steht unter deinem Namen?</p>
+    <button data-a="ctSet" data-k=""${!S.prof.ct ? ' class="on"' : ''}>${esc(titleAt(L))} · aus deinem Level</button>
+    ${own.map(k => `<button data-a="ctSet" data-k="${k}"${S.prof.ct === k ? ' class="on"' : ''}>${esc(ctName(k))} · aus der Chronik</button>`).join('')}`);
+}
+function openBacks() {
+  const own = ['tor', ...Object.keys(S.chron.backs)];
+  sheet(`<h3>Kartenrücken</h3><p>So sehen deine Karten verdeckt aus, beim Öffnen der Splitter und im Album.</p><div class="backs">${own.map(k => `<button data-a="backSet" data-k="${k}" class="${curBack() === k ? 'on' : ''}"><span class="bprev">${backSVG(k, 'bp' + k)}</span><b>${BACKS[k]}</b></button>`).join('')}</div>`);
+}
+function backMotif(k, u) {
+  const hex = `<path d="${hexp(150,205,74)}" fill="#06101a" stroke="#4fd6ff" stroke-width="1.6"/><path d="${hexp(150,205,63)}" fill="none" stroke="#4fd6ff" stroke-opacity=".4" stroke-width=".8"/>`;
+  if (k === 'laterne') return `<g filter="url(#gc${u})">${hex}<path d="M150,140 V150 M136,158 H164 L158,150 H142 Z M130,158 H170 V226 Q170,232 164,232 H136 Q130,232 130,226 Z M124,238 H176 M137,158 V232 M163,158 V232" fill="#071624" stroke="#4fd6ff" stroke-width="1.5" stroke-linejoin="round"/></g><ellipse cx="150" cy="196" rx="13" ry="22" fill="url(#po${u})" opacity=".95"/>`;
+  if (k === 'stellwerk') return `<g filter="url(#gc${u})">${hex}<path d="M112,176 L150,150 L188,176 Z M118,176 H182 V206 H118 Z M126,206 V252 H174 V206 M140,176 V206 M160,176 V206 M118,191 H182 M144,252 V230 H156 V252" fill="#071624" stroke="#4fd6ff" stroke-width="1.5" stroke-linejoin="round"/></g><rect x="141" y="177" width="18" height="13" fill="url(#po${u})" opacity=".95"/>`;
+  return `<g filter="url(#gc${u})">${hex}<path d="M118,251 V201 Q118,165 150,153 Q182,165 182,201 V251" fill="#071624" stroke="#4fd6ff" stroke-width="1.5"/></g><ellipse cx="150" cy="215" rx="26" ry="34" fill="url(#po${u})" opacity=".95"/>`;
+}
+function backSVG(k, u) {
+  return `<svg viewBox="0 0 300 420"><defs>${glow('gc' + u, 3)}<radialGradient id="po${u}" cx="50%" cy="58%" r="55%"><stop offset="0" stop-color="#e6fbff"/><stop offset=".35" stop-color="#4fd6ff" stop-opacity=".9"/><stop offset="1" stop-color="#0a2a44" stop-opacity="0"/></radialGradient></defs><rect width="300" height="420" rx="14" fill="#05070c"/><path d="${notch(6,6,288,408,12)}" fill="none" stroke="#4fd6ff" stroke-opacity=".55"/>${backMotif(k, u)}</svg>`;
+}
+
+
+/* ---------- 0.12.0: Vevra, der Roman zur Chronik ---------- */
+IC.bk = '<svg class="ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M10 5.6C8 4.1 5.5 3.7 2.5 4.1v11.4c3-.4 5.5 0 7.5 1.5 2-1.5 4.5-1.9 7.5-1.5V4.1c-3-.4-5.5 0-7.5 1.5zM10 5.6V17"/></svg>';
+const BKIC = '<svg class="bkic" viewBox="0 0 32 32" fill="none" stroke="#e8c46a" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M16 8.5C13 6.3 9 5.7 4 6.3v18.2c5-.6 9 0 12 2.2 3-2.2 7-2.8 12-2.2V6.3c-5-.6-9 0-12 2.2zM16 8.5v18.2"/><path d="M8 11.5c2-.2 3.8 0 5 .6M8 15.5c2-.2 3.8 0 5 .6M19 12.1c1.2-.6 3-.8 5-.6M19 16.1c1.2-.6 3-.8 5-.6" stroke-opacity=".6"/></svg>';
+const BKORN = '<svg viewBox="0 0 80 14" aria-hidden="true"><path d="M2 7h26M52 7h26" stroke="#e8c46a" stroke-opacity=".5"/><path d="M40 1.5l5.5 5.5-5.5 5.5-5.5-5.5z" fill="none" stroke="#e8c46a"/><circle cx="40" cy="7" r="1.6" fill="#e8c46a"/></svg>';
+const BFS = [16, 17.5, 19, 20.5, 22.5, 25];
+const bookFile = n => n <= 6 ? 1 : n <= 13 ? 2 : 3;
+const BOOK = {}, BOOKF = {};
+const bookOpen = n => n >= 1 && n <= KSHIP && !!S.chron.done[n];
+const bookCount = () => { let c = 0; for (let n = 1; n <= KSHIP; n++) if (bookOpen(n)) c++; return c; };
+const bookName = () => (S.prof.name || '').trim() || 'Kian';
+function bookTpl(s) {
+  const nm = bookName(), w = S.prof.form === 'w', g = /[sßxz]$/i.test(nm) ? nm + '’' : nm + 's';
+  return esc(s).replace(/\[([^\]|]*)\|([^\]]*)\]/g, (m, a, b) => w ? b : a).replace(/\*([^*]+)\*/g, '<em>$1</em>')
+    .replace(/\{N:s\}/g, esc(g)).replace(/\{N\}/g, esc(nm));
+}
+function bookLoad(f) {
+  if (!BOOKF[f]) BOOKF[f] = fetch(`roman-${f}.json`).then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+    .then(d => { Object.assign(BOOK, d.k); return true; }).catch(e => { delete BOOKF[f]; throw e; });
+  return BOOKF[f];
+}
+let BK = null, bkT = 0, bkRaf = 0;
+function bookStart() {
+  const k = S.buch.k;
+  if (bookOpen(k)) return S.buch.pos[k] === -1 && bookOpen(k + 1) ? k + 1 : k;
+  return bookOpen(1) ? 1 : 0;
+}
+function openBook(n, from) {
+  if (!n) n = bookStart();
+  if (!bookOpen(n)) return openToc();
+  const f = from || (view === 'buch' && BK ? BK.from : view);
+  BK = {n, from: f === 'kap' || f === 'lager' ? f : 'chronik', ready: false};
+  S.buch.k = n; save();
+  if (view !== 'buch') show('buch');
+  renderBook();
+}
+function bookLeave() {
+  const f = BK ? BK.from : 'chronik';
+  if (f === 'kap' && KP) { show('kap'); renderKap(); } else show(f === 'lager' ? 'lager' : 'chronik');
+}
+function bookEnd(n) {
+  const nx = n + 1;
+  let h = `<footer class="bkend" id="bkEnd">${BKORN}<p>Ende von Kapitel ${n}</p>`;
+  if (bookOpen(nx)) h += `<button class="main" data-a="bkGo" data-k="${nx}">Weiter mit Kapitel ${nx}</button>`;
+  else if (nx <= KSHIP) h += `<p class="bnote">Kapitel ${nx} wird frei, sobald du es in der Chronik geschafft hast.</p><button class="main" data-a="bkChron">Zur Chronik</button>`;
+  else h += '<p class="bnote">Die Geschichte geht bald weiter.</p>';
+  return h + '<button data-a="bkToc">Alle Kapitel</button></footer>';
+}
+async function renderBook() {
+  if (!BK) return;
+  const n = BK.n, box = $('bkText'), sc = $('bkScroll');
+  BK.ready = false;
+  $('bkLeave').textContent = '‹ ' + ({kap: 'Kapitel', lager: 'Lager'}[BK.from] || 'Chronik');
+  box.style.setProperty('--bkfs', BFS[S.buch.fs] + 'px');
+  $('bkMinus').disabled = !S.buch.fs; $('bkPlus').disabled = S.buch.fs >= BFS.length - 1;
+  if (!BOOK[n]) {
+    box.innerHTML = '<p class="bkwait">Das Kapitel wird geladen …</p>'; sc.scrollTop = 0; bookProg();
+    try { await bookLoad(bookFile(n)); } catch (e) {
+      if (BK && BK.n === n) box.innerHTML = '<p class="bkwait">Das Kapitel ließ sich nicht laden. Zum ersten Öffnen braucht die App einmal Netz, danach geht es auch offline.</p><div class="bkend"><button class="main" data-a="bkRetry">Nochmal versuchen</button></div>';
+      return;
+    }
+    if (!BK || BK.n !== n || view !== 'buch') return;
+  }
+  const K = BOOK[n];
+  if (!K) { box.innerHTML = '<p class="bkwait">Dieses Kapitel gibt es noch nicht.</p>'; return; }
+  box.innerHTML = `<header class="bkh"><small>Kapitel ${n}</small><h2>${esc(K.t)}</h2></header>` +
+    K.p.map((p, i) => `<p data-i="${i}"${/^\*Ende von Akt/.test(p) ? ' class="akt"' : /^\*[^*]+\*$/.test(p) ? ' class="it"' : ''}>${bookTpl(p)}</p>`).join('') + bookEnd(n);
+  const i = S.buch.pos[n] | 0, P = i > 0 && box.querySelector(`p[data-i="${i}"]`);
+  sc.scrollTop = P ? P.offsetTop - 10 : 0;
+  BK.ready = true; bookProg();
+}
+function bookTop() {
+  const sc = $('bkScroll'), top = sc.scrollTop;
+  for (const p of $('bkText').querySelectorAll('p[data-i]')) if (p.offsetTop + p.offsetHeight > top + 12) return p;
+  return null;
+}
+function bookMark(now) {
+  if (!BK || !BK.ready || view !== 'buch') return;
+  const sc = $('bkScroll'), end = $('bkEnd');
+  let pos = 0;
+  if (end && sc.scrollTop + sc.clientHeight >= end.offsetTop + 30) pos = -1;
+  else { const p = bookTop(); pos = p ? +p.dataset.i : 0; }
+  S.buch.pos[BK.n] = pos; S.buch.k = BK.n;
+  clearTimeout(bkT);
+  if (now) save(); else bkT = setTimeout(save, 1200);
+}
+function bookProg() {
+  const sc = $('bkScroll'), m = sc.scrollHeight - sc.clientHeight;
+  $('bkProg').style.width = (m > 0 ? Math.min(100, sc.scrollTop / m * 100) : 0) + '%';
+}
+function bookScroll() {
+  if (bkRaf) return;
+  bkRaf = requestAnimationFrame(() => { bkRaf = 0; bookProg(); bookMark(false); });
+}
+function bookFs(d) {
+  const f = Math.max(0, Math.min(BFS.length - 1, S.buch.fs + d));
+  if (f === S.buch.fs) return;
+  const sc = $('bkScroll'), A = BK && BK.ready ? bookTop() : null, off = A ? Math.max(0, A.offsetTop - sc.scrollTop) : 0;
+  S.buch.fs = f; $('bkText').style.setProperty('--bkfs', BFS[f] + 'px'); save();
+  if (A) sc.scrollTop = A.offsetTop - off;
+  $('bkMinus').disabled = !f; $('bkPlus').disabled = f >= BFS.length - 1;
+  bookProg();
+}
+function openToc() {
+  const c = bookCount(), cur = view === 'buch' && BK ? BK.n : 0;
+  let h = `<h3>Vevra</h3><p>Der Roman zur Chronik, ganz und ungekürzt. Jedes Kapitel wird frei, sobald du es in der Chronik geschafft hast.</p><p class="bnote">${c} von 49 Kapiteln frei. In deiner Fassung heißt die Hauptfigur ${esc(bookName())}.</p>`;
+  for (const [ai, name, a, b] of AKTE) {
+    h += `<h4>Akt ${ROMN[ai]} · ${esc(name)}</h4><div class="klist">`;
+    for (let k = a; k <= b; k++) {
+      const st = S.buch.pos[k];
+      if (bookOpen(k)) h += `<button class="krow done${k === cur ? ' cur' : ''}" data-a="bkGo" data-k="${k}"><b>${k}</b><span>${esc(KTXT[k].t)}</span><i>${st === -1 ? 'gelesen' : st > 0 ? 'begonnen' : ''}</i></button>`;
+      else h += `<div class="krow ${k > KSHIP ? 'soon' : 'lock'}"><b>${k}</b><span>Kapitel ${k}</span>${k > KSHIP ? '<i>bald</i>' : IC.lock}</div>`;
+    }
+    h += '</div>';
+  }
+  sheet(h);
+}
+function bookCard() {
+  const c = bookCount();
+  if (!c) return '';
+  return `<button class="bkcard" data-a="bkOpen">${BKIC}<span><b>Vevra</b><small>Der Roman zur Chronik · ${c} Kapitel frei</small></span><i>${bookOpen(S.buch.k) ? 'Weiterlesen' : 'Lesen'}</i></button>`;
+}
+function kapBookHTML(n, done) {
+  if (n > KSHIP) return '';
+  return done ? `<button class="kbook" data-a="bkRead" data-k="${n}">${IC.bk} Ganzes Kapitel lesen</button>`
+    : `<p class="bnote kbn">${IC.bk} Schaffst du das Duell, wird das ganze Kapitel im Roman frei.</p>`;
+}
+
 /* ---------- Start ---------- */
 buildScene();
 $('shardbox').addEventListener('click', tapShard);
@@ -3501,6 +4022,18 @@ $('shardbox').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key 
 $('scene').addEventListener('click', e => { const b = e.target.closest('.bld'); if (b) openBuilding(b.dataset.b); });
 $('tabs').addEventListener('click', e => { const b = e.target.closest('button[data-tab]'); if (b) { closeSheet(); show(b.dataset.tab); } });
 $('codeBtn').addEventListener('click', () => show('code'));
+$('chBody').addEventListener('click', e => { const b = e.target.closest('[data-k],[data-r],[data-a]'); if (!b) return; if (b.dataset.a && ACT[b.dataset.a]) return ACT[b.dataset.a](b); if (b.dataset.r) return openRegion(+b.dataset.r); if (b.dataset.k) openKap(+b.dataset.k); });
+$('kNext').addEventListener('click', kapNext); $('kBack').addEventListener('click', kapBack); $('kImg').addEventListener('click', kapNext);
+$('kLeave').addEventListener('click', () => show('chronik'));
+$('kTx').addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (b && ACT[b.dataset.a]) ACT[b.dataset.a](b); });
+$('bkLeave').addEventListener('click', bookLeave);
+$('bkTocB').addEventListener('click', openToc);
+$('bkMinus').addEventListener('click', () => bookFs(-1));
+$('bkPlus').addEventListener('click', () => bookFs(1));
+$('bkScroll').addEventListener('scroll', bookScroll, {passive: true});
+$('bkText').addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (b && ACT[b.dataset.a]) ACT[b.dataset.a](b); });
+addEventListener('pagehide', () => { if (view === 'buch') bookMark(true); });
+document.addEventListener('visibilitychange', () => { if (document.hidden && view === 'buch') bookMark(true); });
 $('resBtn').addEventListener('click', showRes);
 setInterval(() => { if (S.lager.jobs.length) { checkJobs(); updateRings(); } }, 1000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) { checkJobs(); if (view === 'lager') renderLager(); } });
@@ -3510,6 +4043,8 @@ $('duelGo').addEventListener('click', openDuel);
 $('profBody').addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (b && ACT[b.dataset.a]) ACT[b.dataset.a](b); });
 addEventListener('resize', () => { fitScreen(); if (view === 'lager') campLayout(); });
 fitScreen();
+const refit = () => { fitScreen(); if (view === 'lager') campLayout(); };
+setTimeout(refit, 400); setTimeout(refit, 1500); addEventListener('pageshow', refit); addEventListener('orientationchange', () => setTimeout(refit, 300));
 $('dAuto').addEventListener('click', () => { autoDeck(); renderDeck(); setGM('Vorschlag erstellt. Du kannst ihn frei ändern.'); });
 $('dClear').addEventListener('click', () => { S.deck.cards = []; save(); renderDeck(); });
 $('dList').addEventListener('click', deckClick);
@@ -3552,7 +4087,7 @@ function afterStart() {
 }
 if (TEST && !/[?&]splash\b/.test(location.search)) afterStart(); else splash(afterStart);
 if ('serviceWorker' in navigator && location.protocol === 'https:' && location.hostname.endsWith('github.io')) { try { navigator.serviceWorker.register('./sw.js').catch(() => {}); } catch (e) {} }
-if (TEST) window.__sg = {startBuild, checkJobs, buildCheck, creditTk, openBuilding, renderScene, fitScreen, duelSnap, restoreDuel, resumeLoop, campLayout, show, get view() { return view; }, set G(v) { G = v; }, profTick, openProfile, lvlOf, ACH, closeCoach, coachOpen, DE, OPP, autoDeck, normDeck, startDuel, avail, save, setSP(v) { SP = v; }, get G() { return G; }, makePack, applyCode, decodeCode, encodeCode, dupCount, doTrade, canTrade, owned, doFrag, fragUnits, fragSurplus, fragCode, get S() { return S; }, reset() { S = def(); save(); }};
+if (TEST) window.__sg = {openBook, openToc, bookTpl, bookLoad, bookMark, bookFs, BOOK, humanDo: a => humanDo(a), endHuman: () => endHuman(), kapState, openKap, startStory, completeChapter, renderChronik, nextKap, curBack, startBuild, checkJobs, buildCheck, creditTk, openBuilding, renderScene, fitScreen, duelSnap, restoreDuel, resumeLoop, campLayout, show, get view() { return view; }, set G(v) { G = v; }, profTick, openProfile, lvlOf, ACH, closeCoach, coachOpen, DE, OPP, autoDeck, normDeck, startDuel, avail, save, setSP(v) { SP = v; }, get G() { return G; }, makePack, applyCode, decodeCode, encodeCode, dupCount, doTrade, canTrade, owned, doFrag, fragUnits, fragSurplus, fragCode, get S() { return S; }, reset() { S = def(); save(); }};
 
 }
 </script>
