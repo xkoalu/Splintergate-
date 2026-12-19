@@ -892,9 +892,11 @@ html.pwa #detail{padding-top:calc(env(safe-area-inset-top,0px) + 22px)}
 <script>
 {
 'use strict';
-const APP_VERSION = '0.12.2';
+const APP_VERSION = '0.12.3';
 const PREVIEW = true; // Vorabversion: Test-Code im Menü, fällt mit 1.0.0 weg
 const NEWS = [
+  {v: '0.12.3', d: '20. Dezember 2026', t: 'Testversion', items: [
+    'Das Lager öffnet jetzt so, dass alle Gebäude vom Tor bis zur Arena ganz zu sehen sind. Den Himmel über dem Tor siehst du, wenn du nach oben scrollst.']},
   {v: '0.12.2', d: '20. Dezember 2026', t: 'Testversion', items: [
     'Kapitel 1 der Chronik erzählt jetzt ausführlicher, wie alles anfängt. Wer die App neu startet, landet nach der Namenswahl direkt darin, mit einem Übungsdeck fürs Lernduell.',
     'Banner aus deinen Heldentaten kommen erst mit ins Duell, wenn die Heldenhalle im Lager steht, genau wie die Schatten mit der Schattenhalle.',
@@ -3539,6 +3541,10 @@ function campLayout() {
   let w = W, h = W * 1344 / 756;
   if (h < avail) { h = Math.min(avail, h * 1.14); w = h * 756 / 1344; }
   const sc = $('scene'); sc.style.width = w + 'px'; sc.style.height = h + 'px'; sc.style.marginBottom = tabsH + 'px'; sc.style.marginLeft = (W - w) / 2 + 'px';
+  /* So weit nach unten, dass das unterste Gebäude mit Schild zu sehen ist, aber nie so weit, dass oben das Tor abgeschnitten wird */
+  const s0 = sc.getBoundingClientRect().top; let lo = 0, hi = Infinity;
+  for (const el of sc.querySelectorAll('.bld')) { hi = Math.min(hi, el.getBoundingClientRect().top - s0); lo = Math.max(lo, el.querySelector('.lbl').getBoundingClientRect().bottom - s0); }
+  c.scrollTop = Math.max(0, Math.min(lo + 10 - (c.clientHeight - tabsH), hi - 4));
 }
 function canAnyBuild() { return ['t', ...Object.keys(UNL)].some(k => buildCheck(k).ok); }
 function renderLagerGM() {
