@@ -522,7 +522,7 @@ body.duel-on #gm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .dend small.unl,#pan p.unl{color:#ffd27a!important;font-weight:600}
 
 /* ---------- 0.9.0: Leiste oben, Reiter unten, Lager ---------- */
-.top{display:flex;align-items:center;gap:10px;min-height:48px}
+.top{position:relative;z-index:3;display:flex;align-items:center;gap:10px;min-height:48px}
 .pfline{flex:1;flex-direction:row;align-items:center;gap:10px;width:auto;min-height:46px;margin:0;padding:0}
 .pfline>svg{width:34px;height:37px;flex:none}
 .pfline span{display:flex;flex-direction:column;gap:4px;min-width:0;flex:1}
@@ -546,15 +546,14 @@ body.duel-on .dmore{display:grid;margin-left:auto}
 .tabs .tb[hidden]{display:none}
 body.notabs .tabs{display:none}
 /* Lager */
-.camp{position:fixed;top:0;bottom:0;left:0;right:0;max-width:760px;margin:0 auto;z-index:0;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;background:#05070c;scrollbar-width:none}
+.camp{position:absolute;top:0;bottom:0;left:0;right:0;z-index:0;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;background:#05070c;scrollbar-width:none}
 .camp::-webkit-scrollbar{display:none}
 .camp[hidden]{display:none}
 .scene{position:relative;overflow:hidden;background:#0a0d14 url(lager-hg.jpg) center/100% 100% no-repeat}
 .lagerv{pointer-events:none}
 body.lager-on{background:#05070c}
 body.lager-on .wood{display:none}
-body.lager-on .app{pointer-events:none}
-body.lager-on .top,body.lager-on .tabs{pointer-events:auto}
+body.lager-on .gm{pointer-events:none}
 body.lager-on .gm{position:relative;z-index:2;margin:0 calc(-1 * max(16px,env(safe-area-inset-right))) 0 calc(-1 * max(16px,env(safe-area-inset-left)));padding:2px max(16px,env(safe-area-inset-right)) 16px max(16px,env(safe-area-inset-left));background:linear-gradient(rgba(5,7,12,.88),rgba(5,7,12,.62) 62%,rgba(5,7,12,0))}
 .bld{position:absolute;padding:0;min-height:0;background:none;border:0;border-radius:0;cursor:pointer;-webkit-touch-callout:none}
 .bld:active{transform:none}
@@ -587,16 +586,65 @@ body.lager-on .gm{position:relative;z-index:2;margin:0 calc(-1 * max(16px,env(sa
 .pscroll .plist button{text-align:left;background:rgba(7,10,18,.84)}
 .pscroll h4{font-size:16px;font-weight:700;color:var(--cy);margin-top:4px}
 .pscroll .ver{font-size:14px;color:var(--mute);text-align:center;margin:6px 0 2px}
+/* Home-Bildschirm-App auf dem iPhone: Höhe bis zum unteren Rand (siehe fitScreen) */
+html{height:var(--appH,100%)}
+.wood,#sheet,#detail,#coach,.splash{bottom:auto;height:var(--appH,100%)}
+/* 0.10.0: Rohstoffe und Ausbau */
+.resb{display:flex;align-items:center;gap:10px;flex:none;min-height:42px;padding:0 10px;background:rgba(7,10,18,.78);font-size:16px}
+.resb span{display:flex;align-items:center;gap:4px}
+.resb b{font-weight:700;font-variant-numeric:tabular-nums}
+.ic{width:16px;height:16px;flex:none;display:inline-block;vertical-align:-3px}
+.codeb.slim{padding:0 9px}
+.codeb.slim span{display:none}
+body.duel-on .resb{display:none}
+.bld.empty img,.bld.empty .shd,.bld.empty .glow{display:none}
+.bld .plot{display:none;position:absolute;left:20%;right:20%;bottom:3%;height:28%;border-radius:50%;border:2px dashed rgba(79,214,255,.6);background:radial-gradient(closest-side,rgba(79,214,255,.18),rgba(79,214,255,.03));animation:breathe 3.6s ease-in-out infinite}
+.bld.empty .plot{display:block}
+.bld.locked .plot{border-color:rgba(200,210,225,.28);background:rgba(0,0,0,.14);animation:none}
+.bld.locked .lbl{color:#a3aec0;border-color:rgba(200,210,225,.22)}
+.bld .lbl i{font-style:normal;color:var(--cy);margin-left:3px}
+.bld .lbl .ic{width:13px;height:13px;margin-right:4px;vertical-align:-2px}
+.bld.busy img{filter:brightness(.72) saturate(.8)}
+.bld .ring{position:absolute;left:50%;top:44%;width:50px;height:50px;margin:-25px 0 0 -25px;z-index:4;display:grid;place-items:center;border-radius:50%;background:rgba(5,8,15,.74);color:#ffd27a}
+.bld.empty .ring{top:auto;bottom:12%;margin-top:0}
+.bld .ring[hidden]{display:none}
+.bld .ring svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.bld .ring .rt{fill:none;stroke:rgba(255,255,255,.14);stroke-width:4}
+.bld .ring .rp{fill:none;stroke:#ffd27a;stroke-width:4;stroke-linecap:round;stroke-dasharray:0 100}
+.bld .ring>.ic{width:20px;height:20px}
+.bld.fresh img{animation:freshg 1.2s ease-in-out 3}
+@keyframes freshg{0%,100%{filter:none}50%{filter:brightness(1.45) drop-shadow(0 0 12px rgba(150,236,255,.8))}}
+#pan .bnext{margin:10px 0 8px;padding:10px 12px;border-radius:12px;background:rgba(79,214,255,.06);border:1px solid rgba(79,214,255,.2)}
+#pan .bnext>b{font-size:17px}
+#pan .cost{display:flex;gap:16px;flex-wrap:wrap;margin-top:6px;font-size:17px;font-weight:700}
+#pan .cost span{display:flex;align-items:center;gap:5px}
+#pan .cost .no{color:#ff9aa1}
+#pan .cost .ic{width:18px;height:18px}
+#pan ul.req{list-style:none;margin:8px 0 0;gap:3px}
+#pan .req li{display:flex;justify-content:space-between;font-size:15px;color:#c3cad6}
+#pan .req li i{font-style:normal;color:#ff9aa1;font-weight:700}
+#pan .req li.ok i{color:#8fe3b0}
+#pan .why{font-size:15px;color:#ffb3b8}
+#pan .bnote{font-size:15px;color:var(--mute)}
+#pan .bnote .ic{width:15px;height:15px;vertical-align:-2px}
+#pan .bjob{display:flex;align-items:center;gap:6px;color:#ffd27a;font-weight:600;margin-top:4px}
+#pan .bjob .ic{width:18px;height:18px}
+#pan h4 .ic{width:17px;height:17px;vertical-align:-3px}
+#pan .stg,.dend .stg{color:#9fe9ff}
+#pan .stg .ic{width:17px;height:17px;vertical-align:-3px}
+.b-d .lbl{left:auto;right:4%;transform:translate(0,30%)}
+.b-r .lbl{left:auto;right:12%;transform:translate(0,30%)}
 </style>
 </head>
 <body>
 <div class="splash" id="splash" hidden aria-hidden="true"><svg viewBox="0 0 512 512"><path class="h1" pathLength="1" d="M256 70L422.3 166V358L256 454L89.7 358V166Z"/><path class="h2" pathLength="1" d="M256 92L403.2 177V347L256 432L108.8 347V177Z"/><path class="ar" d="M222 150L256 130L290 150M222 178L256 158L290 178"/><g class="cr"><path d="M256 200L300 258L288 358L256 412L224 354L212 260Z"/><path class="in" d="M256 200L263 302L256 412M212 260L263 302L300 258"/></g></svg><b>SPLINTERGATE</b></div>
 <div class="toast" id="toast" hidden role="status" aria-live="polite"></div>
 <div class="wood"></div>
-<div class="camp" id="camp" hidden><div class="scene" id="scene"></div></div>
 <div class="app">
+  <div class="camp" id="camp" hidden><div class="scene" id="scene"></div></div>
   <header class="top" id="topbar">
     <button class="pfline" id="pfBtn"></button>
+    <button class="resb" id="resBtn"></button>
     <button class="codeb" id="codeBtn" aria-label="Code aus GYM.LOG einlösen"><svg viewBox="0 0 26 26" fill="none" stroke="#4fd6ff" stroke-width="1.8" stroke-linejoin="round"><path d="M13 2l9.5 5.5v11L13 24l-9.5-5.5v-11z"/><path d="M13 8v9M9 13.5l4 4 4-4"/></svg><span>Code</span></button>
     <button class="back dleave" id="dLeave">‹ Lager</button>
     <button class="ib dmore" id="dMore" aria-label="Duell-Menü"><svg viewBox="0 0 24 24" fill="#e9eef7"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button>
@@ -718,9 +766,16 @@ body.lager-on .gm{position:relative;z-index:2;margin:0 calc(-1 * max(16px,env(sa
 <script>
 {
 'use strict';
-const APP_VERSION = '0.9.0';
+const APP_VERSION = '0.10.0';
 const PREVIEW = true; // Vorabversion: Test-Code im Menü, fällt mit 1.0.0 weg
 const NEWS = [
+  {v: '0.10.0', d: '19. Dezember 2026', t: 'Testversion', items: [
+    'Splitterstaub und Tatkraft stehen jetzt oben rechts. Staub gibt es für Duelle, Tatkraft nur aus dem Training in GYM.LOG: 1 Tatkraft je 10 Erfahrungspunkte. Was du seit dem Startwert trainiert hast, wird nachgetragen.',
+    'Das Lager wird ausgebaut: das Tor und fünf Gebäude mit je 10 Stufen. Jeder Ausbau kostet Staub und Tatkraft und braucht etwas Zeit.',
+    'Das Lager beginnt bei Stufe 1. Neue Bauplätze werden mit dem Tor frei, die Arena ab Stufe 2, die Schattenhalle ab 3, das Archiv ab 4 und die Heldenhalle ab 5. Kein Gebäude steht höher als das Tor.',
+    'Die Arena gibt je Stufe 10 % mehr Staub aus Duellen.']},
+  {v: '0.9.1', d: '19. Dezember 2026', t: 'Testversion', items: [
+    'Auf dem iPhone reicht die App jetzt bis zum unteren Rand. Die Reiter sitzen tiefer, und das Lager bekommt mehr Platz.']},
   {v: '0.9.0', d: '19. Dezember 2026', t: 'Testversion', items: [
     'Neuer Rahmen: Oben stehen dein Profil und der Knopf für den Code aus GYM.LOG, unten fünf Reiter für Lager, Chronik, Duell, Album und Profil.',
     'Das Lager ist die neue Startseite. Tippe auf ein Gebäude, dann öffnet sich sein Fenster. Ausbauen kannst du sie bald.',
@@ -1688,6 +1743,7 @@ function def() {
     packs: {unopened: 0, opened: 0, sinceA: 0, sinceS: 0},
     cards: {}, variants: {}, shadows: {}, deeds: {}, log: [],
     deck: {cards: [], banner: null}, duel: {tutorial: false, stats: {}}, frag: {total: 0},
+    lager: {v: 1, staub: 150, tk: 0, tkSum: 0, stSum: 0, tor: 1, b: {s: 0, a: 0, d: 0, r: 0, h: 0}, jobs: [], msg: ''},
     prof: {v: 0, name: '', form: 'm', xp: 0, lv: 1, ach: {}, f: {}, n: {trade: 0}, streak: 0, best: 0}};
 }
 function migrate(s) {
@@ -1696,7 +1752,8 @@ function migrate(s) {
   for (const k in d) if (s[k] === undefined) s[k] = d[k];
   /* Ältere Stände: S-Zähler aus den bisher geöffneten Splittern ableiten */
   if (s.packs && s.packs.sinceS === undefined) s.packs.sinceS = Object.keys(s.cards || {}).some(id => CARD[id] && CARD[id].rk === 'S' && s.cards[id].n > 0) ? 0 : (s.packs.opened || 0);
-  for (const k of ['code', 'packs', 'deck', 'duel', 'prof']) for (const j in d[k]) if (s[k][j] === undefined) s[k][j] = d[k][j];
+  for (const k of ['code', 'packs', 'deck', 'duel', 'prof', 'lager']) for (const j in d[k]) if (s[k][j] === undefined) s[k][j] = d[k][j];
+  for (const b in d.lager.b) if (!(s.lager.b[b] >= 0)) s.lager.b[b] = 0;
   if (!s.code.max || typeof s.code.max !== 'object') s.code.max = {w: 0, l: 0, h: 0};
   s.schema = 1; return s;
 }
@@ -1775,7 +1832,8 @@ function applyCode(st) {
     res.packs = Math.max(0, W - C.max.w) + Math.max(0, Math.floor(L / 5) - Math.floor(C.max.l / 5)) + Math.max(0, H - C.max.h);
     C.max = {w: Math.max(C.max.w, W), l: Math.max(C.max.l, L), h: Math.max(C.max.h, H)};
   }
-  if (st.e !== undefined && st.e !== null && st.e !== '' && isFinite(+st.e)) { const E = int(st.e, 0, 1e9); if (!C.xp) C.xp = {base: E, max: E, at: Date.now()}; else C.xp.max = Math.max(C.xp.max, E); }
+  if (st.e !== undefined && st.e !== null && st.e !== '' && isFinite(+st.e)) { const E = int(st.e, 0, 1e9); if (!C.xp) { C.xp = {base: E, max: E, paid: E, at: Date.now()}; res.xpStart = true; } else C.xp.max = Math.max(C.xp.max, E); }
+  res.tk = creditTk();
   const sh = st.s && typeof st.s === 'object' ? st.s : {};
   for (const g in sh) {
     if (!SBY[g]) continue;
@@ -2209,13 +2267,15 @@ function redeem() {
   if (res.packs) L.push(`<li><b>+${res.packs} ${res.packs === 1 ? 'Splitter' : 'Splitter'}</b> aus dem Training</li>`);
   for (const x of res.shadows) L.push(`<li><b>${SBY[x.gid].name}</b> ${x.prev ? 'steigt auf' : 'ist erwacht'}: ${SRANK[x.rank - 1]}</li>`);
   for (const x of res.deeds) { const ln = (LIGA[S.deeds[x.g].g] || LIGA[0])[0]; L.push(x.prevG < 0 ? `<li><b>Neue Heldentat: ${DBY[x.g].name}</b>, ${ln}-Liga</li>` : `<li><b>Heldentat ${DBY[x.g].name}</b> steigt auf: ${ln}-Liga</li>`); }
+  if (res.tk) L.push(`<li><b>+${res.tk} Tatkraft</b> aus dem Training</li>`);
+  else if (res.xpStart) L.push('<li><b>Startwert für Tatkraft</b> gesetzt. Ab jetzt wird dein Training zu Tatkraft.</li>');
   if (!L.length) L.push('<li>Nichts Neues seit dem letzten Code.</li>');
   const n = S.packs.unopened;
   let btns = '';
   if (queue.length) btns = `<div class="row2"><button data-go2="home">Zum Lager</button><button class="main" id="goShadow">${queueLabel()}</button></div>`;
   else if (n) btns = `<div class="row2"><button data-go2="home">Zum Lager</button><button class="main" id="goPack">Splitter öffnen (${n})</button></div>`;
   else btns = '<div class="row2"><button data-go2="home">Zum Lager</button><button data-go2="album">Zum Album</button></div>';
-  out.innerHTML = `<ul>${L.join('')}</ul>${btns}`;
+  out.innerHTML = `<ul>${L.join('')}</ul>${btns}`; renderRes();
   $('codeIn').value = '';
   setGM(res.starter ? 'Willkommen im Lager. Dein erster Code ist eingelöst.' : 'Code eingelöst.');
 }
@@ -2274,7 +2334,7 @@ const TEST_S = [['igris', 3], ['tank', 1], ['iron', 5], ['tusk', 2], ['kaisel', 
 const TEST_B = {brust: [3, '80 kg × 6', 'Bankdrücken'], bauch: [2, '2:30 min', 'Unterarmstütz'], beine: [4, '110 kg × 5', 'Kniebeugen'], ruecken: [2, '65 kg × 10', 'Latziehen'], schultern: [5, '24 kg × 8', 'Schulterdrücken'], arme: [6, '20 kg × 8', 'Bizepscurls']};
 function testCode() {
   const m = S.code.max, first = !S.code.base;
-  const st = {v: 1, d: today(), w: first ? 12 : m.w + 2, l: first ? 21 : m.l + 5, e: S.code.xp ? S.code.xp.max + 310 : 48210, s: {}, h: {}, b: {}};
+  const st = {v: 1, d: today(), w: first ? 12 : m.w + 2, l: first ? 21 : m.l + 5, e: S.code.xp ? S.code.xp.max + 1000 : 48210, s: {}, h: {}, b: {}};
   for (const g in S.shadows) st.s[g] = S.shadows[g].rank;
   if (first) { st.s.igris = 3; st.s.tank = 1; }
   else {
@@ -2392,6 +2452,7 @@ function renderProfLine() {
   b.innerHTML = `${hexBadge('#4fd6ff', L.n)}<span><b>${esc(pName())}</b><small>${esc(titleAt(L.n))} · Level ${L.n}</small><i><em style="width:${Math.round(L.cur / L.need * 100)}%"></em></i></span>`;
   b.setAttribute('aria-label', `Profil: ${pName()}, ${titleAt(L.n)}, Level ${L.n}`);
   if (view === 'prof') renderProf();
+  renderRes();
 }
 function openProfile() { closeSheet(); show('prof'); }
 let pfForm = 'm';
@@ -2476,6 +2537,7 @@ const TUT = [...rep('k1-01', 3), ...rep('k1-04', 2), 'k1-07', ...rep('k1-02', 2)
 OPP.forEach(o => o.rk = CARD[o.img].rk);
 const OBY = Object.fromEntries(OPP.map(o => [o.id, o]));
 const AKK = {paar: 'ein Paar', drilling: 'einen Drilling', folge: 'eine Folge', sippe: 'eine Sippe', reinerDrilling: 'einen reinen Drilling', reineFolge: 'eine reine Folge'};
+const STW = {leicht: 10, mittel: 20, schwer: 30, gnadenlos: 40};
 const LVL = {leicht: 'Leicht', mittel: 'Mittel', schwer: 'Schwer', gnadenlos: 'Gnadenlos'};
 /* Freischalten: jeder Gegner nach einem Sieg gegen den vorigen, Stufenwahl nach dem ersten eigenen Sieg */
 const beaten = id => !!(S.duel.stats[id] && S.duel.stats[id].w > 0);
@@ -3019,13 +3081,14 @@ function endDuel() {
     G.unlockMsg = !gnBefore && hardWon() ? 'Neue Stufe freigeschaltet: Gnadenlos.' : '';
     S.duel.ffa = S.duel.ffa || {}; const fs = S.duel.ffa[n] || (S.duel.ffa[n] = Array(n).fill(0)); fs[me]++;
     const top = ['gnadenlos', 'schwer', 'mittel', 'leicht'].find(l => G.op.slice(1).some(x => x.lvl === l));
+    G.stG = addStaub((place === 1 ? STW[top] || 20 : 3) * arenaBonus());
     profDuel({win: place === 1, lvl: top, margin: place === 1 ? ord[0].a - ord[1].a : 0, gn: place === 1 && G.op.slice(1).every(x => x.lvl === 'gnadenlos')});
     logAdd('duel', {mode: n, opps: G.opps.map(o => o.id), lvl: G.lvlSel || null, place, pts: ord.map(x => [x.i, x.a])}); save();
     G.result = {multi: true, place, ord};
     renderDuel(); hideMsg();
     setStatus(place === 1 ? 'Gewonnen' : `Platz ${place} von ${n}`);
     const E = $('dEnd'); E.className = 'dend ' + (place === 1 ? 'w' : place === n ? 'l' : 'd');
-    E.innerHTML = `<div><b>${place === 1 ? 'Sieg' : 'Platz ' + place}</b><ol class="rank">${ord.map(x => `<li class="${x.i === 0 ? 'me' : ''}"><span>${esc(G.p[x.i].name)}</span><b>${x.a}</b></li>`).join('')}</ol>${G.unlockMsg ? `<small class="unl">${esc(G.unlockMsg)}</small>` : ''}<em>Tippen zum Weiter</em></div>`;
+    E.innerHTML = `<div><b>${place === 1 ? 'Sieg' : 'Platz ' + place}</b><ol class="rank">${ord.map(x => `<li class="${x.i === 0 ? 'me' : ''}"><span>${esc(G.p[x.i].name)}</span><b>${x.a}</b></li>`).join('')}</ol><small class="stg">+${G.stG} Staub</small>${G.unlockMsg ? `<small class="unl">${esc(G.unlockMsg)}</small>` : ''}<em>Tippen zum Weiter</em></div>`;
     E.hidden = false; return;
   }
   const a = DE.score(G.p[0]), b = DE.score(G.p[1]);
@@ -3036,6 +3099,7 @@ function endDuel() {
   if (res === 'w' && !G.tut && (G.lvl === 'schwer' || G.lvl === 'gnadenlos')) S.duel.hardWin = true;
   G.firstTut = G.tut && !S.duel.tutorial; if (G.tut) S.duel.tutorial = true;
   G.unlockMsg = [openOpps().length > before ? `Neu freigeschaltet: ${openOpps()[before].name}.` : '', !gnBefore && hardWon() ? 'Neue Stufe freigeschaltet: Gnadenlos.' : ''].filter(Boolean).join(' ');
+  G.stG = addStaub((res === 'w' ? (G.tut ? 10 : STW[G.lvl] || 20) : res === 'd' ? 5 : 3) * arenaBonus());
   profDuel({win: res === 'w', draw: res === 'd', lvl: G.lvl, margin: a - b, gn: res === 'w' && G.lvl === 'gnadenlos'});
   logAdd('duel', {opp: G.o.id, lvl: G.lvl, a, b, res}); save();
   G.result = {a, b, res, tie};
@@ -3043,7 +3107,7 @@ function endDuel() {
   setStatus(res === 'w' ? 'Gewonnen' : res === 'l' ? 'Verloren' : 'Unentschieden');
   const E = $('dEnd');
   E.className = 'dend ' + res;
-  E.innerHTML = `<div><b>${res === 'w' ? 'Sieg' : res === 'l' ? 'Niederlage' : 'Unentschieden'}</b><span>${a} : ${b}</span><small>${esc(tie || 'gegen ' + G.o.name)}</small>${G.unlockMsg ? `<small class="unl">${esc(G.unlockMsg)}</small>` : ''}<em>Tippen zum Weiter</em></div>`;
+  E.innerHTML = `<div><b>${res === 'w' ? 'Sieg' : res === 'l' ? 'Niederlage' : 'Unentschieden'}</b><span>${a} : ${b}</span><small>${esc(tie || 'gegen ' + G.o.name)}</small><small class="stg">+${G.stG} Staub</small>${G.unlockMsg ? `<small class="unl">${esc(G.unlockMsg)}</small>` : ''}<em>Tippen zum Weiter</em></div>`;
   E.hidden = false;
 }
 function showResult() {
@@ -3051,11 +3115,11 @@ function showResult() {
   const R = G.result, btns = `<button class="main" data-a="again">Nochmal</button><button data-a="duelMenu">${G.multi ? 'Andere Gegner' : 'Anderer Gegner'}</button><button data-a="toDeck">Deck ändern</button><button data-a="home">Zum Lager</button>`;
   if (R.multi) {
     const n = NP();
-    sheet(`<h3>${R.place === 1 ? 'Sieg' : `Platz ${R.place} von ${n}`}</h3><ol class="rank sheetrank">${R.ord.map(x => `<li class="${x.i === 0 ? 'me' : ''}"><span>${esc(G.p[x.i].name)}</span><b>${x.a}</b></li>`).join('')}</ol>${G.unlockMsg ? `<p class="unl">${esc(G.unlockMsg)}</p>` : ''}${btns}`);
+    sheet(`<h3>${R.place === 1 ? 'Sieg' : `Platz ${R.place} von ${n}`}</h3><p class="stg">${IC.st} +${G.stG || 0} Staub</p><ol class="rank sheetrank">${R.ord.map(x => `<li class="${x.i === 0 ? 'me' : ''}"><span>${esc(G.p[x.i].name)}</span><b>${x.a}</b></li>`).join('')}</ol>${G.unlockMsg ? `<p class="unl">${esc(G.unlockMsg)}</p>` : ''}${btns}`);
     return;
   }
   const {a, b, res, tie} = R, head = res === 'w' ? 'Sieg' : res === 'l' ? 'Niederlage' : 'Unentschieden';
-  sheet(`<h3>${head}</h3><p>${a} zu ${b} Punkten gegen ${G.o.name} (${LVL[G.lvl]}).${tie ? ' ' + tie : ''}</p>${G.firstTut ? '<p>Das Lernduell ist geschafft. Ab jetzt wählst du deine Gegner selbst.</p>' : ''}${G.unlockMsg ? `<p class="unl">${esc(G.unlockMsg)}</p>` : ''}${btns}`);
+  sheet(`<h3>${head}</h3><p>${a} zu ${b} Punkten gegen ${G.o.name} (${LVL[G.lvl]}).${tie ? ' ' + tie : ''}</p><p class="stg">${IC.st} +${G.stG || 0} Staub${S.lager.b.a ? `, davon ${Math.round((arenaBonus() - 1) * 100)} % aus der Arena` : ''}</p>${G.firstTut ? '<p>Das Lernduell ist geschafft. Ab jetzt wählst du deine Gegner selbst.</p>' : ''}${G.unlockMsg ? `<p class="unl">${esc(G.unlockMsg)}</p>` : ''}${btns}`);
 }
 function giveUp() {
   if (!G || G.over) return;
@@ -3113,7 +3177,9 @@ Object.assign(ACT, {
   gCode: () => { closeSheet(); show('code'); },
   bDuel: () => { closeSheet(); openDuel(); },
   bShw: () => { closeSheet(); albumTab = 'shw'; show('album'); },
-  bDeed: () => { closeSheet(); albumTab = 'deed'; show('album'); }
+  bDeed: () => { closeSheet(); albumTab = 'deed'; show('album'); },
+  build: b => startBuild(b.dataset.b),
+  rush: b => { const j = jobOf(b.dataset.b); if (j) j.end = Date.now() - 1; checkJobs(); openBuilding(b.dataset.b); }
 });
 
 function tiltTo(e) {
@@ -3132,24 +3198,134 @@ $('close').addEventListener('click', closeDetail);
 det.addEventListener('click', e => { if (e.target === det) closeDetail(); });
 addEventListener('keydown', e => { if (e.key === 'Escape') closeDetail(); });
 
-/* ---------- Lager: gemalte Ansicht, Gebäude öffnen Fenster von unten ---------- */
-const BLD = [
-  ['t', 'Tor', [47.95, 8.511, 37.698, 19.763]],
-  ['h', 'Heldenhalle', [6.614, 22.005, 43.651, 17.058]],
-  ['r', 'Archiv', [69.775, 30.204, 32.407, 13.323]],
-  ['s', 'Späherposten', [10.582, 55.576, 21.164, 14.737]],
-  ['d', 'Schattenhalle', [68.386, 59.476, 29.365, 16.566]],
-  ['a', 'Arena', [42.46, 74.719, 34.656, 16.799]]
-];
-const BTXT = {
-  s: ['Das alte Stellwerk. Von oben siehst du weit über die Gleise. Bald schickst du von hier Expeditionen los.', null],
-  a: ['Ein Ring aus alten Schwellen auf der Brache. Hier trittst du zu Duellen an.', ['Zum Duell', 'bDuel']],
-  d: ['Im alten Lokschuppen wohnen deine Schatten aus GYM.LOG.', ['Schatten ansehen', 'bShw']],
-  r: ['Ein Güterwagen auf dem Abstellgleis. Bald liest du hier, woher deine Karten und Schatten kommen.', null],
-  h: ['In der großen Halle hängen deine Heldentaten aus GYM.LOG.', ['Heldentaten ansehen', 'bDeed']]
+/* iOS meldet einer Home-Bildschirm-App mit durchsichtiger Statusleiste oft eine um die Statusleiste zu kleine Höhe.
+   Dann bleibt unten ein leerer Streifen. Nur in diesem Fall wird die volle Bildschirmhöhe gesetzt. */
+function fitScreen() {
+  const r = document.documentElement.style, st = navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
+  const sh = Math.max(screen.width, screen.height), d = sh - innerHeight;
+  if (st && innerHeight > innerWidth && d >= 40 && d <= 70) r.setProperty('--appH', sh + 'px'); else r.removeProperty('--appH');
+}
+
+/* ---------- Lager: gemalte Ansicht, Ausbau mit Staub und Tatkraft ---------- */
+const BNAME = {t: 'Tor', s: 'Späherposten', a: 'Arena', d: 'Schattenhalle', r: 'Archiv', h: 'Heldenhalle'};
+const BACC = {t: 'das Tor', s: 'den Späherposten', a: 'die Arena', d: 'die Schattenhalle', r: 'das Archiv', h: 'die Heldenhalle'};
+const UNL = {s: 1, a: 2, d: 3, r: 4, h: 5};
+const ORDER = ['t', 'h', 'r', 's', 'd', 'a'];
+const POS = {
+  t: [[47.95, 8.511, 37.698, 19.763], [47.95, 8.8, 37.698, 19.474], [47.95, 7.213, 37.698, 21.061]],
+  h: [[6.614, 22.005, 43.651, 17.058], [6.614, 21.957, 43.651, 17.106], [6.614, 19.17, 43.651, 19.893]],
+  r: [[69.775, 30.204, 32.407, 13.323], [69.775, 29.626, 32.407, 13.9], [69.775, 29.578, 32.407, 13.948]],
+  s: [[10.582, 55.576, 21.164, 14.737], [10.582, 55.048, 21.164, 15.265], [10.582, 53.991, 21.164, 16.321]],
+  d: [[68.386, 59.476, 29.365, 16.566], [68.386, 61.3, 29.365, 14.741], [68.386, 60.532, 29.365, 15.509]],
+  a: [[42.46, 74.719, 34.656, 16.799], [42.46, 75.538, 34.656, 15.98], [42.46, 75.538, 34.656, 15.98]]
 };
+const B_ST = [0, 25, 60, 100, 150, 200, 270, 340, 420, 510, 610], T_ST = [0, 0, 120, 200, 300, 400, 540, 680, 840, 1020, 1220];
+const B_MIN = [0, 10, 30, 60, 120, 240, 480, 720, 1080, 1440, 2880];
+const bCost = (k, L) => k === 't' ? {st: T_ST[L], tk: 16 * L, min: B_MIN[L]} : {st: B_ST[L], tk: 8 * L, min: B_MIN[L]};
+const stageOf = L => L >= 8 ? 3 : L >= 4 ? 2 : 1;
+const bLvl = k => k === 't' ? S.lager.tor : S.lager.b[k];
+const jobOf = k => S.lager.jobs.find(j => j.k === k);
+const builders = () => S.lager.tor >= 5 ? 2 : 1;
+const arenaBonus = () => 1 + .1 * (S.lager.b.a || 0);
+const fmtN = n => Math.round(n).toLocaleString('de-DE');
+const IC = {
+  st: '<svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l4.2 6.3L10 18.5 5.8 7.8z" fill="#4fd6ff"/><path d="M10 1.5l4.2 6.3H5.8z" fill="#c9f6ff"/><path d="M3.6 10.5l1.5 2.3-1.5 3.4-1.5-3.4zM16.4 2.5l1.3 2-1.3 2.9-1.3-2.9z" fill="#4fd6ff" opacity=".75"/></svg>',
+  tk: '<svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M11.6 1L4 11.2h5.2L8 19l8-10.6h-5.3z" fill="#ffd27a"/></svg>',
+  t: '<svg class="ic" viewBox="0 0 20 20" fill="none" stroke="#9fb0c8" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="11" r="7"/><path d="M10 7.5V11l2.4 1.8M8 2h4"/></svg>',
+  lock: '<svg class="ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4.5" y="9" width="11" height="8.5" rx="1.5"/><path d="M7 9V6.5a3 3 0 0 1 6 0V9"/></svg>',
+  ham: '<svg class="ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l8-8M9.5 4.5l6 6M12 2l6 6-2.5 2.5-6-6z"/></svg>'
+};
+function fmtMin(min) {
+  min = Math.max(0, Math.ceil(min));
+  if (min < 60) return `${min} min`;
+  if (min < 1440) { const h = Math.floor(min / 60), m = min % 60; return m ? `${h} h ${m} min` : `${h} h`; }
+  const d = Math.floor(min / 1440), h = Math.floor(min % 1440 / 60); return `${d} ${d === 1 ? 'Tag' : 'Tage'}${h ? ` ${h} h` : ''}`;
+}
+const leftMin = j => (j.end - Date.now()) / 60000;
+
+/* Tatkraft: 1 je 10 Erfahrungspunkte aus GYM.LOG, ab dem Startwert */
+function creditTk() {
+  const x = S.code.xp; if (!x) return 0;
+  if (x.paid == null || x.paid < x.base) x.paid = x.base;
+  const n = Math.floor((x.max - x.paid) / 10); if (n <= 0) return 0;
+  x.paid += n * 10; S.lager.tk += n; S.lager.tkSum = (S.lager.tkSum || 0) + n;
+  return n;
+}
+function addStaub(n) { n = Math.round(n); if (n > 0) { S.lager.staub += n; S.lager.stSum = (S.lager.stSum || 0) + n; } return n; }
+
+/* Ausbau prüfen, starten, fertig melden */
+function buildCheck(k) {
+  const L = bLvl(k), to = L + 1, c = to <= 10 ? bCost(k, to) : null;
+  if (L >= 10) return {max: true};
+  if (jobOf(k)) return {ok: false, job: true, c, to};
+  if (k !== 't' && UNL[k] > S.lager.tor) return {ok: false, c, to, why: `Frei ab Tor-Stufe ${UNL[k]}.`};
+  if (k !== 't' && to > S.lager.tor) return {ok: false, c, to, why: `Erst das Tor auf Stufe ${to} ausbauen. Kein Gebäude steht höher als das Tor.`};
+  if (k === 't') {
+    const miss = Object.keys(UNL).filter(b => UNL[b] <= L && S.lager.b[b] < L);
+    if (miss.length) return {ok: false, c, to, miss, why: `Erst ${miss.map(b => BACC[b]).join(', ').replace(/, ([^,]*)$/, ' und $1')} auf Stufe ${L} ausbauen.`};
+  }
+  if (S.lager.jobs.length >= builders()) return {ok: false, c, to, why: builders() === 1 ? 'Der Baumeister ist noch beschäftigt.' : 'Beide Baumeister sind noch beschäftigt.'};
+  const ms = Math.max(0, c.st - S.lager.staub), mt = Math.max(0, c.tk - S.lager.tk);
+  if (ms || mt) return {ok: false, c, to, ms, mt, why: `Es fehlen ${[ms ? fmtN(ms) + ' Staub' : '', mt ? fmtN(mt) + ' Tatkraft' : ''].filter(Boolean).join(' und ')}.`};
+  return {ok: true, c, to};
+}
+function startBuild(k) {
+  const r = buildCheck(k); if (!r.ok) { setGM(r.why || ''); return; }
+  S.lager.staub -= r.c.st; S.lager.tk -= r.c.tk;
+  const now = Date.now(); S.lager.jobs.push({k, to: r.to, start: now, end: now + r.c.min * 60000});
+  logAdd('bau', {k, to: r.to}); save();
+  closeSheet(); renderRes(); renderScene();
+  setGM(`${BNAME[k]} wird auf Stufe ${r.to} ausgebaut. Fertig in ${fmtMin(r.c.min)}.`);
+}
+function checkJobs(quiet) {
+  const now = Date.now(), done = S.lager.jobs.filter(j => j.end <= now);
+  if (!done.length) return 0;
+  for (const j of done.sort((a, b) => a.end - b.end)) {
+    S.lager.jobs.splice(S.lager.jobs.indexOf(j), 1);
+    if (j.k === 't') S.lager.tor = Math.max(S.lager.tor, j.to); else S.lager.b[j.k] = Math.max(S.lager.b[j.k], j.to);
+    S.lager.fresh = S.lager.fresh || {}; S.lager.fresh[j.k] = now;
+    const neu = j.k === 't' ? Object.keys(UNL).filter(b => UNL[b] === j.to).map(b => BNAME[b]) : [];
+    if (!quiet) toast('Ausbau fertig', `${BNAME[j.k]} · Stufe ${j.to}`, neu.length ? `Neuer Bauplatz: ${neu.join(', ')}` : j.k === 't' && j.to === 5 ? 'Ab jetzt zwei Baumeister' : 'Tippe drauf für den nächsten Ausbau', 'lv');
+    S.lager.msg = `${BNAME[j.k]} steht jetzt auf Stufe ${j.to}.${neu.length ? ` Neuer Bauplatz: ${neu.join(', ')}.` : ''}`;
+  }
+  save();
+  if (view === 'lager') { renderScene(); renderLagerGM(); }
+  renderRes();
+  const t = $('bjobT'); if (t && $('sheet').classList.contains('show') && done.some(j => j.k === t.dataset.k)) openBuilding(t.dataset.k);
+  return done.length;
+}
+
+/* Szene */
 function buildScene() {
-  $('scene').innerHTML = BLD.map(([k, n, [l, t, w, h]]) => `<button class="bld b-${k}" data-b="${k}" style="left:${l}%;top:${t}%;width:${w}%;height:${h}%" aria-label="${n}"><span class="shd"></span>${k === 't' ? '<span class="glow"></span>' : ''}<img src="lg-${k}1.webp" alt="" draggable="false">${k === 't' ? '<b class="cntb" id="gateCnt" hidden></b>' : ''}<span class="lbl">${n}</span></button>`).join('');
+  $('scene').innerHTML = ORDER.map(k => `<button class="bld b-${k}" data-b="${k}"><span class="shd"></span>${k === 't' ? '<span class="glow"></span>' : ''}<span class="plot"></span><img alt="" draggable="false">${k === 't' ? '<b class="cntb" id="gateCnt" hidden></b>' : ''}<span class="ring" hidden><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="18" class="rt"/><circle cx="22" cy="22" r="18" class="rp" pathLength="100"/></svg>${IC.ham}</span><span class="lbl"></span></button>`).join('');
+  renderScene();
+}
+function renderScene() {
+  for (const k of ORDER) {
+    const el = $('scene').querySelector(`.b-${k}`); if (!el) continue;
+    const L = bLvl(k), j = jobOf(k), st = stageOf(Math.max(1, L)), p = POS[k][L ? st - 1 : 0];
+    el.style.cssText = `left:${p[0]}%;top:${p[1]}%;width:${p[2]}%;height:${p[3]}%`;
+    const img = el.querySelector('img'), src = `lg-${k}${st}.webp`;
+    if (L && img.getAttribute('src') !== src) img.setAttribute('src', src);
+    const locked = k !== 't' && UNL[k] > S.lager.tor;
+    el.classList.toggle('empty', !L); el.classList.toggle('locked', locked); el.classList.toggle('busy', !!j);
+    el.classList.toggle('fresh', !!(S.lager.fresh && S.lager.fresh[k] && Date.now() - S.lager.fresh[k] < 6000));
+    el.querySelector('.lbl').innerHTML = L ? `${BNAME[k]} <i>${L}</i>` : locked ? `${IC.lock}${BNAME[k]} · Tor ${UNL[k]}` : j ? `${BNAME[k]}` : `${BNAME[k]} bauen`;
+    el.setAttribute('aria-label', L ? `${BNAME[k]}, Stufe ${L}` : locked ? `${BNAME[k]}, Bauplatz, frei ab Tor-Stufe ${UNL[k]}` : `${BNAME[k]}, Bauplatz`);
+  }
+  updateRings();
+  const n = S.packs.unopened, b = $('gateCnt'); if (b) { b.textContent = n; b.hidden = !n; }
+}
+function updateRings() {
+  for (const k of ORDER) {
+    const el = $('scene').querySelector(`.b-${k}`); if (!el) continue;
+    const j = jobOf(k), r = el.querySelector('.ring'); r.hidden = !j;
+    if (!j) continue;
+    const p = Math.min(1, Math.max(0, (Date.now() - j.start) / (j.end - j.start)));
+    r.querySelector('.rp').style.strokeDasharray = `${(p * 100).toFixed(1)} 100`;
+    el.querySelector('.lbl').innerHTML = `${BNAME[k]} · ${fmtMin(leftMin(j))}`;
+  }
+  const t = $('bjobT'); if (t && t.dataset.k) { const j = jobOf(t.dataset.k); if (j) t.textContent = fmtMin(leftMin(j)); }
 }
 function campLayout() {
   const c = $('camp'); if (c.hidden) return;
@@ -3160,33 +3336,84 @@ function campLayout() {
   if (h < avail) { h = Math.min(avail, h * 1.14); w = h * 756 / 1344; }
   const sc = $('scene'); sc.style.width = w + 'px'; sc.style.height = h + 'px'; sc.style.marginBottom = tabsH + 'px'; sc.style.marginLeft = (W - w) / 2 + 'px';
 }
-function renderLager() {
-  const n = S.packs.unopened, b = $('gateCnt');
-  if (b) { b.textContent = n; b.hidden = !n; }
-  requestAnimationFrame(campLayout);
-  if (!S.code.base) setGM('Willkommen im Lager. Löse oben unter Code deinen ersten Code aus GYM.LOG ein, dann liegen drei Starter-Splitter im Tor.');
-  else if (n) setGM(n === 1 ? 'Ein Splitter liegt im Tor bereit.' : `${NUM[n] || n} Splitter liegen im Tor bereit.`);
-  else if (G && !G.over) setGM('Ein Duell wartet auf dich. Unter Duell geht es weiter.');
-  else setGM('Alle Splitter sind offen. Das nächste Training in GYM.LOG bringt neue.');
+function canAnyBuild() { return ['t', ...Object.keys(UNL)].some(k => buildCheck(k).ok); }
+function renderLagerGM() {
+  const n = S.packs.unopened;
+  if (!S.code.base) return setGM('Willkommen im Lager. Löse oben rechts deinen ersten Code aus GYM.LOG ein, dann liegen drei Starter-Splitter im Tor.');
+  if (S.lager.msg) { const m = S.lager.msg; S.lager.msg = ''; save(); return setGM(m); }
+  if (n) return setGM(n === 1 ? 'Ein Splitter liegt im Tor bereit.' : `${NUM[n] || n} Splitter liegen im Tor bereit.`);
+  if (G && !G.over) return setGM('Ein Duell wartet auf dich. Unter Duell geht es weiter.');
+  if (!S.code.xp) return setGM('Löse nach dem nächsten Training deinen Code aus GYM.LOG ein. Ab dann wird dein Training zu Tatkraft für den Ausbau.');
+  if (canAnyBuild()) return setGM('Du hast genug Staub und Tatkraft für einen Ausbau. Tippe auf ein Gebäude.');
+  if (S.lager.jobs.length) { const j = S.lager.jobs.slice().sort((a, b) => a.end - b.end)[0]; return setGM(`${BNAME[j.k]} ist in ${fmtMin(leftMin(j))} fertig.`); }
+  setGM('Für den nächsten Ausbau brauchst du mehr Tatkraft aus dem Training oder Staub aus Duellen.');
 }
+function renderLager() { renderScene(); requestAnimationFrame(campLayout); renderLagerGM(); }
 function renderTabs() {
   const n = S.packs.unopened, b = $('tabBadge');
   b.textContent = n; b.hidden = !n || view === 'lager';
   $('tabDuel').hidden = !(G && !G.over) || view === 'deck';
 }
-function openGateSheet() {
-  const n = S.packs.unopened;
-  const txt = n ? (n === 1 ? 'Ein Torsplitter liegt bereit.' : `${NUM[n] || n} Torsplitter liegen bereit.`) : S.code.base ? 'Alle Splitter sind offen. Das nächste Training in GYM.LOG bringt neue.' : 'Löse deinen ersten Code aus GYM.LOG ein, dann liegen drei Starter-Splitter im Tor.';
-  sheet(`<h3>Tor</h3><p class="bst">Stufe 1</p><p>${txt}</p>
-    ${n ? `<button class="main" data-a="gOpen">Splitter öffnen (${n})</button>` : S.code.base ? '' : '<button class="main" data-a="gCode">Code einlösen</button>'}
-    <button data-a="odds">Wahrscheinlichkeiten</button>
-    <p class="soonp">Ausbauen kannst du das Tor bald.</p>`);
+function renderRes() {
+  const r = $('resBtn'); if (!r) return;
+  r.innerHTML = `<span>${IC.st}<b>${fmtN(S.lager.staub)}</b></span><span>${IC.tk}<b>${fmtN(S.lager.tk)}</b></span>`;
+  r.setAttribute('aria-label', `${fmtN(S.lager.staub)} Splitterstaub, ${fmtN(S.lager.tk)} Tatkraft`);
+  $('codeBtn').classList.toggle('slim', !!S.code.base);
+}
+function showRes() {
+  const x = S.code.xp;
+  sheet(`<h3>Rohstoffe</h3>
+    <h4>${IC.st} Splitterstaub · ${fmtN(S.lager.staub)}</h4>
+    <p>Bekommst du für Duelle: ein Sieg bringt je nach Stufe 10 bis 40, ein Unentschieden 5, eine Niederlage 3. Die Arena legt je Stufe 10 % drauf${S.lager.b.a ? `, zurzeit ${Math.round((arenaBonus() - 1) * 100)} %` : ''}. Bald gibt es Staub auch für Kapitel und Expeditionen.</p>
+    <h4>${IC.tk} Tatkraft · ${fmtN(S.lager.tk)}</h4>
+    <p>Kommt nur aus dem Training: 1 Tatkraft je 10 Erfahrungspunkte in GYM.LOG. Löse nach dem Training deinen Code ein.</p>
+    <p>${x ? `Seit ${new Date(x.at).toLocaleDateString('de-DE', {day: 'numeric', month: 'long'})} hast du ${fmtN(S.lager.tkSum || 0)} Tatkraft verdient.` : 'Dein nächster Code aus GYM.LOG legt den Startpunkt fest. Ab dann zählt jedes Training.'}</p>`);
+}
+
+/* Fenster eines Gebäudes */
+const BTXT = {
+  t: 'Hier öffnest du deine Splitter. Je höher das Tor steht, desto höher dürfen die anderen Gebäude stehen, und mit ihm werden neue Bauplätze frei.',
+  s: 'Das alte Stellwerk. Von oben siehst du weit über die Gleise. Bald schickst du von hier Expeditionen los, mit jeder Stufe mehr und längere.',
+  a: 'Ein Ring aus alten Schwellen auf der Brache. Jede Stufe bringt 10 % mehr Staub aus Duellen.',
+  d: 'Im alten Lokschuppen wohnen deine Schatten aus GYM.LOG. Bald gehen sie von hier mit auf Expedition.',
+  r: 'Ein Güterwagen auf dem Abstellgleis. Bald liest du hier, woher deine Karten und Schatten kommen.',
+  h: 'In der großen Halle hängen deine Heldentaten aus GYM.LOG. Bald geben sie dem Lager Boni.'
+};
+const BUSE = {a: ['Zum Duell', 'bDuel'], d: ['Schatten ansehen', 'bShw'], h: ['Heldentaten ansehen', 'bDeed']};
+function costHTML(c, r) {
+  return `<div class="cost"><span class="${S.lager.staub < c.st ? 'no' : ''}">${IC.st}${fmtN(c.st)}</span><span class="${S.lager.tk < c.tk ? 'no' : ''}">${IC.tk}${fmtN(c.tk)}</span><span>${IC.t}${fmtMin(c.min)}</span></div>`;
 }
 function openBuilding(k) {
-  if (k === 't') return openGateSheet();
-  const n = BLD.find(x => x[0] === k)[1], [txt, btn] = BTXT[k];
-  sheet(`<h3>${n}</h3><p class="bst">Stufe 1</p><p>${txt}</p>${btn ? `<button class="main" data-a="${btn[1]}">${btn[0]}</button>` : ''}<p class="soonp">Ausbauen kannst du ${k === 'a' ? 'die Arena' : k === 'r' ? 'das Archiv' : k === 's' ? 'den Späherposten' : 'die ' + n} bald.</p>`);
+  checkJobs();
+  const L = bLvl(k), j = jobOf(k), r = buildCheck(k), locked = k !== 't' && UNL[k] > S.lager.tor;
+  let h = `<h3>${BNAME[k]}</h3><p class="bst">${L ? `Stufe ${L} von 10` : 'Bauplatz'}</p><p>${BTXT[k]}</p>`;
+  if (k === 'a' && L) h += `<p class="bnote">Zurzeit +${Math.round((arenaBonus() - 1) * 100)} % Staub aus Duellen.</p>`;
+  if (k === 't') {
+    const n = S.packs.unopened;
+    h += n ? `<button class="main" data-a="gOpen">Splitter öffnen (${n})</button>` : `<p class="bnote">${S.code.base ? 'Alle Splitter sind offen. Das nächste Training in GYM.LOG bringt neue.' : 'Löse deinen ersten Code aus GYM.LOG ein, dann liegen drei Starter-Splitter im Tor.'}</p>${S.code.base ? '' : '<button class="main" data-a="gCode">Code einlösen</button>'}`;
+  }
+  if (locked) h += `<p class="bnote">${IC.lock} Frei ab Tor-Stufe ${UNL[k]}.</p>`;
+  else if (j) h += `<div class="bnext"><b>Ausbau auf Stufe ${j.to}</b><p class="bjob">${IC.ham} Fertig in <span id="bjobT" data-k="${k}">${fmtMin(leftMin(j))}</span></p></div>${PREVIEW ? `<button data-a="rush" data-b="${k}">Vorabversion: sofort fertig</button>` : ''}`;
+  else if (r.max) h += '<p class="bnote">Voll ausgebaut.</p>';
+  else {
+    let extra = '';
+    if (k === 't') {
+      const req = Object.keys(UNL).filter(b => UNL[b] <= L);
+      if (req.length) extra += `<ul class="req">${req.map(b => `<li class="${S.lager.b[b] >= L ? 'ok' : ''}">${BNAME[b]} auf Stufe ${L}<i>${S.lager.b[b] >= L ? '✓' : S.lager.b[b]}</i></li>`).join('')}</ul>`;
+      const neu = Object.keys(UNL).filter(b => UNL[b] === r.to).map(b => BNAME[b]);
+      if (neu.length) extra += `<p class="bnote">Neuer Bauplatz: ${neu.join(', ')}.</p>`;
+      if (r.to === 5) extra += '<p class="bnote">Ab Stufe 5 arbeiten zwei Baumeister gleichzeitig.</p>';
+    }
+    if (k === 'a') extra += `<p class="bnote">Danach +${Math.round((arenaBonus() - 1) * 100) + 10} % Staub aus Duellen.</p>`;
+    h += `<div class="bnext"><b>${L ? 'Ausbau' : 'Bau'} auf Stufe ${r.to}</b>${costHTML(r.c)}${extra}</div>
+      <button class="main" data-a="build" data-b="${k}"${r.ok ? '' : ' disabled'}>${L ? 'Ausbauen' : 'Bauen'}</button>${r.ok ? '' : `<p class="why">${esc(r.why)}</p>`}`;
+  }
+  if (L && BUSE[k]) h += `<button data-a="${BUSE[k][1]}">${BUSE[k][0]}</button>`;
+  if (k === 't') h += '<button data-a="odds">Wahrscheinlichkeiten</button>';
+  if (k === 't') h += `<p class="bnote">Baumeister: ${builders() - S.lager.jobs.length} von ${builders()} frei.</p>`;
+  sheet(h);
 }
+function openGateSheet() { openBuilding('t'); }
 
 /* ---------- Profil als eigener Reiter ---------- */
 function renderProf() {
@@ -3274,11 +3501,15 @@ $('shardbox').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key 
 $('scene').addEventListener('click', e => { const b = e.target.closest('.bld'); if (b) openBuilding(b.dataset.b); });
 $('tabs').addEventListener('click', e => { const b = e.target.closest('button[data-tab]'); if (b) { closeSheet(); show(b.dataset.tab); } });
 $('codeBtn').addEventListener('click', () => show('code'));
+$('resBtn').addEventListener('click', showRes);
+setInterval(() => { if (S.lager.jobs.length) { checkJobs(); updateRings(); } }, 1000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) { checkJobs(); if (view === 'lager') renderLager(); } });
 $('dLeave').addEventListener('click', () => { closeCoach(); hideMsg(); show('lager'); });
 $('dMore').addEventListener('click', duelMore);
 $('duelGo').addEventListener('click', openDuel);
 $('profBody').addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (b && ACT[b.dataset.a]) ACT[b.dataset.a](b); });
-addEventListener('resize', () => { if (view === 'lager') campLayout(); });
+addEventListener('resize', () => { fitScreen(); if (view === 'lager') campLayout(); });
+fitScreen();
 $('dAuto').addEventListener('click', () => { autoDeck(); renderDeck(); setGM('Vorschlag erstellt. Du kannst ihn frei ändern.'); });
 $('dClear').addEventListener('click', () => { S.deck.cards = []; save(); renderDeck(); });
 $('dList').addEventListener('click', deckClick);
@@ -3305,6 +3536,7 @@ addEventListener('keydown', e => { if (e.key === 'Escape') { closeSheet(); close
 new ResizeObserver(() => { if (view === 'table') layout(); }).observe(stage);
 new ResizeObserver(() => { if (view === 'duel') renderDuel(); }).observe($('dStage'));
 const retroMsg = profRetro();
+const tkStart = creditTk(); checkJobs(true); if (tkStart) save();
 if (restoreDuel()) resumeLoop(G);
 show('home');
 $('pfBtn').addEventListener('click', openProfile);
@@ -3313,13 +3545,14 @@ $('pan').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id
 const TEST = /[?&]test\b/.test(location.search);
 function afterStart() {
   if (retroMsg) retroMsg();
+  if (tkStart) toast('Aus dem Training', `+${tkStart} Tatkraft`, 'Damit baust du jetzt dein Lager aus', 'lv');
   const news = S.seenVersion !== APP_VERSION; if (news) { S.seenVersion = APP_VERSION; save(); }
   if (!S.prof.name && (!TEST || /[?&]name\b/.test(location.search))) { sheetNext = news ? showNews : null; profSetup(true); }
   else if (news) showNews();
 }
 if (TEST && !/[?&]splash\b/.test(location.search)) afterStart(); else splash(afterStart);
 if ('serviceWorker' in navigator && location.protocol === 'https:' && location.hostname.endsWith('github.io')) { try { navigator.serviceWorker.register('./sw.js').catch(() => {}); } catch (e) {} }
-if (TEST) window.__sg = {duelSnap, restoreDuel, resumeLoop, campLayout, show, get view() { return view; }, set G(v) { G = v; }, profTick, openProfile, lvlOf, ACH, closeCoach, coachOpen, DE, OPP, autoDeck, normDeck, startDuel, avail, save, setSP(v) { SP = v; }, get G() { return G; }, makePack, applyCode, decodeCode, encodeCode, dupCount, doTrade, canTrade, owned, doFrag, fragUnits, fragSurplus, fragCode, get S() { return S; }, reset() { S = def(); save(); }};
+if (TEST) window.__sg = {startBuild, checkJobs, buildCheck, creditTk, openBuilding, renderScene, fitScreen, duelSnap, restoreDuel, resumeLoop, campLayout, show, get view() { return view; }, set G(v) { G = v; }, profTick, openProfile, lvlOf, ACH, closeCoach, coachOpen, DE, OPP, autoDeck, normDeck, startDuel, avail, save, setSP(v) { SP = v; }, get G() { return G; }, makePack, applyCode, decodeCode, encodeCode, dupCount, doTrade, canTrade, owned, doFrag, fragUnits, fragSurplus, fragCode, get S() { return S; }, reset() { S = def(); save(); }};
 
 }
 </script>
