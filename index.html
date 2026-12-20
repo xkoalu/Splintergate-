@@ -752,6 +752,82 @@ html.pwa #detail{padding-top:calc(env(safe-area-inset-top,0px) + 22px)}
 .bld .bfx{position:absolute;left:50%;top:46%;width:130%;aspect-ratio:1;margin:-65% 0 0 -65%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.95),rgba(170,240,255,.65) 32%,rgba(79,214,255,.18) 62%,rgba(79,214,255,0));mix-blend-mode:screen;pointer-events:none;z-index:5;opacity:0}
 .bld .bsp{position:absolute;left:50%;top:46%;width:9px;height:9px;border-radius:50%;background:#e6fbff;box-shadow:0 0 8px 2px rgba(79,214,255,.9);pointer-events:none;z-index:6}
 .bld .bup{position:absolute;left:50%;top:18%;z-index:7;white-space:nowrap;font:700 22px/1 "Rajdhani",system-ui,sans-serif;letter-spacing:.04em;color:#ffe7b0;text-shadow:0 0 12px rgba(255,200,90,.9),0 1px 2px #000;pointer-events:none;opacity:0}
+/* 0.13.0: Expeditionen */
+#pan .exrg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#pan .exr{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:2px;min-height:86px;padding:8px 10px;overflow:hidden;text-align:left;background:#05070c}
+#pan .exr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.5}
+#pan .exr b,#pan .exr small{position:relative;text-shadow:0 1px 2px #000}
+#pan .exr b{font-size:17px}
+#pan .exr small{font-size:13px;color:#c3cad6}
+#pan .exr.on{border-color:var(--cy);box-shadow:inset 0 0 0 2px rgba(79,214,255,.55)}
+#pan .exr.on img{opacity:.85}
+#pan .exdur{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+#pan .exdur button{min-height:46px;padding:0 4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:16px}
+#pan .exdur button small{font-size:11.5px;color:var(--mute);font-weight:600}
+#pan .exdur button:disabled{opacity:.5}
+#pan .exdur .on,#pan .exsh .on{border-color:var(--cy);background:rgba(79,214,255,.16)}
+#pan .exsh{display:flex;flex-wrap:wrap;gap:6px}
+#pan .exsh button{flex:1 1 40%;min-height:50px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:3px;padding:6px 10px;border-left:3px solid var(--sc,#4fd6ff);text-align:left}
+#pan .exsh small{font-size:12.5px;color:var(--mute)}
+#pan .exsum{display:flex;justify-content:space-between;gap:8px;padding:10px 12px;border-radius:10px;background:rgba(79,214,255,.08);border:1px solid rgba(79,214,255,.25);font-size:16px;color:#c3cad6}
+#pan .exsum b{color:var(--ink)}
+#pan .exsum .ic{width:17px;height:17px;vertical-align:-3px}
+#pan .exlist{display:flex;flex-direction:column;gap:6px}
+#pan .exc{display:flex;align-items:center;gap:10px;min-height:62px;padding:5px 10px;text-align:left}
+#pan .exc .mc{position:relative;width:38px;height:53px;flex:none}
+#pan .exc span{flex:1;display:flex;flex-direction:column;gap:3px;min-width:0}
+#pan .exc b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#pan .exc small{font-size:13px;color:var(--mute);font-weight:600}
+#pan .exc i{font-style:normal;font-weight:700;color:var(--cy);width:20px;text-align:center}
+#pan .exc.on{border-color:var(--cy);background:rgba(79,214,255,.12)}
+#pan .exn{float:right;color:var(--mute);font-weight:600;font-size:14px}
+#pan .exback{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border-radius:10px;background:rgba(232,196,106,.08);border:1px solid rgba(232,196,106,.35)}
+#pan .exback small{font-size:13px;font-weight:700;color:#e8c46a;letter-spacing:.04em}
+#pan .exback p{margin:2px 0 4px;font-style:italic;color:#e3ddcd}
+#pan .exback ul.rw{margin-left:0}
+#pan .exrun{display:flex;flex-direction:column;gap:4px;padding:10px 12px;border-radius:10px;background:rgba(7,10,18,.6);border:1px solid rgba(79,214,255,.18)}
+#pan .exrun small{font-size:14px;color:var(--mute)}
+#pan .exrun button{margin-top:4px}
+#pan ul.hhl{margin:0;list-style:none;gap:5px}
+#pan ul.hhl li{font-size:15px}
+.bld .exb{position:absolute;right:8%;top:4%;z-index:4;width:30px;height:34px;display:grid;place-items:center;font:700 16px/1 "Rajdhani",system-ui,sans-serif;color:#03131c;background:var(--cy);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);pointer-events:none}
+.bld .exb[hidden]{display:none}
+.bld .exb.back{width:36px;height:41px;background:#ffd27a;animation:rdyp 1.6s ease-in-out infinite}
+.bld .exb svg{width:19px;height:19px}
+/* 0.14.0: Archiv */
+.arleave{display:none}
+body.arch-on .pfline,body.arch-on .resb,body.arch-on .codeb{display:none}
+body.arch-on .arleave{display:block}
+.arseg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:0 0 10px;flex:none}
+.arseg button{min-height:44px;padding:0 4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:16px;background:rgba(7,10,18,.85)}
+.arseg button small{font-size:11px;color:var(--mute);font-weight:600}
+.arseg button[aria-pressed="true"]{border-color:var(--cy);background:rgba(79,214,255,.16);color:var(--ink)}
+.arseg button:disabled{opacity:.55}
+#arBody .bnote{font-size:15px;color:var(--mute);margin:6px 2px 12px;text-shadow:0 1px 2px #000}
+.aro{display:flex;flex-direction:column;margin:0 0 12px;border-radius:14px;overflow:hidden;background:rgba(7,10,18,.92);border:1px solid rgba(79,214,255,.22)}
+.aro img{display:block;width:100%;aspect-ratio:16/8;object-fit:cover}
+.aro.ars img{aspect-ratio:16/10}
+.aro>div{display:flex;flex-direction:column;gap:4px;padding:10px 14px 14px}
+.aro small{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--cy)}
+.aro b{font-size:21px}
+.aro p{font:400 17px/1.5 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;color:#e3ddcd}
+.arl{display:flex;flex-direction:column;gap:6px;margin-bottom:10px}
+.arw{display:flex;align-items:center;gap:10px;min-height:62px;padding:5px 12px;text-align:left;background:rgba(7,10,18,.88)}
+.arw .mc{position:relative;width:38px;height:53px;flex:none}
+.arw span{flex:1;display:flex;flex-direction:column;gap:3px;min-width:0}
+.arw b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.arw small{font-size:13px;color:var(--mute);font-weight:600}
+.arw i{font-style:normal;font-size:13.5px;font-weight:700;color:#e8c46a;text-align:right;max-width:96px}
+.arw.op i{color:#8fe3b0}
+.arn{display:flex;flex-direction:column;gap:6px;margin-bottom:10px}
+.arn>div{display:grid;grid-template-columns:auto 1fr;column-gap:10px;row-gap:2px;padding:10px 12px;border-radius:10px;background:rgba(7,10,18,.88);border:1px solid rgba(79,214,255,.16)}
+.arn b{font-size:18px}
+.arn i{font-style:normal;font-weight:700;color:var(--cy);align-self:center;letter-spacing:.04em}
+.arn small{grid-column:1 / -1;font-size:14.5px;color:#c3cad6;line-height:1.3}
+#pan .arimg{margin:-4px auto 6px;width:min(62%,240px);aspect-ratio:600/803;border-radius:12px;overflow:hidden;border:1px solid rgba(79,214,255,.3);box-shadow:0 10px 30px rgba(0,0,0,.6)}
+#pan .arimg img{width:100%;height:100%;object-fit:cover;display:block}
+#pan .arq{font-style:italic;color:#d8d2c4}
+#pan p.arq + p{font:400 17px/1.5 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;color:#e6e0d3}
 </style>
 </head>
 <body>
@@ -767,6 +843,7 @@ html.pwa #detail{padding-top:calc(env(safe-area-inset-top,0px) + 22px)}
     <button class="back dleave" id="dLeave">‹ Lager</button>
     <button class="back kleave" id="kLeave">‹ Chronik</button>
     <button class="back bkleave" id="bkLeave">‹ Chronik</button>
+    <button class="back arleave" id="arLeave">‹ Lager</button>
     <span class="bkctl"><button class="ib" id="bkTocB" aria-label="Alle Kapitel"><svg viewBox="0 0 24 24" fill="none" stroke="#e9eef7" stroke-width="1.9" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.2" fill="#e9eef7" stroke="none"/><circle cx="4.5" cy="12" r="1.2" fill="#e9eef7" stroke="none"/><circle cx="4.5" cy="18" r="1.2" fill="#e9eef7" stroke="none"/></svg></button><button class="ib" id="bkMinus" aria-label="Schrift kleiner">A−</button><button class="ib" id="bkPlus" aria-label="Schrift größer">A+</button></span>
     <button class="ib dmore" id="dMore" aria-label="Duell-Menü"><svg viewBox="0 0 24 24" fill="#e9eef7"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button>
   </header>
@@ -780,6 +857,11 @@ html.pwa #detail{padding-top:calc(env(safe-area-inset-top,0px) + 22px)}
     <div class="kimg" id="kImg"></div>
     <div class="kbox"><div class="kdots" id="kDots"></div><small id="kSp"></small><div id="kTx"></div></div>
     <div class="bar"><button id="kBack">Zurück</button><button class="main" id="kNext">Weiter</button></div>
+  </main>
+  <main class="view" id="v-arch" hidden>
+    <div class="vhead"><h2>Archiv</h2><span class="csub" id="arSub"></span></div>
+    <div class="arseg" id="arSeg"></div>
+    <div class="chscroll" id="arBody"></div>
   </main>
   <main class="view" id="v-buch" hidden>
     <div class="bkprog"><i id="bkProg"></i></div>
@@ -892,9 +974,18 @@ html.pwa #detail{padding-top:calc(env(safe-area-inset-top,0px) + 22px)}
 <script>
 {
 'use strict';
-const APP_VERSION = '0.12.3';
+const APP_VERSION = '0.14.0';
 const PREVIEW = true; // Vorabversion: Test-Code im Menü, fällt mit 1.0.0 weg
 const NEWS = [
+  {v: '0.14.0', d: '20. Dezember 2026', t: 'Testversion', items: [
+    'Das Archiv hat jetzt Regale: Orte, Wesen, Schatten und Namen mit Aussprache. Mit jeder Stufe des Archivs kommt ein Regal dazu.',
+    'Ins Regal kommt nur, was du in der Chronik schon gesehen hast. Die ganze Geschichte eines Wesens öffnest du mit einer Seite von den Expeditionen, seltene Wesen erst mit höheren Stufen des Archivs.']},
+  {v: '0.13.0', d: '20. Dezember 2026', t: 'Testversion', items: [
+    'Expeditionen: Vom Späherposten schickst du ein Team aus bis zu drei Karten in ein Gebiet, das du aus der Chronik kennst. Es kommt immer zurück, mit Staub und manchmal einer Seite fürs Archiv. Die Karten bleiben dabei im Deck spielbar.',
+    'Je höher der Späherposten, desto mehr Teams gleichzeitig und desto längere Expeditionen. Karten aus der Familie des Gebiets zählen 20 % mehr.',
+    'Mit der Schattenhalle führt ein Schatten das Team an. Jeder Rang bringt mehr Ertrag, jede Stufe der Halle etwas mehr.',
+    'Die Heldenhalle gibt deinen Heldentaten eine Rolle im Lager: kürzere Bauzeiten, mehr Ertrag und kürzere Expeditionen, mehr Staub aus Duellen und Kapiteln, etwas mehr Tatkraft. Der Bonus wächst mit der Liga der Heldentat.',
+    'Ganz selten bringt ein Team von einer langen Expedition einen neuen Kartenrücken mit.']},
   {v: '0.12.3', d: '20. Dezember 2026', t: 'Testversion', items: [
     'Das Lager öffnet jetzt so, dass alle Gebäude vom Tor bis zur Arena ganz zu sehen sind. Den Himmel über dem Tor siehst du, wenn du nach oben scrollst.']},
   {v: '0.12.2', d: '20. Dezember 2026', t: 'Testversion', items: [
@@ -1894,7 +1985,8 @@ function def() {
     deck: {cards: [], banner: null}, duel: {tutorial: false, stats: {}}, frag: {total: 0},
     chron: {done: {}, opened: {}, lastNew: '', titles: {}, backs: {}, back: 'tor'},
     buch: {k: 0, pos: {}, fs: 2, tm: {}, paid: {}},
-    lager: {v: 1, staub: 150, tk: 0, tkSum: 0, stSum: 0, tor: 1, b: {s: 0, a: 0, d: 0, r: 0, h: 0}, jobs: [], msg: ''},
+    arch: {open: {}},
+    lager: {v: 1, staub: 150, tk: 0, tkSum: 0, stSum: 0, tor: 1, b: {s: 0, a: 0, d: 0, r: 0, h: 0}, jobs: [], msg: '', ex: [], pages: 0},
     prof: {v: 0, name: '', form: 'm', xp: 0, lv: 1, ach: {}, f: {}, n: {trade: 0}, streak: 0, best: 0}};
 }
 function migrate(s) {
@@ -1903,7 +1995,7 @@ function migrate(s) {
   for (const k in d) if (s[k] === undefined) s[k] = d[k];
   /* Ältere Stände: S-Zähler aus den bisher geöffneten Splittern ableiten */
   if (s.packs && s.packs.sinceS === undefined) s.packs.sinceS = Object.keys(s.cards || {}).some(id => CARD[id] && CARD[id].rk === 'S' && s.cards[id].n > 0) ? 0 : (s.packs.opened || 0);
-  for (const k of ['code', 'packs', 'deck', 'duel', 'prof', 'lager', 'chron', 'buch']) for (const j in d[k]) if (s[k][j] === undefined) s[k][j] = d[k][j];
+  for (const k of ['code', 'packs', 'deck', 'duel', 'prof', 'lager', 'chron', 'buch', 'arch']) for (const j in d[k]) if (s[k][j] === undefined) s[k][j] = d[k][j];
   for (const b in d.lager.b) if (!(s.lager.b[b] >= 0)) s.lager.b[b] = 0;
   if (!s.code.max || typeof s.code.max !== 'object') s.code.max = {w: 0, l: 0, h: 0};
   s.schema = 1; return s;
@@ -2020,7 +2112,7 @@ function show(v) {
   for (const e of document.querySelectorAll('main.view')) e.hidden = e.id !== 'v-' + v;
   view = v; if (TABS.includes(v)) lastTab = v;
   const B = document.body.classList;
-  B.toggle('duel-on', v === 'duel'); B.toggle('lager-on', v === 'lager'); B.toggle('notabs', v === 'duel' || v === 'table' || v === 'kap' || v === 'buch'); B.toggle('kap-on', v === 'kap'); B.toggle('buch-on', v === 'buch');
+  B.toggle('duel-on', v === 'duel'); B.toggle('lager-on', v === 'lager'); B.toggle('notabs', v === 'duel' || v === 'table' || v === 'kap' || v === 'buch' || v === 'arch'); B.toggle('kap-on', v === 'kap'); B.toggle('buch-on', v === 'buch'); B.toggle('arch-on', v === 'arch');
   $('camp').hidden = v !== 'lager';
   for (const b of document.querySelectorAll('#tabs button')) { if (b.dataset.tab === v) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); }
   if (v !== 'table') { stopFx(); }
@@ -2032,8 +2124,9 @@ function show(v) {
   if (v === 'duel') renderDuel();
   if (v === 'prof') renderProf();
   if (v === 'chronik') renderChronik();
+  if (v === 'arch') { $('arLeave').textContent = arFrom === 'chronik' ? '‹ Chronik' : '‹ Lager'; renderArch(); }
   renderTabs();
-  if (v !== 'table' && v !== 'duel' && v !== 'kap' && v !== 'buch') profTick(); else renderProfLine();
+  if (v !== 'table' && v !== 'duel' && v !== 'kap' && v !== 'buch' && v !== 'arch') profTick(); else renderProfLine();
 }
 function stackSVG() {
   const F = ['url(#hs1)', 'url(#hs2)', '#145a7a', '#0e3a52', '#1f86a8', '#5fdcff'];
@@ -3237,7 +3330,7 @@ function endDuel() {
     G.unlockMsg = !gnBefore && hardWon() ? 'Neue Stufe freigeschaltet: Gnadenlos.' : '';
     S.duel.ffa = S.duel.ffa || {}; const fs = S.duel.ffa[n] || (S.duel.ffa[n] = Array(n).fill(0)); fs[me]++;
     const top = ['gnadenlos', 'schwer', 'mittel', 'leicht'].find(l => G.op.slice(1).some(x => x.lvl === l));
-    G.stG = addStaub((place === 1 ? STW[top] || 20 : 3) * arenaBonus());
+    G.stG = addStaub((place === 1 ? STW[top] || 20 : 3) * (arenaBonus() + hhB('schultern')));
     profDuel({win: place === 1, lvl: top, margin: place === 1 ? ord[0].a - ord[1].a : 0, gn: place === 1 && G.op.slice(1).every(x => x.lvl === 'gnadenlos')});
     logAdd('duel', {mode: n, opps: G.opps.map(o => o.id), lvl: G.lvlSel || null, place, pts: ord.map(x => [x.i, x.a])}); save();
     G.result = {multi: true, place, ord};
@@ -3255,7 +3348,7 @@ function endDuel() {
   if (res === 'w' && !G.tut && (G.lvl === 'schwer' || G.lvl === 'gnadenlos')) S.duel.hardWin = true;
   G.firstTut = G.tut && !S.duel.tutorial; if (G.tut) S.duel.tutorial = true;
   G.unlockMsg = [openOpps().length > before ? `Neu freigeschaltet: ${openOpps()[before].name}.` : '', !gnBefore && hardWon() ? 'Neue Stufe freigeschaltet: Gnadenlos.' : ''].filter(Boolean).join(' ');
-  G.stG = addStaub((res === 'w' ? (G.tut ? 10 : STW[G.lvl] || 20) : res === 'd' ? 5 : 3) * arenaBonus());
+  G.stG = addStaub((res === 'w' ? (G.tut ? 10 : STW[G.lvl] || 20) : res === 'd' ? 5 : 3) * (arenaBonus() + hhB('schultern')));
   profDuel({win: res === 'w', draw: res === 'd', lvl: G.lvl, margin: a - b, gn: res === 'w' && G.lvl === 'gnadenlos'});
   logAdd('duel', {opp: G.o.id, lvl: G.lvl, a, b, res}); save();
   G.result = {a, b, res, tie};
@@ -3346,6 +3439,14 @@ Object.assign(ACT, {
   bkToc: () => openToc(), bkRetry: () => renderBook(),
   bkChron: () => { closeSheet(); show('chronik'); },
   introEnd: () => introEnd(),
+  arOpenB: () => arOpen(), arTab: b => { arTab = b.dataset.k; renderArch(); $('arBody').scrollTop = 0; }, arItem: b => arItem(b.dataset.k), arPage: b => arPage(b.dataset.k),
+  exOpen: () => exOpen(), exNewB: () => exNew(), exNewR: b => exNew(+b.dataset.r),
+  exReg: b => { EXP.r = +b.dataset.k; exBest(); exRender(); },
+  exDur: b => { EXP.d = +b.dataset.k; exRender(); },
+  exCard: b => { const id = b.dataset.k, c = EXP.cards, i = c.indexOf(id); if (i >= 0) c.splice(i, 1); else { if (c.length >= 3) c.pop(); c.push(id); } exRender(); },
+  exSh: b => { EXP.sh = b.dataset.k || null; exRender(); },
+  exBestB: () => { exBest(); exRender(); }, exSend: () => exSend(), exGet: () => exGet(),
+  exRush: b => { const x = S.lager.ex.find(y => y.id === b.dataset.k); if (x) x.end = Date.now() - 1; exCheck(true); exOpen(); },
   collect: b => { closeSheet(); if (view !== 'lager') show('lager'); setTimeout(() => collectJob(b.dataset.b), 330); },
   stTest: b => { if (!PREVIEW) return; S.lager.staub += +b.dataset.n; save(); renderRes(); showRes(); toast('Vorabversion', `+${fmtN(+b.dataset.n)} Staub`, 'Nur zum Testen', 'lv'); },
   ctSet: b => { S.prof.ct = b.dataset.k || ''; save(); renderProfLine(); openTitles(); },
@@ -3397,7 +3498,7 @@ const POS = {
 };
 const B_ST = [0, 25, 60, 100, 150, 200, 270, 340, 420, 510, 610], T_ST = [0, 0, 120, 200, 300, 400, 540, 680, 840, 1020, 1220];
 const B_MIN = [0, 10, 30, 60, 120, 240, 480, 720, 1080, 1440, 2880];
-const bCost = (k, L) => k === 't' ? {st: T_ST[L], tk: 16 * L, min: B_MIN[L]} : {st: B_ST[L], tk: 8 * L, min: B_MIN[L]};
+const bCost = (k, L) => { const min = Math.round(B_MIN[L] * (1 - hhB('brust'))); return k === 't' ? {st: T_ST[L], tk: 16 * L, min} : {st: B_ST[L], tk: 8 * L, min}; };
 const stageOf = L => L >= 8 ? 3 : L >= 4 ? 2 : 1;
 const bLvl = k => k === 't' ? S.lager.tor : S.lager.b[k];
 const jobOf = k => S.lager.jobs.find(j => j.k === k);
@@ -3424,8 +3525,9 @@ function creditTk() {
   const x = S.code.xp; if (!x) return 0;
   if (x.paid == null || x.paid < x.base) x.paid = x.base;
   const n = Math.floor((x.max - x.paid) / 10); if (n <= 0) return 0;
-  x.paid += n * 10; S.lager.tk += n; S.lager.tkSum = (S.lager.tkSum || 0) + n;
-  return n;
+  const bn = n * hhB('arme') + (S.lager.tkF || 0), add = Math.floor(bn); S.lager.tkF = Math.round((bn - add) * 1000) / 1000;
+  x.paid += n * 10; S.lager.tk += n + add; S.lager.tkSum = (S.lager.tkSum || 0) + n + add;
+  return n + add;
 }
 function addStaub(n) { n = Math.round(n); if (n > 0) { S.lager.staub += n; S.lager.stSum = (S.lager.stSum || 0) + n; } return n; }
 
@@ -3502,7 +3604,7 @@ function bldFx(el, txt, mid) {
 
 /* Szene */
 function buildScene() {
-  $('scene').innerHTML = ORDER.map(k => `<button class="bld b-${k}" data-b="${k}"><span class="shd"></span>${k === 't' ? '<span class="glow"></span>' : ''}<span class="plot"></span><img alt="" draggable="false">${k === 't' ? '<b class="cntb" id="gateCnt" hidden></b>' : ''}<span class="ring" hidden><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="18" class="rt"/><circle cx="22" cy="22" r="18" class="rp" pathLength="100"/></svg>${IC.ham}</span><span class="rdy" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#1a1205" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="lbl"></span></button>`).join('');
+  $('scene').innerHTML = ORDER.map(k => `<button class="bld b-${k}" data-b="${k}"><span class="shd"></span>${k === 't' ? '<span class="glow"></span>' : ''}<span class="plot"></span><img alt="" draggable="false">${k === 't' ? '<b class="cntb" id="gateCnt" hidden></b>' : ''}${k === 's' ? '<b class="exb" id="exCnt" hidden></b>' : ''}<span class="ring" hidden><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="18" class="rt"/><circle cx="22" cy="22" r="18" class="rp" pathLength="100"/></svg>${IC.ham}</span><span class="rdy" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#1a1205" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="lbl"></span></button>`).join('');
   renderScene();
 }
 function renderScene() {
@@ -3520,6 +3622,7 @@ function renderScene() {
   }
   updateRings();
   const n = S.packs.unopened, b = $('gateCnt'); if (b) { b.textContent = n; b.hidden = !n; }
+  const eb = $('exCnt'); if (eb) { const run = S.lager.ex.filter(x => !exReady(x)).length, bk = S.lager.ex.some(exReady); eb.hidden = !(run || bk); eb.classList.toggle('back', bk); eb.innerHTML = bk ? '<svg viewBox="0 0 20 20" fill="#1a1205"><path d="M6 2.5v15h1.8v-6h7.7l-2-3.2 2-3.3H7.8V2.5z"/></svg>' : run; }
 }
 function updateRings() {
   for (const k of ORDER) {
@@ -3552,6 +3655,7 @@ function renderLagerGM() {
   if (!S.code.base) return setGM('Willkommen im Lager. Löse oben rechts deinen ersten Code aus GYM.LOG ein, dann liegen drei Starter-Splitter im Tor.');
   if (S.lager.msg) { const m = S.lager.msg; S.lager.msg = ''; save(); return setGM(m); }
   const rd = S.lager.jobs.filter(isReady);
+  if (!rd.length && S.lager.ex.some(exReady)) return setGM(`${S.lager.ex.filter(exReady).length > 1 ? 'Deine Teams sind' : 'Dein Team ist'} zurück. Tippe auf den Späherposten.`);
   if (rd.length) return setGM(`${rd.map((j, i) => i ? BNOM[j.k].toLowerCase() : BNOM[j.k]).join(' und ')} ${rd.length > 1 ? 'sind' : 'ist'} fertig. Tippe auf dem Parkplatz darauf, um den Ausbau abzuschließen.`);
   if (n) return setGM(n === 1 ? 'Ein Splitter liegt im Tor bereit.' : `${NUM[n] || n} Splitter liegen im Tor bereit.`);
   if (G && !G.over) return setGM('Ein Duell wartet auf dich. Unter Duell geht es weiter.');
@@ -3563,7 +3667,7 @@ function renderLagerGM() {
 function renderLager() { renderScene(); requestAnimationFrame(campLayout); renderLagerGM(); }
 function renderTabs() {
   const n = S.packs.unopened, b = $('tabBadge');
-  const rdy = S.lager.jobs.some(isReady);
+  const rdy = S.lager.jobs.some(isReady) || S.lager.ex.some(exReady);
   b.textContent = n || ''; b.classList.toggle('dot', !n && rdy); b.hidden = !(n || rdy) || view === 'lager';
   $('tabDuel').hidden = !(G && !G.over) || view === 'deck';
   const kn = nextKap(), ks = kapState(kn); $('tabChron').hidden = view === 'chronik' || view === 'kap' || !(ks.s === 'open' && !S.chron.opened[kn]);
@@ -3578,7 +3682,7 @@ function showRes() {
   const x = S.code.xp;
   sheet(`<h3>Rohstoffe</h3>
     <h4>${IC.st} Splitterstaub · ${fmtN(S.lager.staub)}</h4>
-    <p>Bekommst du für Duelle: ein Sieg bringt je nach Stufe 10 bis 40, ein Unentschieden 5, eine Niederlage 3. Die Arena legt je Stufe 10 % drauf${S.lager.b.a ? `, zurzeit ${Math.round((arenaBonus() - 1) * 100)} %` : ''}. Dazu gibt es Staub für jedes geschaffte Kapitel der Chronik, bald auch für Expeditionen.</p>${PREVIEW ? '<button data-a="stTest" data-n="500">Vorabversion: +500 Staub</button><button data-a="stTest" data-n="5000">Vorabversion: +5.000 Staub</button>' : ''}
+    <p>Bekommst du für Duelle: ein Sieg bringt je nach Stufe 10 bis 40, ein Unentschieden 5, eine Niederlage 3. Die Arena legt je Stufe 10 % drauf${S.lager.b.a ? `, zurzeit ${Math.round((arenaBonus() - 1) * 100)} %` : ''}. Dazu gibt es Staub für jedes geschaffte Kapitel der Chronik und für Expeditionen vom Späherposten.</p>${PREVIEW ? '<button data-a="stTest" data-n="500">Vorabversion: +500 Staub</button><button data-a="stTest" data-n="5000">Vorabversion: +5.000 Staub</button>' : ''}
     <h4>${IC.tk} Tatkraft · ${fmtN(S.lager.tk)}</h4>
     <p>Kommt nur aus dem Training: 1 Tatkraft je 10 Erfahrungspunkte in GYM.LOG. Löse nach dem Training deinen Code ein.</p>
     <p>${x ? `Seit ${new Date(x.at).toLocaleDateString('de-DE', {day: 'numeric', month: 'long'})} hast du ${fmtN(S.lager.tkSum || 0)} Tatkraft verdient.` : 'Dein nächster Code aus GYM.LOG legt den Startpunkt fest. Ab dann zählt jedes Training.'}</p>`);
@@ -3587,13 +3691,13 @@ function showRes() {
 /* Fenster eines Gebäudes */
 const BTXT = {
   t: 'Hier öffnest du deine Splitter. Je höher das Tor steht, desto höher dürfen die anderen Gebäude stehen, und mit ihm werden neue Bauplätze frei.',
-  s: 'Das alte Stellwerk. Von oben siehst du weit über die Gleise. Bald schickst du von hier Expeditionen los, mit jeder Stufe mehr und längere.',
+  s: 'Das alte Stellwerk. Von oben siehst du weit über die Gleise. Von hier schickst du Teams aus deinen Karten in die Gebiete drüben, ab Stufe 4 zwei gleichzeitig, ab Stufe 8 drei.',
   a: 'Ein Ring aus alten Schwellen auf der Brache. Jede Stufe bringt 10 % mehr Staub aus Duellen.',
-  d: 'Im alten Lokschuppen wohnen deine Schatten aus GYM.LOG. Erst wenn die Halle steht, dürfen sie mit ins Deck. Bald gehen sie von hier auch mit auf Expedition.',
-  r: 'Ein Güterwagen auf dem Abstellgleis, innen voller Regale. Hier steht Vevra, der Roman zur Chronik: Jedes Kapitel, das du zum ersten Mal zu Ende liest, bringt 5 Staub je Stufe. Bald liest du hier auch, woher deine Karten und Schatten kommen.',
-  h: 'In der großen Halle hängen deine Heldentaten aus GYM.LOG. Erst wenn sie steht, kommen deine Banner mit ins Duell. Bald geben sie dem Lager auch Boni.'
+  d: 'Im alten Lokschuppen wohnen deine Schatten aus GYM.LOG. Erst wenn die Halle steht, dürfen sie mit ins Deck. Von hier führen sie Expeditionen an: Jeder Rang bringt mehr Ertrag, jede Stufe der Halle etwas mehr.',
+  r: 'Ein Güterwagen auf dem Abstellgleis, innen voller Regale. Hier steht Vevra, der Roman zur Chronik: Jedes Kapitel, das du zum ersten Mal zu Ende liest, bringt 5 Staub je Stufe. In den Regalen sammelt sich, was du drüben gesehen hast: Orte, Wesen, Schatten und Namen, ab jeder Stufe ein Regal mehr.',
+  h: 'In der großen Halle hängen deine Heldentaten aus GYM.LOG. Steht sie, kommen deine Banner mit ins Duell, und jede Heldentat gibt dem Lager einen Bonus, der mit ihrer Liga wächst.'
 };
-const BUSE = {r: ['Vevra lesen', 'bkOpen'], a: ['Zum Duell', 'bDuel'], d: ['Schatten ansehen', 'bShw'], h: ['Heldentaten ansehen', 'bDeed']};
+const BUSE = {s: ['Expeditionen', 'exOpen'], r: ['Vevra lesen', 'bkOpen'], a: ['Zum Duell', 'bDuel'], d: ['Schatten ansehen', 'bShw'], h: ['Heldentaten ansehen', 'bDeed']};
 function costHTML(c, r) {
   return `<div class="cost"><span class="${S.lager.staub < c.st ? 'no' : ''}">${IC.st}${fmtN(c.st)}</span><span class="${S.lager.tk < c.tk ? 'no' : ''}">${IC.tk}${fmtN(c.tk)}</span><span>${IC.t}${fmtMin(c.min)}</span></div>`;
 }
@@ -3602,7 +3706,10 @@ function openBuilding(k) {
   const L = bLvl(k), j = jobOf(k), r = buildCheck(k), locked = k !== 't' && UNL[k] > S.lager.tor;
   let h = `<h3>${BNAME[k]}</h3><p class="bst">${L ? `Stufe ${L} von 10` : 'Bauplatz'}</p><p>${BTXT[k]}</p>`;
   if (k === 'a' && L) h += `<p class="bnote">Zurzeit +${Math.round((arenaBonus() - 1) * 100)} % Staub aus Duellen.</p>`;
-  if (k === 'r' && L) h += `<p class="bnote">Zurzeit ${bookStaub()} Staub je Kapitel, das du zum ersten Mal zu Ende liest.</p>`;
+  if (k === 'r' && L) h += `<p class="bnote">Zurzeit ${bookStaub()} Staub je Kapitel, das du zum ersten Mal zu Ende liest. Seiten fürs Archiv: ${S.lager.pages || 0}.</p><button data-a="arOpenB">Regale ansehen</button>`;
+  if (k === 's' && L) { const run = S.lager.ex.length; h += `<p class="bnote">${run ? `${run} von ${exSlots()} Teams unterwegs.` : `Bis zu ${exSlots() === 1 ? 'einem Team' : exSlots() + ' Teams'} gleichzeitig, längste Dauer ${fmtMin(EXD.filter(x => x.L <= L).pop().m)}.`}</p>`; }
+  if (k === 'd' && L) h += `<p class="bnote">Als Anführer bringt ein Schatten zurzeit +${(Math.round((.02 + .003 * L) * 1000) / 10).toLocaleString('de-DE')} % je Rang. Gleichzeitig unterwegs: ${shSlots() === 1 ? 'ein Schatten' : shSlots() + ' Schatten'}.</p>`;
+  if (k === 'h' && L) h += `<h4>Boni im Lager</h4><ul class="hhl">${hhList()}</ul><p class="bnote">Die Halle lässt Heldentaten bis zur ${LIGA[hhCap()][0]}-Liga wirken${hhCap() < 6 ? `, ab Stufe ${2 * hhCap()} bis ${LIGA[hhCap() + 1][0]}` : ''}.</p>`;
   if (k === 't') {
     const n = S.packs.unopened;
     h += n ? `<button class="main" data-a="gOpen">Splitter öffnen (${n})</button>` : `<p class="bnote">${S.code.base ? 'Alle Splitter sind offen. Das nächste Training in GYM.LOG bringt neue.' : 'Löse deinen ersten Code aus GYM.LOG ein, dann liegen drei Starter-Splitter im Tor.'}</p>${S.code.base ? '' : '<button class="main" data-a="gCode">Code einlösen</button>'}`;
@@ -3732,7 +3839,7 @@ const KCFG = {
 const CTITLE = {waechter: ['Wächter', 'Wächterin']};
 const ctName = k => CTITLE[k] ? CTITLE[k][S.prof.form === 'w' ? 1 : 0] : '';
 const dispTitle = n => S.prof.ct && S.chron.titles[S.prof.ct] ? ctName(S.prof.ct) : titleAt(n);
-const BACKS = {tor: 'Tor', laterne: 'Laterne', stellwerk: 'Stellwerk'};
+const BACKS = {tor: 'Tor', laterne: 'Laterne', stellwerk: 'Stellwerk', faehrte: 'Fährte'};
 const curBack = () => S.chron && BACKS[S.chron.back] && (S.chron.back === 'tor' || S.chron.backs[S.chron.back]) ? S.chron.back : 'tor';
 const REG = [
   {i: 1, n: 'Kobold-Tiefen', x: 23, y: 88, ch: 1, d: 'Höhlen voller Kerzen, Stege und Seile über der Tiefe. Hier wohnen die Kobolde der Tiefe.'},
@@ -3821,7 +3928,7 @@ function startStory(n) {
 function completeChapter(n) {
   if (S.chron.done[n]) return null;
   S.chron.done[n] = Date.now(); const c = KCFG[n] || {};
-  const rw = {st: addStaub(KSTAUB(n))};
+  const rw = {st: addStaub(KSTAUB(n) * (1 + hhB('bauch')))};
   if (c.title && !S.chron.titles[c.title]) { S.chron.titles[c.title] = Date.now(); rw.title = c.title; S.prof.ct = c.title; }
   if (c.back && !S.chron.backs[c.back]) { S.chron.backs[c.back] = Date.now(); rw.back = c.back; }
   gainXP(20); save(); return rw;
@@ -3895,7 +4002,7 @@ function renderChronik() {
 }
 function openRegion(i) {
   const r = REG.find(x => x.i === i); if (!r || !regOpen(r)) return;
-  sheet(`<h3>${esc(r.n)}</h3><img class="regimg" src="ch-0${r.i}.jpg" alt=""><p>${esc(r.d)}</p><p class="bnote">Bald schickst du vom Späherposten aus Expeditionen hierher.</p>`);
+  sheet(`<h3>${esc(r.n)}</h3><img class="regimg" src="ch-0${r.i}.jpg" alt=""><p>${esc(r.d)}</p>${S.lager.b.s ? `<button class="main" data-a="exNewR" data-r="${r.i}">Expedition hierher</button>` : '<p class="bnote">Mit dem Späherposten im Lager schickst du Teams hierher.</p>'}`);
 }
 
 /* Kapitel lesen */
@@ -3956,6 +4063,7 @@ function openBacks() {
 function backMotif(k, u) {
   const hex = `<path d="${hexp(150,205,74)}" fill="#06101a" stroke="#4fd6ff" stroke-width="1.6"/><path d="${hexp(150,205,63)}" fill="none" stroke="#4fd6ff" stroke-opacity=".4" stroke-width=".8"/>`;
   if (k === 'laterne') return `<g filter="url(#gc${u})">${hex}<path d="M150,140 V150 M136,158 H164 L158,150 H142 Z M130,158 H170 V226 Q170,232 164,232 H136 Q130,232 130,226 Z M124,238 H176 M137,158 V232 M163,158 V232" fill="#071624" stroke="#4fd6ff" stroke-width="1.5" stroke-linejoin="round"/></g><ellipse cx="150" cy="196" rx="13" ry="22" fill="url(#po${u})" opacity=".95"/>`;
+  if (k === 'faehrte') { const paw = (x, y, r) => `<g transform="translate(${x} ${y}) rotate(${r})"><ellipse cx="0" cy="6" rx="9" ry="8"/><ellipse cx="-10" cy="-6" rx="3.6" ry="4.8"/><ellipse cx="-3.6" cy="-11.5" rx="3.6" ry="4.8"/><ellipse cx="3.6" cy="-11.5" rx="3.6" ry="4.8"/><ellipse cx="10" cy="-6" rx="3.6" ry="4.8"/></g>`; return `<g filter="url(#gc${u})">${hex}<g fill="#071624" stroke="#4fd6ff" stroke-width="1.4">${paw(130, 246, -16)}${paw(166, 208, -16)}${paw(136, 168, -16)}</g></g><ellipse cx="166" cy="210" rx="15" ry="14" fill="url(#po${u})" opacity=".75"/>`; }
   if (k === 'stellwerk') return `<g filter="url(#gc${u})">${hex}<path d="M112,176 L150,150 L188,176 Z M118,176 H182 V206 H118 Z M126,206 V252 H174 V206 M140,176 V206 M160,176 V206 M118,191 H182 M144,252 V230 H156 V252" fill="#071624" stroke="#4fd6ff" stroke-width="1.5" stroke-linejoin="round"/></g><rect x="141" y="177" width="18" height="13" fill="url(#po${u})" opacity=".95"/>`;
   return `<g filter="url(#gc${u})">${hex}<path d="M118,251 V201 Q118,165 150,153 Q182,165 182,201 V251" fill="#071624" stroke="#4fd6ff" stroke-width="1.5"/></g><ellipse cx="150" cy="215" rx="26" ry="34" fill="url(#po${u})" opacity=".95"/>`;
 }
@@ -4128,11 +4236,222 @@ function bookPay(n) {
   toast('Archiv', `+${st} Staub`, `Kapitel ${n} zu Ende gelesen`, 'lv');
 }
 
+
+/* ---------- 0.13.0: Expeditionen, Schatten als Anführer, Heldenhalle-Boni ---------- */
+const EXD = [{m: 15, st: 2, L: 1, pg: .05, bk: 0}, {m: 60, st: 6, L: 1, pg: .15, bk: 0}, {m: 240, st: 16, L: 3, pg: .4, bk: .03}, {m: 480, st: 27, L: 6, pg: .7, bk: .08}];
+const EXFAM = {1: 'kob', 2: 'wld', 3: 'stn', 4: 'tor', 5: 'frs', 6: 'gft', 7: 'tor', 8: 'glt'};
+const EXREG = {1: .85, 2: .95, 3: 1.05, 4: 1.15, 5: 1.25, 6: 1.35, 7: 1.45, 8: 1.55};
+const EXTXT = {
+  1: [['läuft', 'über wacklige Stege, vorbei an Kerzen, die nie ausgehen, bis in eine Nische voller Staub.'],
+      ['hört', 'Ratten unter den Stegen tuscheln, nimmt lieber den langen Weg zurück und bringt volle Taschen mit.'],
+      ['kommt', 'mit Wachs an den Stiefeln zurück, die Taschen voller Staub aus den Ritzen der Höhle.'],
+      ['entdeckt', 'eine vergessene Kiste der Kobolde, darin nur Löffel, Kerzenstummel und eine Handvoll Staub.']],
+  2: [['findet', 'unter den leuchtenden Pilzen eine Lichtung, auf der Staub wie Blütenstaub in der Luft hängt.'],
+      ['folgt', 'einer Fährte durch das Unterholz, die nach Harz riecht, bis zu einem hohlen Baum voller Staub.'],
+      ['hat', 'einen Dornhasen im Schlepptau, der erst am Waldrand zwischen den Wurzeln verschwindet.'],
+      ['geht', 'durch einen stillen Wald, in dem nur die alten Bäume knarren, als würden sie zusehen.']],
+  3: [['kratzt', 'den Staub aus den Fugen zwischen den Säulen des Tempels, bis die Taschen schwer sind.'],
+      ['weicht', 'einem Kiesel aus, der nach den Knöcheln schnappt, dahinter sammelt es in Ruhe.'],
+      ['steigt', 'eine Treppe hinauf, die ins Nichts führt, oben wartet ein Spalt voller Staub.'],
+      ['sieht', 'die Zeichen im Fels kurz aufglühen, als es vorbeigeht, danach werden sie wieder grau.']],
+  4: [['hört', 'in der Säulenhalle jeden Schritt doppelt hallen, am Fuß des leuchtenden Bogens liegt feiner Staub.'],
+      ['geht', 'an einem Torherrn vorbei, der reglos am Ende der Halle steht und es ziehen lässt.'],
+      ['findet', 'zwischen zwei Säulen einen Schlüssel aus Stein, der zerfällt, sobald das Licht ihn trifft.'],
+      ['lauscht', 'dem Summen des Bogens in der leeren Halle, auf dem Boden liegt Staub wie frischer Schnee.']],
+  0: [['kehrt', 'aus der Ferne zurück, müde, aber mit vollen Taschen.'],
+      ['findet', 'Spuren von etwas Großem, kehrt lieber um und bringt trotzdem Staub mit.']]
+};
+const HH = {brust: .02, ruecken: .03, beine: .03, schultern: .05, arme: .02, bauch: .03};
+const HHT = {brust: 'Bauzeit', ruecken: 'Ertrag aus Expeditionen', beine: 'Dauer von Expeditionen', schultern: 'Staub aus Duellen', arme: 'Tatkraft', bauch: 'Staub aus Kapiteln'};
+const hhCap = () => { const L = S.lager.b.h || 0; return L ? Math.min(6, 1 + Math.floor(L / 2)) : 0; };
+const hhB = g => { const st = S.deeds && S.deeds[g]; return st ? HH[g] * Math.min(st.g || 0, hhCap()) : 0; };
+const exSlots = () => { const L = S.lager.b.s || 0; return L >= 8 ? 3 : L >= 4 ? 2 : L >= 1 ? 1 : 0; };
+const shSlots = () => { const L = S.lager.b.d || 0; return L >= 8 ? 3 : L >= 4 ? 2 : L >= 1 ? 1 : 0; };
+const shBonus = rank => rank * (.02 + .003 * (S.lager.b.d || 0));
+const exReady = x => x.end <= Date.now();
+const exRegs = () => REG.filter(regOpen);
+const exUsedCards = skip => { const u = {}; for (const x of S.lager.ex) if (x !== skip) for (const id of x.cards) u[id] = (u[id] || 0) + 1; return u; };
+const exUsedSh = () => S.lager.ex.map(x => x.sh).filter(Boolean);
+function exCards(r) {
+  const u = exUsedCards(), fam = EXFAM[r], L = [];
+  for (const c of ALL) if (owned(c.id)) { const C = DE.CARDS[c.id], free = S.cards[c.id].n - (u[c.id] || 0); if (free > 0) L.push({id: c.id, st: C.st, fit: C.fam === fam, eff: C.st * (C.fam === fam ? 1.2 : 1)}); }
+  return L.sort((a, b) => b.eff - a.eff || b.st - a.st);
+}
+function exShadows() {
+  if (!shOK()) return [];
+  const used = exUsedSh();
+  return SHW.filter(x => S.shadows[x.gid] && !used.includes(x.gid)).map(x => ({gid: x.gid, name: x.name, rank: S.shadows[x.gid].rank, col: x.col})).sort((a, b) => b.rank - a.rank);
+}
+function exCalc(d) {
+  const fam = EXFAM[d.r]; let st = 0;
+  for (const id of d.cards) { const C = DE.CARDS[id]; st += C.st * (C.fam === fam ? 1.2 : 1); }
+  const D = EXD[d.d], sh = d.sh && S.shadows[d.sh] ? shBonus(S.shadows[d.sh].rank) : 0;
+  const f = Math.max(.6, Math.min(1.6, .5 + st / 24));
+  return {str: Math.round(st), staub: Math.max(1, Math.round(D.st * f * (EXREG[d.r] || 1) * (1 + sh) * (1 + hhB('ruecken')))), min: Math.max(5, Math.round(D.m * (1 - hhB('beine'))))};
+}
+let EXP = null;
+function exNew(r) {
+  const regs = exRegs();
+  if (!regs.length) return sheet('<h3>Expedition</h3><p>Noch kennst du kein Gebiet drüben. Lies das erste Kapitel der Chronik.</p>');
+  r = regs.some(x => x.i === r) ? r : (EXP && regs.some(x => x.i === EXP.r) ? EXP.r : regs[regs.length - 1].i);
+  EXP = {r, d: EXP ? EXP.d : 1, cards: [], sh: null};
+  exBest(); exRender(true);
+}
+function exBest() {
+  EXP.cards = exCards(EXP.r).slice(0, 3).map(x => x.id);
+  const sh = exShadows(); EXP.sh = shSlots() > exUsedSh().length && sh.length ? sh[0].gid : null;
+}
+function exRender(top) {
+  const p = $('pan'), keep = p.scrollTop, D = EXP, calc = exCalc(D), regs = exRegs(), sL = S.lager.b.s || 0;
+  const reg = regs.map(x => `<button class="exr${x.i === D.r ? ' on' : ''}" data-a="exReg" data-k="${x.i}"><img src="ch-0${x.i}.jpg" alt=""><b>${esc(x.n)}</b><small>${DE.FAMN[EXFAM[x.i]] || ''}</small></button>`).join('');
+  const dur = EXD.map((x, i) => sL >= x.L ? `<button class="${i === D.d ? 'on' : ''}" data-a="exDur" data-k="${i}">${fmtMin(x.m)}</button>` : `<button disabled>${fmtMin(x.m)}<small>ab Stufe ${x.L}</small></button>`).join('');
+  const cards = exCards(D.r), shs = exShadows(), shFree = shSlots() > exUsedSh().length;
+  const crow = x => { const C = DE.CARDS[x.id], on = D.cards.includes(x.id); return `<button class="exc${on ? ' on' : ''}" data-a="exCard" data-k="${x.id}">${miniHTML(C, '', 'position:relative')}<span><b>${esc(C.name)}</b><small>Stärke ${C.st}${x.fit ? ' · passt zum Gebiet, +20 %' : ''}</small></span><i>${on ? '✓' : ''}</i></button>`; };
+  let sh = '';
+  if (!shOK()) sh = `<p class="bnote">Mit der Schattenhalle führt ein Schatten das Team an und bringt mehr Ertrag.</p>`;
+  else if (!Object.keys(S.shadows).length) sh = '<p class="bnote">Noch hast du keinen Schatten aus GYM.LOG.</p>';
+  else if (!shFree && !D.sh) sh = `<p class="bnote">Alle Schatten, die die Halle gerade schicken kann, sind unterwegs.${(S.lager.b.d || 0) < 8 ? ` Ab Stufe ${(S.lager.b.d || 0) < 4 ? 4 : 8} der Schattenhalle geht einer mehr.` : ''}</p>`;
+  else sh = `<div class="exsh">${shs.map(x => `<button class="${D.sh === x.gid ? 'on' : ''}" data-a="exSh" data-k="${x.gid}" style="--sc:${x.col}"><b>${esc(x.name)}</b><small>${SRANK[x.rank - 1]} · +${Math.round(shBonus(x.rank) * 100)} %</small></button>`).join('')}<button class="${!D.sh ? 'on' : ''}" data-a="exSh" data-k="">Ohne</button></div>`;
+  sheet(`<h3>Neue Expedition</h3>
+    <h4>Gebiet</h4><div class="exrg">${reg}</div>
+    <h4>Dauer</h4><div class="exdur">${dur}</div>
+    <h4>Anführer</h4>${sh}
+    <h4>Team <span class="exn">${D.cards.length} von 3</span></h4>
+    <div class="exsum"><span>Stärke <b>${calc.str}</b></span><span>${IC.st} <b>etwa ${calc.staub}</b></span><span>${IC.t} <b>${fmtMin(calc.min)}</b></span></div>
+    <button class="main" data-a="exSend"${D.cards.length ? '' : ' disabled'}>Losschicken</button>
+    <button data-a="exBestB">Bestes Team</button>
+    <div class="exlist">${cards.length ? cards.map(crow).join('') : '<p class="bnote">Alle deine Karten sind schon unterwegs. Öffne neue Splitter, oder warte, bis ein Team zurück ist.</p>'}</div>
+    <p class="bnote">Die Karten bleiben im Deck spielbar, auch während sie unterwegs sind. Jede Expedition kommt zurück.</p>`, 'Zurück');
+  $('pan').querySelector('.close-s').dataset.a = 'exOpen';
+  if (!top) p.scrollTop = keep;
+}
+function exSend() {
+  const D = EXP; if (!D || !D.cards.length || S.lager.ex.length >= exSlots()) return;
+  const c = exCalc(D), E = EXD[D.d], now = Date.now(), R = Math.random;
+  const back = !S.chron.backs.faehrte && R() < E.bk ? 'faehrte' : null;
+  const txt = EXTXT[D.r] || EXTXT[0], t = Math.floor(R() * txt.length);
+  S.lager.ex.push({id: newId(), r: D.r, d: D.d, start: now, end: now + c.min * 60000, cards: D.cards.slice(), sh: D.sh, str: c.str, staub: c.staub, page: R() < E.pg ? 1 : 0, back, t});
+  S.lager.exN = (S.lager.exN || 0) + 1; logAdd('expedition', {r: D.r, d: E.m}); save();
+  closeSheet(); EXP = null;
+  if (view === 'lager') { renderScene(); setGM(`Dein Team ist unterwegs: ${REG.find(x => x.i === D.r).n}, zurück in ${fmtMin(c.min)}.`); }
+}
+function exLine(x) {
+  const T = (EXTXT[x.r] || EXTXT[0])[x.t || 0] || EXTXT[0][0], s = x.sh && SBY[x.sh];
+  return s ? `Mit ${s.name} an der Spitze ${T[0]} dein Team ${T[1]}` : `Dein Team ${T[0]} ${T[1]}`;
+}
+function exOpen() {
+  exCheck(true);
+  const back = S.lager.ex.filter(exReady), run = S.lager.ex.filter(x => !exReady(x)), n = exSlots(), sL = S.lager.b.s || 0;
+  let h = '<h3>Expeditionen</h3>';
+  if (!sL) return sheet(h + '<p>Baue zuerst den Späherposten im Lager.</p>');
+  if (back.length) {
+    h += back.map(x => `<div class="exback"><small>${esc(REG.find(r => r.i === x.r).n)} · ${fmtMin(EXD[x.d].m)}</small><p>${esc(exLine(x))}</p><ul class="rw"><li>${IC.st} <b>+${x.staub} Staub</b></li>${x.page ? '<li>Eine Seite fürs Archiv</li>' : ''}${x.back ? '<li><b>Neuer Kartenrücken: Fährte</b>. Auswählen kannst du ihn im Profil.</li>' : ''}</ul></div>`).join('');
+    h += `<button class="main" data-a="exGet">${back.length > 1 ? 'Alles abholen' : 'Abholen'}</button>`;
+  }
+  for (const x of run) h += `<div class="exrun"><b>${esc(REG.find(r => r.i === x.r).n)}</b><small>${x.cards.length} Karten${x.sh ? ` · ${esc(SBY[x.sh].name)}` : ''} · zurück in <span class="exT" data-id="${x.id}">${fmtMin((x.end - Date.now()) / 60000)}</span></small>${PREVIEW ? `<button data-a="exRush" data-k="${x.id}">Vorabversion: sofort zurück</button>` : ''}</div>`;
+  if (S.lager.ex.length < n) h += `<button${back.length ? '' : ' class="main"'} data-a="exNewB">Neue Expedition</button>`;
+  else if (!back.length) h += `<p class="bnote">${n === 1 ? 'Dein Team ist unterwegs.' : 'Alle Teams sind unterwegs.'}${sL < 8 ? ` Ab Stufe ${sL < 4 ? 4 : 8} des Späherpostens geht ein Team mehr.` : ''}</p>`;
+  h += `<p class="bnote">Seiten fürs Archiv: ${S.lager.pages || 0}. Im Archiv öffnet jede Seite die Geschichte eines Wesens.</p>`;
+  sheet(h);
+}
+function exGet() {
+  const back = S.lager.ex.filter(exReady); if (!back.length) return;
+  let st = 0, pg = 0;
+  for (const x of back) {
+    st += addStaub(x.staub); pg += x.page;
+    if (x.back && !S.chron.backs[x.back]) S.chron.backs[x.back] = Date.now();
+    S.lager.ex.splice(S.lager.ex.indexOf(x), 1);
+  }
+  S.lager.pages = (S.lager.pages || 0) + pg; save(); renderRes(); renderScene(); renderTabs();
+  toast('Expedition', `+${st} Staub`, pg ? (pg === 1 ? 'und eine Seite fürs Archiv' : `und ${pg} Seiten fürs Archiv`) : 'Schick das Team gleich wieder los', 'lv');
+  exOpen();
+}
+function exCheck(quiet) {
+  const fin = S.lager.ex.filter(x => exReady(x) && !x.rdy);
+  if (!fin.length) return 0;
+  for (const x of fin) x.rdy = 1;
+  save(); renderTabs();
+  if (view === 'lager') { renderScene(); setGM(`${S.lager.ex.filter(exReady).length > 1 ? 'Deine Teams sind' : 'Dein Team ist'} zurück. Tippe auf den Späherposten.`); }
+  else if (!quiet) toast('Expedition zurück', REG.find(r => r.i === fin[0].r).n, 'Tippe im Lager auf den Späherposten', 'lv');
+  return fin.length;
+}
+function exTick() {
+  if (!S.lager.ex.length) return;
+  exCheck();
+  for (const e of document.querySelectorAll('.exT')) { const x = S.lager.ex.find(y => y.id === e.dataset.id); if (x) e.textContent = exReady(x) ? 'jetzt' : fmtMin((x.end - Date.now()) / 60000); }
+}
+function hhList() {
+  const cap = hhCap();
+  return DEEDS.map(d => { const st = S.deeds[d.g], g = st ? st.g || 0 : 0, b = hhB(d.g);
+    return `<li><b>${d.name}</b>${st ? ` · ${LIGA[g][0]}` : ''}: ${b ? `${d.g === 'brust' || d.g === 'beine' ? '−' : '+'}${Math.round(b * 100)} % ${HHT[d.g]}` : st ? `noch kein Bonus` : 'noch keine Heldentat'}${st && g > cap ? ` (wirkt bis ${LIGA[cap][0]})` : ''}</li>`; }).join('');
+}
+
+
+/* ---------- 0.14.0: Regale im Archiv ---------- */
+const ARD = {"orte": {"1": "Unter der Kehrseite liegt ein Gewirr aus Höhlen, Stegen und Seilen über einer Tiefe, deren Boden noch niemand gesehen hat. Überall brennen Kerzen, die nie kürzer werden, in Nischen, auf Helmen, auf den Köpfen der Kobolde. Von hier kommen die Kerzenkobolde mit ihren Rattenreitern und Schamanen, hierhin schleppen sie alles, was sie erbeuten.", "2": "Ein Wald aus uralten Bäumen, der sich bewegt, wenn niemand hinsieht. Nachts leuchten die Pilze zwischen den Wurzeln, es riecht nach Harz, Moos und nasser Erde. Hier leben Dornhasen, Nebelfüchse und Rindendachse, irgendwo zwischen den Stämmen wandert Vetrlidi mit seinem eigenen kleinen Wald auf dem Rücken.", "3": "Ein alter Steinbruch, in dessen Fels ein Tempel gehauen ist, halb verfallen, mit Treppen, die ins Nichts führen. Die Wesen hier sind aus Stein: Kiesel mit Zähnen, Igel aus Bergkristall, Golems mit glühenden Zeichen auf der Brust. Sie bewachen den Tempel, auch wenn keiner von ihnen mehr weiß, was darin liegt.", "4": "Eine Ebene aus Stein unter einem Himmel ohne Sterne, über die gelbe Lichter wandern wie Glühwürmchen. An ihrem Ende steht eine Halle aus Säulen mit einem leuchtenden Bogen, von der aus die Torherren über die Tore wachen. Durch die Brust von Portarius hast du zum ersten Mal auf diese Seite gesehen."}, "wesen": [["k1-01", 2, "Kerzenkobolde kommen in Banden, mit Blechhelmen, Löffeln und Säcken. Die Flamme auf ihrem Kopf verrät, wohin sie springen: Neigt sie sich, folgt der Kobold einen Atemzug später."], ["k1-10", 4, "Der Torbrecher schwingt eine Tür als Keule, im Gefolge eine ganze Bande Kleiner. In der Nacht, in der er dich auf den Asphalt schickte, stieg zum ersten Mal die Säule aus Rauch aus deinem Schatten."], ["k1-04", 6, "Der Kobold hält die Lanze mit der Gabelspitze, die Ratte kennt den Weg. Zwei von ihnen waren die ersten Gegner, gegen die du ohne einen Kratzer bestanden hast."], ["k1-02", 7, "Dornhasen kommen nie allein und selten von vorn. An ihren Ohren erkennst du den Sprung, bevor er kommt, in einer langen Nacht hast du sieben von ihnen durch die Kleingärten gejagt."], ["k1-05", 7, "Der Nebelfuchs lockt, statt zu kämpfen, er führt dich so weit fort, bis hinter deinem Rücken etwas anderes durchkommt. Seitdem weißt du, dass ein Wächter nicht jedem hinterherläuft."], ["k1-08", 8, "Der Rindendachs gräbt sich durch Asphalt, als wäre es Waldboden, hinter ihm kommt meist ein Schwarm Dornhasen. Mit ihm begann die Nacht, in der Erythor dir zum ersten Mal gehorchte."], ["k1-11", 9, "Ein Wisent aus dem Wildwald, der den Kopf senkt und auf das Erste losgeht, was er sieht. Gegen acht Klingen hatte er keine Chance mehr, daran hast du gemerkt, wie weit du gekommen warst."], ["k1-14", 9, "Ein uralter Bär, groß wie ein Lieferwagen, mit einem kleinen Wald auf dem Rücken. Er kämpft nicht, er spricht durch das Ziehen unter dem Brustbein, Vela kennt seinen Namen."], ["k2-01", 10, "Kleine Dinger mit Eiszapfennasen, die als Erste aus dem Tor im Osten kamen. Léon lobt bis heute ihr Aussehen, als hätte sie jemand für ein Spiel entworfen."], ["k2-04", 10, "Eine Krähe, die Frost hinter sich herzieht wie einen Schleier. Wo sie über das Gras fliegt, bleibt eine weiße Spur zurück."], ["k2-07", 10, "Reifwölfe jagen im Rudel, lautlos, von allen Seiten zugleich, einer gibt mit einem Heulen das Zeichen. Als der größte auf Léon sprang, stieg Hrimar aus deinem Schatten."], ["k1-03", 11, "Kieselwichte liegen still im Schotter, bis jemand drauftritt, dann klappen sie auf wie Muscheln. Ein Dutzend lag eines Nachts vor deinem Tor, kurz bevor die Großen aus Stein kamen."], ["k1-06", 11, "Ein Igel aus Bergkristall, der bei jeder Bewegung klirrt. Schneidet man ihn in zwei Hälften, laufen beide weiter, bis man sie noch einmal schneidet."], ["k1-09", 11, "Eine steinerne Fratze mit Flügeln, die auf dem Tempel des Chelonar hockt. Er springt Gegnern auf den Rücken, seine Krallen aus Stein gehen durch jede Jacke."], ["k1-12", 11, "Block auf Block gehauen, mit Zeichen, die kalt und blau glühen, eine Tempelsäule als Knüppel. Dort, wo sich die Zeichen auf seiner Brust kreuzen, ist er offen, genau dort hast du ihn zerbrochen."], ["k1-15", 11, "Eine Schildkröte, groß wie ein Kleinbus, die die Ruine eines Tempels auf dem Panzer trägt. Als sie auf die Gleise stürzte, kam ein Güterzug, aus deinem Schatten stieg Ferron, um sie fortzuschieben."], ["k1-07", 12, "Dick, langsam, immer am Murmeln: Wo der Pilzschamane murmelt, wachsen leuchtende Pilze aus dem Asphalt. Platzen sie, brennt ihr Staub in Kehle und Augen wie Pfeffer und Seife."], ["k1-16", 12, "Der erste Torherr, den du gesehen hast: ein Riese aus Stein, der das Tor in seiner Brust trägt und mit ihm gehen kann, wohin er will. Als sein Schlussstein brach, verneigte er sich, nicht vor dir, sondern vor deinem Schatten."], ["k1-13", 13, "Ein magerer Kobold mit schiefen Zähnen, tausend Schlüssel hängen an seinen Ketten. Er kam in der Nacht, in der du durch die Dunkelheit nach Hause gerannt warst, seitdem zählt Léon ihn zu den Torherren."], ["k2-02", 13, "Klein, glutrot, mit Schwanz und Grinsen: Der Funkenteufel will nur spielen, am liebsten mit trockenem Gras. Nimmt Léon ihm die Glut, bleibt ein grauer Klumpen Asche."], ["k2-03", 13, "Mücken mit Stacheln so lang wie Nähnadeln, die in völliger Stille kommen. Gegen ihr Gift kann Léon nichts tun, weil darin weder Wärme noch Kälte steckt."], ["k2-05", 13, "Ein Hund aus Glut, der alles verkohlt, was er apportiert. Nimmt Léon ihm die Hitze, zerfällt er unter einem einzigen Schlag zu Asche."], ["k2-10", 13, "Groß wie ein Gartenhaus, blau wie Gletschereis, so langsam, dass man fast lacht, bis man ihn zum ersten Mal trifft. Erst der heiße Dampf aus dem Abluftrohr des Kraftwerks hat ihn weich genug gemacht."], ["k2-13", 16, "Ein Wolf, größer als ein Pferd, mit einer Mähne aus Eiszapfen und Augen, blass wie der Mond. Er kämpft selten selbst, er lenkt sein Rudel mit Stille, im Steinbruch haben ihm Glodars Hauer die halbe Mähne genommen."], ["k2-06", 17, "Wespen mit Stacheln wie Sägeblätter, die kurz vor Trimorpha aus Léons Tor kamen. Gegen sie stand Léon hinter Ferrons Schild, ohne etwas tun zu können."], ["k2-16", 17, "Eine Torherrin mit vier Armen, drei Laternen, drei Gesichtern aus Eis, Glut und Gift. Zum Abschied sagte sie, ihr sucht den Schlüssel am falschen Ende."]], "schatten": [["igris", 8, "Eine Säule aus Rauch mit roten Klingen, die zum ersten Mal aufstieg, als der Torbrecher dich auf den Asphalt geschickt hatte. Wochen später kam sie zurück, weil jemand zwischen den Wesen und Bruno stehen musste. Den Namen hast du nach dem Rot im Blut gewählt."], ["tank", 10, "Ein Luchs aus schwarzem Rauch mit Pinselohren, Krallen aus Eis und eisblauen Augen, der kein einziges Geräusch macht. Er kam, als ein Reifwolf auf Léon sprang. Léon gab ihm seinen Namen, nach dem alten Wort für Raureif."], ["iron", 11, "Ein Golem aus Eisen mit einem Schild, so groß wie eine Tür, der steht und hält. Er stieg aus deinem Schatten, als ein Güterzug auf Chelonar zuraste. Léon nannte ihn nach Ferrum, dem alten Wort für Eisen."], ["tusk", 16, "Ein Keiler aus schwarzem Rauch mit Hauern, die glühen wie Kohlen, der nur geradeaus rennt, durch alles hindurch. Er kam im Steinbruch, als dir die Worte deines Vaters einfielen: Wildschweine drehen nicht um, die gehen durch."]], "namen": [["Vela", "WEH-la", "trainiert mit dir in Halle 9 und kennt die Tore", 1], ["Dragan", "DRAH-gan", "dein Kollege im Paketzentrum", 3], ["Bruno", "BRUH-no", "alter Dackel des Nachbarn gegenüber von Halle 9", 8], ["Erythor", "EH-rü-tor", "Säule aus Rauch mit roten Klingen", 8], ["Vetrlidi", "WETR-lie-di", "uralter Bär mit einem Wald auf dem Rücken", 9], ["Léon", "le-ON", "Wächter des Tors im Osten, Informatikstudent; französisch, das o durch die Nase", 10], ["Hrimar", "HRIE-mar", "Luchs aus Rauch mit Krallen aus Eis; das H wird leicht mitgesprochen", 10], ["Ferron", "FER-ron", "Golem aus Eisen mit einem Schild", 11], ["Chelonar", "ke-LOH-nar", "Schildkröte, die einen Tempel trägt; Ch wie K", 11], ["Portarius", "por-TAH-ri-us", "Torherr mit einem Tor in der Brust", 12], ["Furax", "FUH-raks", "Kobold mit tausend Schlüsseln am Gürtel", 13], ["Kaldrek", "KAL-dreck", "Wolf mit einer Mähne aus Eiszapfen", 16], ["Glodar", "GLOH-dar", "Keiler mit glühenden Hauern", 16], ["Trimorpha", "tri-MOR-fa", "Torherrin mit drei Gesichtern und drei Laternen", 17]]};
+const ARSH = [['orte', 'Orte', 1], ['wesen', 'Wesen', 2], ['schatten', 'Schatten', 3], ['namen', 'Namen', 4]];
+const ARRK = {E: 2, D: 2, C: 4, B: 6, A: 8, S: 10};
+const CINFO = Object.fromEntries(ALL.map(c => [c.id, c]));
+const arLvl = () => S.lager.b.r || 0;
+const arMet = ch => !!S.chron.done[ch];
+let arTab = 'orte', arFrom = 'lager';
+function arOpen() { closeSheet(); arFrom = view === 'arch' ? arFrom : view === 'chronik' ? 'chronik' : 'lager'; const L = arLvl(); if (!ARSH.some(x => x[0] === arTab && x[2] <= L)) arTab = 'orte'; show('arch'); }
+function arCount() { let n = 0; for (const x of ARD.wesen) if (arMet(x[1]) && !S.arch.open[x[0]]) n++; return n; }
+function renderArch() {
+  const L = arLvl(), pages = S.lager.pages || 0;
+  $('arSub').textContent = `Stufe ${L} · ${pages === 1 ? '1 Seite' : pages + ' Seiten'}`;
+  $('arSeg').innerHTML = ARSH.map(([k, n, s]) => `<button data-a="arTab" data-k="${k}"${k === arTab ? ' aria-pressed="true"' : ''}${s > L ? ' disabled' : ''}>${n}${s > L ? `<small>ab Stufe ${s}</small>` : ''}</button>`).join('');
+  let h = '', hid = 0;
+  if (arTab === 'orte') {
+    for (const r of REG) { if (!regOpen(r)) { hid++; continue; }
+      h += `<div class="aro"><img src="ch-0${r.i}.jpg" alt=""><div><small>Entdeckt in Kapitel ${r.ch}</small><b>${esc(r.n)}</b><p>${esc(ARD.orte[r.i] || r.d || '')}</p></div></div>`; }
+    if (hid) h += `<p class="bnote">${hid === 1 ? 'Ein Gebiet' : hid + ' Gebiete'} auf der Weltkarte ${hid === 1 ? 'liegt' : 'liegen'} noch im Nebel.</p>`;
+  } else if (arTab === 'wesen') {
+    h += `<p class="bnote">Jedes Wesen, dem du in der Chronik begegnest, kommt ins Regal. Seine ganze Geschichte öffnest du mit einer Seite von den Expeditionen.</p><div class="arl">`;
+    for (const [id, ch, tx] of ARD.wesen) {
+      if (!arMet(ch)) { hid++; continue; }
+      const C = DE.CARDS[id], op = S.arch.open[id], need = ARRK[C.rang] || 2;
+      const st = op ? 'gelesen' : need > L ? `ab Stufe ${need}` : pages ? 'Seite einlegen' : 'eine Seite fehlt';
+      h += `<button class="arw${op ? ' op' : ''}" data-a="arItem" data-k="${id}">${miniHTML(C, '', 'position:relative')}<span><b>${esc(C.name)}</b><small>${C.rang} · ${DE.FAMN[C.fam] || ''} · Kapitel ${ch}</small></span><i>${st}</i></button>`;
+    }
+    h += '</div>';
+    if (hid) h += `<p class="bnote">${hid === 1 ? 'Einem Wesen begegnest' : `${hid} Wesen begegnest`} du erst später in der Chronik.</p>`;
+  } else if (arTab === 'schatten') {
+    for (const [gid, ch, tx] of ARD.schatten) { if (!arMet(ch)) { hid++; continue; }
+      const x = SBY[gid];
+      h += `<div class="aro ars"><img src="${x.id}.jpg" alt="" style="object-position:50% ${x.py || 30}%"><div><small>Seit Kapitel ${ch} · ${esc(x.z)}</small><b>${esc(x.name)}</b><p>${esc(tx)}</p></div></div>`; }
+    hid += SHW.length - ARD.schatten.length;
+    if (hid) h += `<p class="bnote">${hid === 1 ? 'Einem Schatten' : hid + ' Schatten'} begegnest du erst später in der Chronik.</p>`;
+  } else {
+    h += '<div class="arn">';
+    for (const [n, k, w, ch] of ARD.namen) { if (!arMet(ch)) { hid++; continue; } h += `<div><b>${esc(n)}</b><i>${esc(k)}</i><small>${esc(w)}</small></div>`; }
+    h += '</div>';
+    if (hid) h += `<p class="bnote">Weitere Namen kommen mit der Chronik dazu.</p>`;
+  }
+  $('arBody').innerHTML = h || '<p class="bnote">Noch ist dieses Regal leer.</p>';
+  setGM(arTab === 'wesen' && arCount() && pages ? `Du hast ${pages === 1 ? 'eine Seite' : pages + ' Seiten'}. Tippe auf ein Wesen, um seine Geschichte zu öffnen.` : 'Im Archiv sammelt sich, was du drüben gesehen hast.');
+}
+function arItem(id) {
+  const W = ARD.wesen.find(x => x[0] === id); if (!W) return;
+  const C = DE.CARDS[id], I = CINFO[id] || {}, op = S.arch.open[id], need = ARRK[C.rang] || 2, L = arLvl(), pages = S.lager.pages || 0;
+  let h = `<div class="arimg"><img src="${C.img}.jpg" alt=""></div><h3>${esc(C.name)}</h3><p class="bst">${C.rang} · ${DE.FAMN[C.fam] || ''} · Kapitel ${W[1]}</p>${I.text ? `<p class="arq">${esc(I.text)}</p>` : ''}`;
+  if (op) h += `<p>${esc(W[2])}</p>`;
+  else if (need > L) h += `<p class="bnote">${IC.lock} Die Geschichte von Wesen der Seltenheit ${C.rang} liest du ab Archiv-Stufe ${need}.</p>`;
+  else if (pages) h += `<button class="main" data-a="arPage" data-k="${id}">Mit einer Seite öffnen</button><p class="bnote">Du hast ${pages === 1 ? 'eine Seite' : pages + ' Seiten'} von den Expeditionen.</p>`;
+  else h += '<p class="bnote">Dir fehlt eine Seite. Teams vom Späherposten bringen sie von den Expeditionen mit.</p>';
+  sheet(h);
+}
+function arPage(id) {
+  const W = ARD.wesen.find(x => x[0] === id), C = DE.CARDS[id];
+  if (!W || S.arch.open[id] || !(S.lager.pages > 0) || (ARRK[C.rang] || 2) > arLvl()) return;
+  S.lager.pages--; S.arch.open[id] = Date.now(); save(); arItem(id); if (view === 'arch') renderArch();
+}
+
 /* ---------- Start ---------- */
 buildScene();
 $('shardbox').addEventListener('click', tapShard);
 $('shardbox').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tapShard(); } });
-$('scene').addEventListener('click', e => { const b = e.target.closest('.bld'); if (b && !collectJob(b.dataset.b)) openBuilding(b.dataset.b); });
+$('scene').addEventListener('click', e => { const b = e.target.closest('.bld'); if (!b || collectJob(b.dataset.b)) return; if (b.dataset.b === 's' && S.lager.ex.some(exReady)) return exOpen(); openBuilding(b.dataset.b); });
 $('tabs').addEventListener('click', e => { const b = e.target.closest('button[data-tab]'); if (b) { closeSheet(); show(b.dataset.tab); } });
 $('codeBtn').addEventListener('click', () => show('code'));
 $('chBody').addEventListener('click', e => { const b = e.target.closest('[data-k],[data-r],[data-a]'); if (!b) return; if (b.dataset.a && ACT[b.dataset.a]) return ACT[b.dataset.a](b); if (b.dataset.r) return openRegion(+b.dataset.r); if (b.dataset.k) openKap(+b.dataset.k); });
@@ -4140,6 +4459,9 @@ $('kNext').addEventListener('click', kapNext); $('kBack').addEventListener('clic
 $('kLeave').addEventListener('click', () => KP && KP.intro ? introEnd() : show('chronik'));
 $('kTx').addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (b && ACT[b.dataset.a]) ACT[b.dataset.a](b); });
 $('bkLeave').addEventListener('click', bookLeave);
+$('arLeave').addEventListener('click', () => show(arFrom === 'chronik' ? 'chronik' : 'lager'));
+$('arBody').addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (b && ACT[b.dataset.a]) ACT[b.dataset.a](b); });
+$('arSeg').addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (b && ACT[b.dataset.a]) ACT[b.dataset.a](b); });
 $('bkTocB').addEventListener('click', openToc);
 $('bkMinus').addEventListener('click', () => bookFs(-1));
 $('bkPlus').addEventListener('click', () => bookFs(1));
@@ -4148,7 +4470,7 @@ $('bkText').addEventListener('click', e => { const b = e.target.closest('[data-a
 addEventListener('pagehide', () => { if (view === 'buch') bookMark(true); });
 document.addEventListener('visibilitychange', () => { if (document.hidden && view === 'buch') bookMark(true); });
 $('resBtn').addEventListener('click', showRes);
-setInterval(() => { if (S.lager.jobs.length) { checkJobs(); updateRings(); } }, 1000);
+setInterval(() => { if (S.lager.jobs.length) { checkJobs(); updateRings(); } exTick(); }, 1000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) { checkJobs(); if (view === 'lager') renderLager(); } });
 $('dLeave').addEventListener('click', () => { closeCoach(); hideMsg(); show('lager'); });
 $('dMore').addEventListener('click', duelMore);
@@ -4184,7 +4506,7 @@ addEventListener('keydown', e => { if (e.key === 'Escape') { closeSheet(); close
 new ResizeObserver(() => { if (view === 'table') layout(); }).observe(stage);
 new ResizeObserver(() => { if (view === 'duel') renderDuel(); }).observe($('dStage'));
 const retroMsg = profRetro();
-const tkStart = creditTk(); checkJobs(true); if (tkStart) save();
+const tkStart = creditTk(); checkJobs(true); exCheck(true); if (tkStart) save();
 const shMoved = shCheck();
 if (restoreDuel()) resumeLoop(G);
 show('home');
@@ -4203,7 +4525,7 @@ function afterStart() {
 }
 if (TEST && !/[?&]splash\b/.test(location.search)) afterStart(); else splash(afterStart);
 if ('serviceWorker' in navigator && location.protocol === 'https:' && location.hostname.endsWith('github.io')) { try { navigator.serviceWorker.register('./sw.js').catch(() => {}); } catch (e) {} }
-if (TEST) window.__sg = {collectJob, isReady, introStart, introEnd, uebDeck, bookPay, openBook, openToc, bookTpl, bookLoad, bookMark, bookFs, BOOK, humanDo: a => humanDo(a), endHuman: () => endHuman(), kapState, openKap, startStory, completeChapter, renderChronik, nextKap, curBack, startBuild, checkJobs, buildCheck, creditTk, openBuilding, renderScene, fitScreen, duelSnap, restoreDuel, resumeLoop, campLayout, show, get view() { return view; }, set G(v) { G = v; }, profTick, openProfile, lvlOf, ACH, closeCoach, coachOpen, DE, OPP, autoDeck, normDeck, startDuel, avail, save, setSP(v) { SP = v; }, get G() { return G; }, makePack, applyCode, decodeCode, encodeCode, dupCount, doTrade, canTrade, owned, doFrag, fragUnits, fragSurplus, fragCode, get S() { return S; }, reset() { S = def(); save(); }};
+if (TEST) window.__sg = {arOpen, renderArch, arPage, arItem, exNew, exSend, exOpen, exGet, exCheck, exCalc, hhB, hhCap, collectJob, isReady, introStart, introEnd, uebDeck, bookPay, openBook, openToc, bookTpl, bookLoad, bookMark, bookFs, BOOK, humanDo: a => humanDo(a), endHuman: () => endHuman(), kapState, openKap, startStory, completeChapter, renderChronik, nextKap, curBack, startBuild, checkJobs, buildCheck, creditTk, openBuilding, renderScene, fitScreen, duelSnap, restoreDuel, resumeLoop, campLayout, show, get view() { return view; }, set G(v) { G = v; }, profTick, openProfile, lvlOf, ACH, closeCoach, coachOpen, DE, OPP, autoDeck, normDeck, startDuel, avail, save, setSP(v) { SP = v; }, get G() { return G; }, makePack, applyCode, decodeCode, encodeCode, dupCount, doTrade, canTrade, owned, doFrag, fragUnits, fragSurplus, fragCode, get S() { return S; }, reset() { S = def(); save(); }};
 
 }
 </script>
