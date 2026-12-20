@@ -835,6 +835,9 @@ body.arch-on .arleave{display:block}
 #pan .ttlx{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:46px;padding:8px 14px;border-radius:12px;border:1px dashed rgba(233,238,247,.18);color:var(--mute)}
 #pan .ttlx b{font-weight:600}
 #pan .ttlx small{font-size:13px;text-align:right}
+.mc.ln{outline:1.5px dashed rgba(233,238,247,.7);outline-offset:-4px}
+.drow .lnt{font-style:normal;font-size:12px;font-weight:600;color:var(--mute);margin-left:6px;padding:1px 6px;border:1px dashed rgba(233,238,247,.35);border-radius:6px}
+.loan-note{margin:2px 4px 8px;font-size:13px;line-height:1.4;color:var(--mute)}
 </style>
 </head>
 <body>
@@ -981,9 +984,15 @@ body.arch-on .arleave{display:block}
 <script>
 {
 'use strict';
-const APP_VERSION = '1.0.0';
+const APP_VERSION = '1.0.2';
 const PREVIEW = /[?&]test\b/.test(location.search); // Testknöpfe nur noch im Testmodus
 const NEWS = [
+  {v: '1.0.2', d: '20. Dezember 2026', items: [
+    'Zum Anfang gibt es jetzt 5 statt 3 Starter-Splitter. Hast du schon angefangen, liegen die 2 zusätzlichen Splitter jetzt für dich bereit.',
+    'Leihkarten vom Spielleiter: Reichen deine eigenen Karten noch nicht für ein Deck, füllen Übungskarten aus Kapitel 1 die Lücken. Sie sind gestrichelt markiert, kommen nicht ins Album und verschwinden, sobald deine eigenen Karten reichen.',
+    'Startbonus für dein bisheriges Training: einmalig 5 Tatkraft je Level aus GYM.LOG, höchstens 150. Hast du schon einen Code eingelöst, bekommst du ihn jetzt sofort.',
+    'Titel wählen steht jetzt immer im Profil, auch vor deinem ersten Titel aus der Chronik. Dort siehst du auch, was dir zu den übrigen Titeln noch fehlt. Ein Tippen auf deinen Titel unter dem Namen öffnet die Liste ebenfalls.',
+    'Fehlen Karten im Deck, werden die Lücken beim Start des Duells aufgefüllt. Der Deck-Vorschlag nimmt jetzt auch bei knappem Vorrat die besten Karten.']},
   {v: '1.0.0', d: '20. Dezember 2026', t: 'Version 1', items: [
     'Das Lager am Tor ist fertig: Tor und fünf Gebäude in je zehn Stufen. Gebaut wird mit Staub aus Duellen, Kapiteln und Expeditionen und mit Tatkraft aus deinem Training in GYM.LOG. Einen fertigen Ausbau schließt du mit einem Tippen ab.',
     'Die Chronik erzählt 19 Kapitel in drei Akten, jedes mit einem eigenen Story-Duell und neuen Szenenbildern. Jedes geschaffte Kapitel öffnet das ganze Kapitel aus dem Roman Vevra, mit deinem Namen.',
@@ -2083,13 +2092,14 @@ function applyCode(st) {
   const herr = st.h && typeof st.h === 'object' ? st.h : {};
   for (const k in herr) if (/^[a-z]{2,12}$/.test(k)) C.herr[k] = Math.max(C.herr[k] || 0, int(herr[k], 0, 99));
   const H = Object.values(C.herr).reduce((a, b) => a + b, 0);
-  if (!C.base) { C.base = {w: W, l: L, h: H, at: Date.now()}; C.max = {w: W, l: L, h: H}; res.starter = 3; }
+  if (!C.base) { C.base = {w: W, l: L, h: H, at: Date.now()}; C.max = {w: W, l: L, h: H}; res.starter = 5; C.starterN = 5; }
   else {
     res.packs = Math.max(0, W - C.max.w) + Math.max(0, Math.floor(L / 5) - Math.floor(C.max.l / 5)) + Math.max(0, H - C.max.h);
     C.max = {w: Math.max(C.max.w, W), l: Math.max(C.max.l, L), h: Math.max(C.max.h, H)};
   }
   if (st.e !== undefined && st.e !== null && st.e !== '' && isFinite(+st.e)) { const E = int(st.e, 0, 1e9); if (!C.xp) { C.xp = {base: E, max: E, paid: E, at: Date.now()}; res.xpStart = true; } else C.xp.max = Math.max(C.xp.max, E); }
   res.tk = creditTk();
+  if (C.xp && C.tkBonus == null) { const b = Math.min(150, 5 * Math.max(C.max.l || 0, L)); C.tkBonus = b; if (b > 0) { S.lager.tk += b; S.lager.tkSum = (S.lager.tkSum || 0) + b; res.tkBonus = b; res.tkLv = Math.max(C.max.l || 0, L); } }
   const sh = st.s && typeof st.s === 'object' ? st.s : {};
   for (const g in sh) {
     if (!SBY[g]) continue;
@@ -2523,12 +2533,13 @@ function redeem() {
   const res = applyCode(r.state);
   queue = res.shadows.concat(res.deeds);
   const L = [];
-  if (res.starter) L.push('<li><b>3 Starter-Splitter</b> für den Anfang</li>');
+  if (res.starter) L.push(`<li><b>${res.starter} Starter-Splitter</b> für den Anfang</li>`);
   if (res.packs) L.push(`<li><b>+${res.packs} ${res.packs === 1 ? 'Splitter' : 'Splitter'}</b> aus dem Training</li>`);
   for (const x of res.shadows) L.push(`<li><b>${SBY[x.gid].name}</b> ${x.prev ? 'steigt auf' : 'ist erwacht'}: ${SRANK[x.rank - 1]}</li>`);
   for (const x of res.deeds) { const ln = (LIGA[S.deeds[x.g].g] || LIGA[0])[0]; L.push(x.prevG < 0 ? `<li><b>Neue Heldentat: ${DBY[x.g].name}</b>, ${ln}-Liga</li>` : `<li><b>Heldentat ${DBY[x.g].name}</b> steigt auf: ${ln}-Liga</li>`); }
+  if (res.tkBonus) L.push(`<li><b>+${res.tkBonus} Tatkraft</b> als Startbonus für Level ${res.tkLv} in GYM.LOG</li>`);
   if (res.tk) L.push(`<li><b>+${res.tk} Tatkraft</b> aus dem Training</li>`);
-  else if (res.xpStart) L.push('<li><b>Startwert für Tatkraft</b> gesetzt. Ab jetzt wird dein Training zu Tatkraft.</li>');
+  else if (res.xpStart) L.push('<li><b>Startwert für Tatkraft</b> gesetzt. Ab jetzt bringen dir je 10 XP aus GYM.LOG 1 Tatkraft.</li>');
   if (!L.length) L.push('<li>Nichts Neues seit dem letzten Code.</li>');
   const n = S.packs.unopened;
   let btns = '';
@@ -2815,6 +2826,7 @@ function avail() {
   const a = {r1: 3, r2: 3, r3: 3};
   for (const c of ALL) if (owned(c.id)) a[c.id] = Math.min(S.cards[c.id].n, DE.copyLimit(DE.CARDS[c.id]));
   if (shOK()) for (const x of SHW) { const id = shadowId(x); if (id) a[id] = 1; }
+  loanAdd(a);
   return a;
 }
 function normDeck() {
@@ -2825,11 +2837,11 @@ function normDeck() {
   return d;
 }
 function autoDeck() {
-  const a = avail(), val = id => { const c = DE.CARDS[id]; return c.kind === 'schatten' ? 12 + c.cap : c.st * 1.2 + (c.skill ? 5 : 0); };
+  const a = avail(), val = id => { const c = DE.CARDS[id]; return (c.kind === 'schatten' ? 12 + c.cap : c.st * 1.2 + (c.skill ? 5 : 0)) - (c.loan ? 100 : 0); };
   const pool = []; for (const id in a) for (let k = 0; k < a[id]; k++) pool.push(id);
   pool.sort((x, y) => val(y) - val(x));
   const N = DE.CFG.deckSize, free = pool.filter(id => !DE.costOf(DE.CARDS[id])), costed = pool.filter(id => DE.costOf(DE.CARDS[id]));
-  const need = Math.max(0, N - free.length), take = [], used = new Set();
+  const need = Math.min(costed.length, Math.max(0, N - free.length)), take = [], used = new Set();
   let macht = 0, sh = 0;
   /* Billigste Restkarten, damit das Deck trotz teurer Karten voll wird */
   const cheap = (skip, k) => { if (k <= 0) return 0; const cs = costed.map((id, i) => i).filter(i => !used.has(i) && i !== skip).map(i => DE.costOf(DE.CARDS[costed[i]])).sort((x, y) => x - y); return cs.length < k ? Infinity : cs.slice(0, k).reduce((x, y) => x + y, 0); };
@@ -2847,7 +2859,7 @@ function miniHTML(c, cls, style, val, r) {
   const at = (c.u ? ` data-u="${c.u}"` : '') + (r !== undefined ? ` data-r="${r}"` : '');
   if (c.kind === 'rune') return `<div class="mc rune ${cls || ''}"${at} style="--rc:#5b6b85;${style || ''}">${RUNE(c.st)}<span class="ms">${c.st}</span></div>`;
   const col = c.kind === 'schatten' ? c.col : RANK[c.rang][0], py = c.kind === 'schatten' ? c.py : 30;
-  return `<div class="mc ${c.joker ? 'jk ' : ''}${cls || ''}"${at} style="--rc:${col};${style || ''}"><img src="${c.img}.jpg" alt="" style="object-position:50% ${py}%"><span class="ms">${c.joker ? (val || '≤' + c.cap) : c.st}</span>${famIcon(c.fam)}${c.skill ? '<span class="mk" title="Eigene Fähigkeit">✦</span>' : ''}</div>`;
+  return `<div class="mc ${c.joker ? 'jk ' : ''}${c.loan ? 'ln ' : ''}${cls || ''}"${at} style="--rc:${col};${style || ''}"><img src="${c.img}.jpg" alt="" style="object-position:50% ${py}%"><span class="ms">${c.joker ? (val || '≤' + c.cap) : c.st}</span>${famIcon(c.fam)}${c.skill ? '<span class="mk" title="Eigene Fähigkeit">✦</span>' : ''}</div>`;
 }
 function renderDeck() {
   const d = normDeck(), a = avail(), cnt = {}, ck = DE.checkDeck(d.cards);
@@ -2861,12 +2873,12 @@ function renderDeck() {
     const line = `${rang}${c.joker ? 'Joker bis ' + c.cap : 'Stärke ' + c.st} · Macht ${DE.costOf(c)}`;
     const txt = c.txt || FAMDECK[c.fam] || '';
     const col = c.kind === 'schatten' ? c.col : c.kind === 'rune' ? '#5b6b85' : RANK[c.rang][0];
-    return `<div class="drow" style="--rc:${col}">${miniHTML(c, '', 'position:relative')}<div class="inf"><b>${c.name}</b><span>${line}</span>${txt ? `<span>${txt}</span>` : ''}</div><div class="q"><button data-id="${id}" data-d="-1" ${n ? '' : 'disabled'} aria-label="Eine weniger">−</button><i>${n}/${max}</i><button data-id="${id}" data-d="1" ${n < max && d.cards.length < DE.CFG.deckSize ? '' : 'disabled'} aria-label="Eine mehr">+</button></div></div>`;
+    return `<div class="drow" style="--rc:${col}">${miniHTML(c, '', 'position:relative')}<div class="inf"><b>${c.name}${c.loan ? '<em class="lnt">geliehen</em>' : ''}</b><span>${line}</span>${txt ? `<span>${txt}</span>` : ''}</div><div class="q"><button data-id="${id}" data-d="-1" ${n ? '' : 'disabled'} aria-label="Eine weniger">−</button><i>${n}/${max}</i><button data-id="${id}" data-d="1" ${n < max && d.cards.length < DE.CFG.deckSize ? '' : 'disabled'} aria-label="Eine mehr">+</button></div></div>`;
   };
-  const s1 = SET1.filter(c => a[c.id]).map(c => c.id), s2 = SET2.filter(c => a[c.id]).map(c => c.id), shs = SHW.map(shadowId).filter(Boolean);
-  $('dList').innerHTML = (s1.length ? `<div class="dsec">Set 1</div>${s1.map(row).join('')}` : '') + (s2.length ? `<div class="dsec">Set 2</div>${s2.map(row).join('')}` : '') + (s1.length || s2.length ? '' : '<p class="empty-note">Öffne Splitter, um Karten zu sammeln.</p>') + (shs.length ? '<div class="dsec">Schatten</div>' + (shOK() ? shs.map(row).join('') : `<p class="empty-note">${shs.length === 1 ? 'Dein Schatten wartet' : `Deine ${shs.length} Schatten warten`} in der Schattenhalle. Sobald sie im Lager steht, ${shs.length === 1 ? 'darf er' : 'dürfen sie'} mit ins Deck.${S.lager.tor < UNL.d ? ` Den Bauplatz gibt es ab Tor-Stufe ${UNL.d}.` : ''}</p>`) : '') + `<div class="dsec">Runen, immer verfügbar</div>${['r3', 'r2', 'r1'].map(row).join('')}`;
+  const ls = LOAN.map(id => 'L' + id).filter(id => a[id]), s1 = SET1.filter(c => a[c.id]).map(c => c.id), s2 = SET2.filter(c => a[c.id]).map(c => c.id), shs = SHW.map(shadowId).filter(Boolean);
+  $('dList').innerHTML = (s1.length ? `<div class="dsec">Set 1</div>${s1.map(row).join('')}` : '') + (s2.length ? `<div class="dsec">Set 2</div>${s2.map(row).join('')}` : '') + (s1.length || s2.length ? '' : '<p class="empty-note">Öffne Splitter, um Karten zu sammeln.</p>') + (shs.length ? '<div class="dsec">Schatten</div>' + (shOK() ? shs.map(row).join('') : `<p class="empty-note">${shs.length === 1 ? 'Dein Schatten wartet' : `Deine ${shs.length} Schatten warten`} in der Schattenhalle. Sobald sie im Lager steht, ${shs.length === 1 ? 'darf er' : 'dürfen sie'} mit ins Deck.${S.lager.tor < UNL.d ? ` Den Bauplatz gibt es ab Tor-Stufe ${UNL.d}.` : ''}</p>`) : '') + (ls.length ? `<div class="dsec">Leihkarten vom Spielleiter</div><p class="loan-note">Sie füllen die Lücken in deinem Deck, bis deine eigenen Karten reichen. Ins Album kommen sie nicht.</p>${ls.map(row).join('')}` : '') + `<div class="dsec">Runen, immer verfügbar</div>${['r3', 'r2', 'r1'].map(row).join('')}`;
   $('duelGo').textContent = G && !G.over ? 'Duell fortsetzen' : !S.duel.tutorial ? 'Lernduell starten' : 'Duell starten';
-  setGM(G && !G.over ? 'Ein Duell läuft noch. Tippe oben auf Duell fortsetzen.' : ck.ok ? 'Dein Deck ist bereit für das Duell.' : ck.errs[0] + '.');
+  setGM(G && !G.over ? 'Ein Duell läuft noch. Tippe oben auf Duell fortsetzen.' : ck.ok ? (loanN(d.cards) ? `Dein Deck ist bereit. ${loanN(d.cards) === 1 ? 'Eine Leihkarte vom Spielleiter füllt' : loanN(d.cards) + ' Leihkarten vom Spielleiter füllen'} die Lücken.` : 'Dein Deck ist bereit für das Duell.') : d.cards.length < DE.CFG.deckSize && Object.values(a).reduce((x, y) => x + y, 0) >= DE.CFG.deckSize ? `${ck.errs[0]}. Beim Start des Duells werden die Lücken aufgefüllt.` : ck.errs[0] + '.');
 }
 function deckClick(e) {
   const b = e.target.closest('button[data-id]'); if (!b) return;
@@ -2879,7 +2891,7 @@ function deckClick(e) {
 let G = null, sel = [], pending = null, duelLvl = null, duelMode = 2, duelPick = [];
 function openDuel() {
   if (G && !G.over) return resumeDuel();
-  if (!normDeck().cards.length) autoDeck();
+  if (!normDeck().cards.length) autoDeck(); else fillGaps();
   const ck = DE.checkDeck(S.deck.cards);
   if (!ck.ok) { const n = Object.values(avail()).reduce((a, b) => a + b, 0); show('deck'); setGM(n < DE.CFG.deckSize ? `Für ein Deck brauchst du ${DE.CFG.deckSize} Karten. Löse einen Code ein und öffne Splitter.` : `Dein Deck ist noch nicht bereit: ${ck.errs[0]}.`); return; }
   if (!S.duel.tutorial) return startDuel([OPP[0]], 'leicht', true);
@@ -3763,11 +3775,11 @@ function renderProf() {
     return `<div class="ach${has ? ' got' : ''}${a.big ? ' big' : ''}">${hexBadge(col, hide ? '?' : has ? '✦' : '·')}<b>${hide ? '???' : esc(a.n)}</b><small>${esc(sub)}</small></div>`;
   };
   const st = $('profBody').scrollTop;
-  $('profBody').innerHTML = `<div class="pf-head">${hexBadge('#4fd6ff', L.n)}<div><b>${esc(S.prof.name || 'Ohne Namen')}</b><span>${esc(dispTitle(L.n))}</span><i class="xpbar"><em style="width:${Math.round(L.cur / L.need * 100)}%"></em></i><small>${L.cur} von ${L.need} EP bis Level ${L.n + 1}</small></div></div>
+  $('profBody').innerHTML = `<div class="pf-head">${hexBadge('#4fd6ff', L.n)}<div><b>${esc(S.prof.name || 'Ohne Namen')}</b><span data-a="titles" role="button">${esc(dispTitle(L.n))} ›</span><i class="xpbar"><em style="width:${Math.round(L.cur / L.need * 100)}%"></em></i><small>${L.cur} von ${L.need} EP bis Level ${L.n + 1}</small></div></div>
     <p class="pf-stats">${S.packs.opened} Splitter geöffnet · ${ownCount()} von ${ALL.length} Karten · ${winsAll()} ${winsAll() === 1 ? 'Sieg' : 'Siege'}</p>
     <div class="plist">
       <button data-a="pfEdit">Name und Titelform ändern</button>
-      ${Object.keys(S.chron.titles).length ? '<button data-a="titles">Titel wählen</button>' : ''}
+      <button data-a="titles">Titel wählen</button>
       ${Object.keys(S.chron.backs).length ? '<button data-a="backs">Kartenrücken wählen</button>' : ''}
       <button data-a="news">Neuigkeiten</button>
       <button data-a="rules">Spielregeln</button>
@@ -3933,7 +3945,7 @@ function startStory(n) {
   const c = KCFG[n]; if (!c) return;
   const story = Object.assign({n}, c), o = anyOpp(c.opp);
   if (KP && KP.n === n && KP.intro) story.intro = 1;
-  if (!normDeck().cards.length) autoDeck();
+  if (!normDeck().cards.length) autoDeck(); else fillGaps();
   const ck = DE.checkDeck(S.deck.cards);
   if (!ck.ok && c.tut) { story.deck = uebDeck(); story.ueb = 1; }
   else if (!ck.ok) { const nc = Object.values(avail()).reduce((a, b) => a + b, 0); show('deck'); setGM(nc < DE.CFG.deckSize ? `Für das Story-Duell brauchst du ${DE.CFG.deckSize} Karten. Löse einen Code ein und öffne Splitter.` : `Für das Story-Duell brauchst du ein fertiges Deck: ${ck.errs[0]}.`); return; }
@@ -4498,6 +4510,48 @@ function ttlCheck() {
   for (const k of neu) toast('Neuer Titel', ctName(k), 'Wählen kannst du ihn im Profil', 'lv');
 }
 
+/* ---------- 1.0.2: Leihkarten vom Spielleiter, Starter-Splitter nachreichen ---------- */
+const LOAN = ['k1-01', 'k1-02', 'k1-03', 'k1-04', 'k1-05', 'k1-06', 'k1-07', 'k1-08', 'k1-09'];
+for (const id of LOAN) DE.CARDS['L' + id] = Object.assign({}, DE.CARDS[id], {id: 'L' + id, base: id, loan: true});
+const loanN = ids => ids.filter(id => DE.CARDS[id] && DE.CARDS[id].loan).length;
+/* Leihkarten: nur mit eingelöstem Code und nur, solange eigene Karten nicht für ein Deck reichen. Vier mehr als nötig, damit die Macht passt */
+function loanAdd(a) {
+  if (!S.code.base) return;
+  const N = DE.CFG.deckSize, real = Object.values(a).reduce((x, y) => x + y, 0); if (real >= N) return;
+  let m = N - real + 4;
+  for (const id of LOAN) { if (m <= 0) break; const k = Math.min(m, DE.copyLimit(DE.CARDS[id]) - (a[id] || 0)); if (k > 0) { a['L' + id] = k; m -= k; } }
+}
+/* Lücken im Deck füllen: erst eigene Karten, dann Leihkarten, jeweils die günstigsten zuerst, damit die Macht reicht */
+function fillGaps() {
+  const d = normDeck(), a = avail(), N = DE.CFG.deckSize; if (d.cards.length >= N) return 0;
+  const cnt = {}; d.cards.forEach(id => cnt[id] = (cnt[id] || 0) + 1);
+  const ck = DE.checkDeck(d.cards); let macht = ck.macht, sh = ck.sh;
+  const cost = id => DE.costOf(DE.CARDS[id]), lo = id => DE.CARDS[id].loan ? 1 : 0, pool = [];
+  for (const id in a) for (let k = cnt[id] || 0; k < a[id]; k++) pool.push(id);
+  pool.sort((x, y) => lo(x) - lo(y) || cost(x) - cost(y) || DE.CARDS[y].st - DE.CARDS[x].st);
+  const n0 = d.cards.length;
+  for (const id of pool) {
+    if (d.cards.length >= N) break;
+    const c = DE.CARDS[id]; if (c.kind === 'schatten' && sh >= DE.CFG.maxShadows) continue;
+    if (macht + cost(id) > DE.CFG.budget) continue;
+    d.cards.push(id); macht += cost(id); if (c.kind === 'schatten') sh++;
+  }
+  if (d.cards.length !== n0) save();
+  return d.cards.length - n0;
+}
+/* Für Spielstände von vor 1.0.2: 2 weitere Starter-Splitter und der Startbonus Tatkraft, einmal beim Start */
+function startGifts() {
+  const C = S.code, g = {};
+  if (C.base && C.starterN == null) { C.starterN = 5; S.packs.unopened += 2; g.packs = 2; }
+  if (C.xp && C.tkBonus == null) { const lv = C.max && C.max.l || 0, b = Math.min(150, 5 * lv); C.tkBonus = b; if (b > 0) { S.lager.tk += b; S.lager.tkSum = (S.lager.tkSum || 0) + b; g.tk = b; g.lv = lv; } }
+  return g;
+}
+function giftNote(g) {
+  if (g.packs) toast('Nachgereicht', `+${g.packs} Starter-Splitter`, 'Jetzt gibt es 5 zum Anfang');
+  if (g.tk) toast('Startbonus', `+${g.tk} Tatkraft`, `für Level ${g.lv} in GYM.LOG`);
+  setGM(`Nachgereicht: ${[g.packs ? `${g.packs} Starter-Splitter` : '', g.tk ? `${g.tk} Tatkraft als Startbonus` : ''].filter(Boolean).join(' und ')}.`);
+}
+
 /* ---------- Start ---------- */
 buildScene();
 $('shardbox').addEventListener('click', tapShard);
@@ -4557,10 +4611,11 @@ addEventListener('keydown', e => { if (e.key === 'Escape') { closeSheet(); close
 new ResizeObserver(() => { if (view === 'table') layout(); }).observe(stage);
 new ResizeObserver(() => { if (view === 'duel') renderDuel(); }).observe($('dStage'));
 const retroMsg = profRetro();
-const tkStart = creditTk(); checkJobs(true); exCheck(true); if (tkStart) save();
+const gifts = startGifts(), tkStart = creditTk(); checkJobs(true); exCheck(true); if (tkStart || gifts.packs || gifts.tk) save();
 const shMoved = shCheck();
 if (restoreDuel()) resumeLoop(G);
 show('home');
+if (gifts.packs || gifts.tk) setTimeout(() => giftNote(gifts), 1200);
 $('pfBtn').addEventListener('click', openProfile);
 $('toast').addEventListener('click', hideToast);
 $('pan').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'pfName') { e.preventDefault(); profSave(); } });
@@ -4576,7 +4631,7 @@ function afterStart() {
 }
 if (TEST && !/[?&]splash\b/.test(location.search)) afterStart(); else splash(afterStart);
 if ('serviceWorker' in navigator && location.protocol === 'https:' && location.hostname.endsWith('github.io')) { try { navigator.serviceWorker.register('./sw.js').catch(() => {}); } catch (e) {} }
-if (TEST) window.__sg = {ttlCheck, openTitles, showNews, arOpen, renderArch, arPage, arItem, exNew, exSend, exOpen, exGet, exCheck, exCalc, hhB, hhCap, collectJob, isReady, introStart, introEnd, uebDeck, bookPay, openBook, openToc, bookTpl, bookLoad, bookMark, bookFs, BOOK, humanDo: a => humanDo(a), endHuman: () => endHuman(), kapState, openKap, startStory, completeChapter, renderChronik, nextKap, curBack, startBuild, checkJobs, buildCheck, creditTk, openBuilding, renderScene, fitScreen, duelSnap, restoreDuel, resumeLoop, campLayout, show, get view() { return view; }, set G(v) { G = v; }, profTick, openProfile, lvlOf, ACH, closeCoach, coachOpen, DE, OPP, autoDeck, normDeck, startDuel, avail, save, setSP(v) { SP = v; }, get G() { return G; }, makePack, applyCode, decodeCode, encodeCode, dupCount, doTrade, canTrade, owned, doFrag, fragUnits, fragSurplus, fragCode, get S() { return S; }, reset() { S = def(); save(); }};
+if (TEST) window.__sg = {fillGaps, loanN, startGifts, LOAN, ttlCheck, openTitles, showNews, arOpen, renderArch, arPage, arItem, exNew, exSend, exOpen, exGet, exCheck, exCalc, hhB, hhCap, collectJob, isReady, introStart, introEnd, uebDeck, bookPay, openBook, openToc, bookTpl, bookLoad, bookMark, bookFs, BOOK, humanDo: a => humanDo(a), endHuman: () => endHuman(), kapState, openKap, startStory, completeChapter, renderChronik, nextKap, curBack, startBuild, checkJobs, buildCheck, creditTk, openBuilding, renderScene, fitScreen, duelSnap, restoreDuel, resumeLoop, campLayout, show, get view() { return view; }, set G(v) { G = v; }, profTick, openProfile, lvlOf, ACH, closeCoach, coachOpen, DE, OPP, autoDeck, normDeck, startDuel, avail, save, setSP(v) { SP = v; }, get G() { return G; }, makePack, applyCode, decodeCode, encodeCode, dupCount, doTrade, canTrade, owned, doFrag, fragUnits, fragSurplus, fragCode, get S() { return S; }, reset() { S = def(); save(); }};
 
 }
 </script>

@@ -1,5 +1,5 @@
 // Splintergate Service Worker: Seiten zuerst aus dem Netz, Dateien zuerst aus dem Speicher, gespeichert wird nur, was wirklich da war
-const CACHE = 'splintergate-v1.0.0';
+const CACHE = 'splintergate-v1.0.2';
 const FILES = [
  "./",
  "./index.html",
